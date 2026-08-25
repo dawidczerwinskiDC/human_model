@@ -1,11 +1,27 @@
 # Human Model
 
-Moja osobista przestrzeń do zrzucania notatek, przemyśleń i frameworków myślowych, przez które interpretuję świat. To interaktywna mapa wewnętrznych modeli (z pogranicza psychologii, filozofii i biologii), która pozwala mi uporządkować własne przekonania.
+Interaktywna mapa modeli poznawczych, neurobiologicznych i filozoficznych służąca do systematycznej dekompozycji ludzkich zachowań, stanów afektywnych i decyzji.
 
-## Czym to jest?
-Zamiast rozproszonych notatników, chciałem stworzyć jedno spójne, interaktywne miejsce na zebranie moich poglądów na to, jak funkcjonuje ludzki umysł i moje życie w ujęciu dwóch skal:
-- **Mikro (Tu i Teraz)** – o tym, co dzieje się w ułamkach sekund. Moja uwaga, odruchy, nawyki, chemia mózgu i reakcje emocjonalne na bieżące bodźce.
-- **Makro (Całe Życie)** – o tym, co jest moim sprzętem, oprogramowaniem z przeszłości i systemem wartości. Cienie, uwarunkowania ewolucyjne, kultura i cele egzystencjalne.
+## Architektura Modelu
+
+System operuje na dwóch sprzężonych ze sobą skalach czasowych i funkcjonalnych:
+
+- **Mikro (Tu i Teraz)** – procesy zachodzące w ułamkach sekund i minutach: uwaga, hamowanie wykonawcze, pętle nawykowe, biochemia mózgu, interocepcja oraz natychmiastowe reakcje afektywne na bodźce środowiskowe.
+- **Makro (Całe Życie)** – długofalowy fundament biologiczny i kulturowy: niedopasowanie ewolucyjne, pamięć somatyczna, matryca systemowa, kryzysy rozwojowe, dynamika epoki oraz wektor egzystencjalny.
+
+Każdy węzeł oraz relacja w grafie opiera się na 4 filarach analitycznych:
+1. **Psychologia** (nurt terapeutyczny, modele poznawczo-behawioralne, ACT, psychoanaliza, terapia systemowa)
+2. **Filozofia** (stoicyzm, fenomenologia, egzystencjalizm, pragmatyzm, hermeneutyka)
+3. **Nauka** (neurobiologia, fizjologia, sieci neuronalne DMN/SN/CEN, neuroendokrynologia)
+4. **Wskazówka Operacyjna** (precyzyjny protokół behawioralny i psychofizjologiczny)
+
+## Silnik Analityczny (AI Tracer)
+
+Aplikacja integruje wieloetapowy moduł wnioskowania AI (OpenRouter / LLM), który dokonuje dekompozycji opisanych sytuacji życiowych, trasuje ścieżkę przyczynowo-skutkową na grafie i generuje konkretne punkty interwencji behawioralnej.
 
 ## Technologia
-Zwykły prosty setup: Vite, TypeScript, Vanilla CSS. Żadnego niepotrzebnego balastu. Strona po prostu działa i spełnia swoją funkcję.
+
+- **Frontend:** Vite, TypeScript, Vanilla CSS, Vis.js Network, Lucide Icons.
+- **Weryfikacja typów:** `tsc --noEmit`
+- **Budowanie:** `npm run build`
+

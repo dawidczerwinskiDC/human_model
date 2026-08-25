@@ -57,7 +57,7 @@ export class AiTracerPanel {
           <div class="ai-icon-badge"><i data-lucide="sparkles"></i></div>
           <div>
             <h2>Analiza Sytuacyjna AI</h2>
-            <p class="ai-subtitle">Odkryj podskórną mechanikę swoich zachowań</p>
+            <p class="ai-subtitle">Interaktywna dekompozycja psychomechaniki i biologii zachowań</p>
           </div>
         </div>
         <div class="ai-header-actions">
@@ -153,15 +153,15 @@ export class AiTracerPanel {
           </div>
 
           <label for="ai-story-input" id="input-label-text" class="input-label">Opisz zdarzenie ze swojego dnia:</label>
-          <textarea id="ai-story-input" rows="4" placeholder="np. Po całym tygodniu pracy bez ani dnia przerwy pokłóciłem się i zerwałem z dziewczyną. Co się stało tak naprawdę?"></textarea>
+          <textarea id="ai-story-input" rows="4" placeholder="np. Po całym tygodniu pracy bez ani jednego dnia regeneracji doszło do gwałtownej kłótni z bliską osobą. Co zaszło pod spodem?"></textarea>
           
           <div class="ai-presets-wrap">
             <span class="presets-label">Szybkie przykłady:</span>
             <div id="presets-chips-container" class="presets-chips">
-              <button class="preset-chip" data-preset="Po całym tygodniu pracy bez ani dnia przerwy pokłóciłem się i zerwałem z dziewczyną. Co się stało tak naprawdę?">💬 Kłótnia po pracy</button>
-              <button class="preset-chip" data-preset="Mimo mocnego postanowienia diety, po stresoogennej rozmowie z szefem zjadłem dużą pizzę i słodycze.">🍔 Zajadanie stresu</button>
-              <button class="preset-chip" data-preset="Od trzech dni odkładam wysłanie trudnego maila z wyjaśnieniem błędu w projekcie i odczuwam ściśnięty żołądek.">⏰ Prokrastynacja zadania</button>
-              <button class="preset-chip" data-preset="Gdy ktoś zajechał mi drogę w korku, poczułem gwałtowną falę wściekłości i uderzyłem w kierownicę.">⚡ Wybuch złości w korku</button>
+              <button class="preset-chip" data-preset="Po całym tygodniu pracy bez ani jednego dnia regeneracji doszło do gwałtownej kłótni z bliską osobą. Co zaszło pod spodem?">💬 Kłótnia po przemęczeniu</button>
+              <button class="preset-chip" data-preset="Mimo postanowienia diety, po stresującej rozmowie z przełożonym sięgnąłem po wysokokaloryczne przekąski.">🍔 Regulacja stresu jedzeniem</button>
+              <button class="preset-chip" data-preset="Od trzech dni odkładam wysłanie trudnego maila z wyjaśnieniem błędu w projekcie i odczuwam somatyczny ucisk w żołądku.">⏰ Prokrastynacja i lęk</button>
+              <button class="preset-chip" data-preset="Gdy ktoś zajechał mi drogę w korku, poczułem gwałtowny wyrzut wściekłości i uderzyłem w kierownicę.">⚡ Impulsywny wybuch złości</button>
             </div>
           </div>
 
@@ -175,7 +175,7 @@ export class AiTracerPanel {
         <div id="ai-interview-wrapper" class="ai-interview-wrapper hidden">
           <div class="interview-header-card">
             <h3><i data-lucide="message-square"></i> Doprecyzowanie Kontekstu (3 Pytania AI)</h3>
-            <p>Aby analiza była w 100% trafna, odpowiedz krótko na poniższe pytania:</p>
+            <p>Aby analiza precyzyjnie odzwierciedlała Twój stan, odpowiedz zwięźle na poniższe pytania:</p>
           </div>
 
           <div id="interview-questions-list" class="interview-questions-list"></div>
