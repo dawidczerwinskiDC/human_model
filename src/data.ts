@@ -27,10 +27,10 @@ export const MIKRO_NODES: DomainNode[] = [
   {
     id: "m1",
     title: "Jaźń / Obserwator",
-    description: "Zdolność do metauważności – przyglądania się własnym myślom, emocjom i stanom fizjologicznym bez automatycznego utożsamiania się z nimi.",
+    description: "Zdolność do metauważności: przyglądania się własnym myślom, emocjom i stanom fizjologicznym bez automatycznego utożsamiania się z nimi.",
     psychology: "Terapia Akceptacji i Zaangażowania (ACT) definiuje ten stan jako „Ja-jako-kontekst” (decentracja). To stabilna perspektywa obserwatora, która oddziela tożsamość od przemijających treści psychicznych.",
-    philosophy: "Buddyjska koncepcja braku trwałego ego (Anatta) oraz fenomenologiczna redukcja (epoche) Edmunda Husserla – doświadczenie czystego świadka strumienia świadomości.",
-    science: "Stan metauważności wiąże się z wyciszeniem Sieci Wzbudzeń Podstawowych (DMN) na rzecz Sieci Istotności (Salience Network – przednia kora wyspy, dACC) oraz kory przedczołowej.",
+    philosophy: "Buddyjska koncepcja braku trwałego ego (Anatta) oraz fenomenologiczna redukcja (epoche) Edmunda Husserla, czyli doświadczenie czystego świadka strumienia świadomości.",
+    science: "Stan metauważności wiąże się z wyciszeniem Sieci Wzbudzeń Podstawowych (DMN) na rzecz Sieci Istotności (Salience Network, w tym przednia kora wyspy, dACC) oraz kory przedczołowej.",
     lifehack: "Defuzja poznawcza: zamień zdanie „Jestem wściekły” na „Zauważam w sobie pojawienie się wściekłości”. Ta subtelna zmiana językowa natychmiast buduje dystans poznawczy.",
     group: 'awareness'
   },
@@ -39,7 +39,7 @@ export const MIKRO_NODES: DomainNode[] = [
     title: "Wola / Funkcja Wykonawcza",
     description: "Zdolność do hamowania odruchów podkorowych i świadomego kierowania działaniem w zgodzie z nadrzędnymi celami.",
     psychology: "Psychologia poznawcza bada funkcje wykonawcze (hamowanie, przełączanie, aktualizację pamięci roboczej). Współczesne modele ujmują samokontrolę jako proces dynamicznej alokacji zasobów i kalkulacji kosztu alternatywnego (Inzlicht, Kurzban).",
-    philosophy: "Stoickie pojęcie prohairesis (Epiktet) – wewnętrzna dyspozycja wolitywna i przestrzeń wyboru moralnego, stanowiąca jedyną sferę podlegającą naszej pełnej kontroli.",
+    philosophy: "Stoickie pojęcie prohairesis (Epiktet), czyli wewnętrzna dyspozycja wolitywna i przestrzeń wyboru moralnego, stanowiąca jedyną sferę podlegającą naszej pełnej kontroli.",
     science: "Grzbietowo-boczna kora przedczołowa (dlPFC) oraz grzbietowa część przedniego zakrętu obręczy (dACC), wysyłające sygnały hamujące (GABA-ergiczne) do struktur limbicznych i prążkowia.",
     lifehack: "Protokół pauzy bodziec-reakcja: przy silnym bodźcu odczekaj 5 sekund z kontrolowanym wydechem, dając czas korze przedczołowej na zablokowanie automatyzmu podkorowego.",
     group: 'executive'
@@ -49,8 +49,8 @@ export const MIKRO_NODES: DomainNode[] = [
     title: "Myśli",
     description: "Strumień wewnętrznych reprezentacji, interpretacji i prognoz generowanych przez mózg w celu redukcji niepewności.",
     psychology: "Terapia Poznawczo-Behawioralna (CBT, Beck) ujmuje myśli jako automatyczne hipotezy podatne na zniekształcenia poznawcze (katastrofizowanie, myślenie dychotomiczne, czytanie w myślach).",
-    philosophy: "Immanuel Kant i epistemologia krytyczna – poznajemy zjawiska przefiltrowane przez aprioryczne formy naoczności i kategorie intelektu, nigdy „rzecz samą w sobie”.",
-    science: "Koncepcja przetwarzania predykcyjnego (Predictive Processing, Friston) – myśli to generowane przez korę hipotezy predykcyjne minimalizujące błąd predykcji względem sygnałów zmysłowych.",
+    philosophy: "Immanuel Kant i epistemologia krytyczna, czyli poznajemy zjawiska przefiltrowane przez aprioryczne formy naoczności i kategorie intelektu, nigdy „rzecz samą w sobie”.",
+    science: "Koncepcja przetwarzania predykcyjnego (Predictive Processing, Friston): myśli to generowane przez korę hipotezy predykcyjne minimalizujące błąd predykcji względem sygnałów zmysłowych.",
     lifehack: "Weryfikacja hipotezy: potraktuj bolesną myśl jak wstępną hipotezę badawczą i zadaj pytanie: „Jakie mam twarde dowody potwierdzające i obalające ten scenariusz?”.",
     group: 'cognitive'
   },
@@ -59,7 +59,7 @@ export const MIKRO_NODES: DomainNode[] = [
     title: "Uczucia",
     description: "Zintegrowana odpowiedź psychofizjologiczna na bodźce zewnętrzne lub wyobrażeniowe, ukierunkowująca organizm do natychmiastowej adaptacji.",
     psychology: "Terapia Skoncentrowana na Emocjach (EFT) oraz DBT traktują afekt jako nośnik kluczowej informacji o potrzebach, granicach i wartościach. Tłumienie afektu nasila pobudzenie autonomiczne.",
-    philosophy: "David Hume – „Rozum jest i powinien być tylko niewolnikiem namiętności”. Spinoza – afekt jako modyfikacja mocy działania ciała i umysłu.",
+    philosophy: "David Hume: „Rozum jest i powinien być tylko niewolnikiem namiętności”. Spinoza: afekt jako modyfikacja mocy działania ciała i umysłu.",
     science: "Szybki szlak podkorowy wzgórze-ciało migdałowate (LeDoux) generuje natychmiastową reakcję afektywną, uzupełnianą wolniejszą analizą korową oraz interoceptywną w korze wyspy (Feldman Barrett).",
     lifehack: "Lokalizacja interoceptywna: zidentyfikuj fizyczny wektor emocji w ciele (napięcie w klatce piersiowej, żołądku, karku) i skup się na rozluźnieniu tych tkanek.",
     group: 'emotional'
@@ -69,17 +69,17 @@ export const MIKRO_NODES: DomainNode[] = [
     title: "Impulsy",
     description: "Ewolucyjnie pierwotne stany motywacyjne domagające się natychmiastowej gratyfikacji lub ucieczki od dyskomfortu.",
     psychology: "W psychoanalizie odpowiadają zasadzie przyjemności aparatu Id. W terapii behawioralnej i uzależnień analizowane jako stany głodu nawykowego (craving).",
-    philosophy: "Thomas Hobbes – mechanika ludzkich popędów rządzona pożądaniem (appetite) i awersją (aversion). Stoicka wstrzemięźliwość wobec pierwszych poruszeń (propatheia).",
+    philosophy: "Thomas Hobbes: mechanika ludzkich popędów rządzona pożądaniem (appetite) i awersją (aversion). Stoicka wstrzemięźliwość wobec pierwszych poruszeń (propatheia).",
     science: "Sygnalizacja dopaminergiczna w szlaku mezolimbicznym (VTA do jądra półleżącego) kodująca atrakcyjność bodźca (incentive salience wg Berridge'a) oraz błąd predykcji nagrody.",
-    lifehack: "Protokół Urge Surfing (Alan Marlatt): obserwuj fizyczną falę pragnienia bez walki i ulegania – szczyt pobudzenia dopaminergicznego opada samoistnie w ciągu 2-3 minut.",
+    lifehack: "Protokół Urge Surfing (Alan Marlatt): obserwuj fizyczną falę pragnienia bez walki i ulegania: szczyt pobudzenia dopaminergicznego opada samoistnie w ciągu 2-3 minut.",
     group: 'emotional'
   },
   {
     id: "m6",
     title: "Zachowania",
-    description: "Obserwowalne, motoryczne działania organizmu – jedyny punkt bezpośredniego kontaktu i sprawczości w świecie zewnętrznym.",
+    description: "Obserwowalne, motoryczne działania organizmu: jedyny punkt bezpośredniego kontaktu i sprawczości w świecie zewnętrznym.",
     psychology: "Behawioryzm (Skinner) wyjaśnia utrwalanie wzorców przez wzmocnienia. Terapia ACT kładzie nacisk na działania zaangażowane (committed action) zgodne z wartościami.",
-    philosophy: "Pragmatyzm (William James, C.S. Peirce) – wartość idei i przekonań mierzy się wyłącznie ich praktycznymi konsekwencjami w działaniu.",
+    philosophy: "Pragmatyzm (William James, C.S. Peirce): wartość idei i przekonań mierzy się wyłącznie ich praktycznymi konsekwencjami w działaniu.",
     science: "Automatyzacja motoryczna w pętli korowo-prążkowiowo-wzgórzowej (zwoje podstawy) przekształcająca świadome decyzje w energooszczędne pętle nawykowe (chunking).",
     lifehack: "Intencje implementacyjne (Gollwitzer): zaplanuj zachowanie w formule „Jeśli [konkretny wyzwalacz], to [konkretne działanie]”, redukując tarcie decyzyjne.",
     group: 'executive'
@@ -88,8 +88,8 @@ export const MIKRO_NODES: DomainNode[] = [
     id: "m7",
     title: "Wrażenia z ciała",
     description: "Ciągły napływ sygnałów czuciowych i wisceralnych z narządów, mięśni i układu krążenia, stanowiący bazę nastroju.",
-    psychology: "Podejścia somatyczne (Levine, van der Kolk) – ciało przechowuje ślady przeciążenia stresowego w postaci przewlekłego napięcia mięśniowego i wzorców oddechowych.",
-    philosophy: "Maurice Merleau-Ponty – fenomenologia ciała własnego (corps propre): nie „mamy” ciała, lecz „jesteśmy” ucieleśnionym bytem w świecie.",
+    psychology: "Podejścia somatyczne (Levine, van der Kolk): ciało przechowuje ślady przeciążenia stresowego w postaci przewlekłego napięcia mięśniowego i wzorców oddechowych.",
+    philosophy: "Maurice Merleau-Ponty: fenomenologia ciała własnego (corps propre): nie „mamy” ciała, lecz „jesteśmy” ucieleśnionym bytem w świecie.",
     science: "Interocepcja przetwarzana w tylnej i przedniej korze wyspy (A.D. Craig) oraz regulacja napięcia układu autonomicznego (nerw błędny, zmienność rytmu zatokowego HRV).",
     lifehack: "Fizjologiczne westchnienie (Spiegel, Huberman): dwa szybkie wdechy nosem z dopełnieniem płuc i długi, powolny wydech ustami natychmiast obniżają pobudzenie współczulne.",
     group: 'physiological'
@@ -99,8 +99,8 @@ export const MIKRO_NODES: DomainNode[] = [
     title: "Bieżące Przekonania",
     description: "Struktury poznawcze i założenia porządkujące interpretację rzeczywistości oraz ocenę własnej sprawczości.",
     psychology: "Racjonalno-Emotywna Terapia Behawioralna (REBT, Albert Ellis) wykazuje, że sztywne, dogmatyczne powinności („muszę”, „powinienem”) generują dysfunkcyjny dystres.",
-    philosophy: "Konstruktywizm epistemologiczny – nasze modele świata nie są bierną kopią rzeczywistości, lecz aktywną konstrukcją aparatu poznawczego.",
-    science: "Plastyczność synaptyczna (reguła Hebba) – powtarzające się wzorce aktywacji neuronalnej utrwalają schematy poznawcze, minimalizując zużycie energii przy ocenie sytuacji.",
+    philosophy: "Konstruktywizm epistemologiczny: nasze modele świata nie są bierną kopią rzeczywistości, lecz aktywną konstrukcją aparatu poznawczego.",
+    science: "Plastyczność synaptyczna (reguła Hebba): powtarzające się wzorce aktywacji neuronalnej utrwalają schematy poznawcze, minimalizując zużycie energii przy ocenie sytuacji.",
     lifehack: "Sokratyczna rewizja założeń: przy silnej reakcji emocjonalnej zapytaj: „Jakie ukryte, bezwzględne założenie o sobie lub świecie zostało tu uruchomione?”.",
     group: 'cognitive'
   },
@@ -108,8 +108,8 @@ export const MIKRO_NODES: DomainNode[] = [
     id: "m9",
     title: "Czynniki Zewnętrzne",
     description: "Środowisko fizyczne, bodźce sensoryczne, architektura przestrzeni i układ bodźców w bezpośrednim zasięgu.",
-    psychology: "Teoria pola Kurta Lewina: B = f(P, E) – zachowanie jest funkcją osoby i środowiska. Nudge theory (Thaler, Sunstein) wskazuje na decydującą rolę architektury wyboru.",
-    philosophy: "Determinizm środowiskowy oraz ekologia umysłu (Gregory Bateson) – jednostka i jej otoczenie stanowią nierozerwalny układ cybernetyczny.",
+    psychology: "Teoria pola Kurta Lewina: B = f(P, E): zachowanie jest funkcją osoby i środowiska. Nudge theory (Thaler, Sunstein) wskazuje na decydującą rolę architektury wyboru.",
+    philosophy: "Determinizm środowiskowy oraz ekologia umysłu (Gregory Bateson): jednostka i jej otoczenie stanowią nierozerwalny układ cybernetyczny.",
     science: "Wpływ parametrów fizycznych (spektrum światła, natężenie hałasu, stężenie CO2, mikroklimat) na wydzielanie neurohormonów i sprawność poznawczą.",
     lifehack: "Inżynieria środowiska: zwiększ opór fizyczny dla zachowań niepożądanych (np. telefon poza zasięgiem wzroku) i zredukuj tarcie dla zachowań pożądanych.",
     group: 'environmental'
@@ -118,8 +118,8 @@ export const MIKRO_NODES: DomainNode[] = [
     id: "m10",
     title: "Język i Dialog",
     description: "Aparat pojęciowy, struktura narracyjna i mowa wewnętrzna, za pomocą których konceptualizujemy doświadczenie.",
-    psychology: "Mowa wewnętrzna (Wygotski) jako narzędzie autoregulacji. Granularność emocjonalna (Lisa Feldman Barrett) – precyzja w nazywaniu stanów ułatwia ich regulację.",
-    philosophy: "Ludwig Wittgenstein: „Granice mojego języka oznaczają granice mojego świata”. Hermeneutyka (Gadamer) – język jako medium rozumienia bytu.",
+    psychology: "Mowa wewnętrzna (Wygotski) jako narzędzie autoregulacji. Granularność emocjonalna (Lisa Feldman Barrett): precyzja w nazywaniu stanów ułatwia ich regulację.",
+    philosophy: "Ludwig Wittgenstein: „Granice mojego języka oznaczają granice mojego świata”. Hermeneutyka (Gadamer): język jako medium rozumienia bytu.",
     science: "Zjawisko Affect Labeling (Matthew Lieberman et al., fMRI): lingwistyczne nazwanie emocji aktywuje prawą brzusznoboczną korę przedczołową (vlPFC) i hamuje pobudzenie ciała migdałowatego.",
     lifehack: "Trening granularności afektywnej: zamiast ogólnego „czuję się źle”, doprecyzuj stan: „odczuwam rozczarowanie połączone z bezradnością”. Precyzja werbalna obniża pobudzenie limbiczne.",
     group: 'cognitive'
@@ -129,19 +129,19 @@ export const MIKRO_NODES: DomainNode[] = [
     title: "Biochemia i Zasoby Metaboliczne",
     description: "Stan homeostazy fizjologicznej: substraty energetyczne, nawodnienie, architektura snu oraz profil neurohormonalny (kortyzol, melatonina, katecholaminy).",
     psychology: "Wyczerpanie metaboliczne i deprywacja snu selektywnie upośledzają wyższe funkcje poznawcze, wzmagając reaktywność lękową i impulsywność.",
-    philosophy: "Materializm biologiczny i ucieleśnienie – procesy świadomości i racjonalności są bezwzględnie uwarunkowane integralnością nośnika biologicznego.",
-    science: "Koncepcja obciążenia allostatycznego (McEwen) – koszt adaptacji fizjologicznej do przewlekłego stresu; homeostaza glukozowo-tlenowa kory mózgowej.",
-    lifehack: "Protokół HALT (Hungry, Angry, Lonely, Tired): przed analizą trudnych problemów wyklucz deficyty fizjologiczne – sen, nawodnienie i glikemię.",
+    philosophy: "Materializm biologiczny i ucieleśnienie: procesy świadomości i racjonalności są bezwzględnie uwarunkowane integralnością nośnika biologicznego.",
+    science: "Koncepcja obciążenia allostatycznego (McEwen): koszt adaptacji fizjologicznej do przewlekłego stresu; homeostaza glukozowo-tlenowa kory mózgowej.",
+    lifehack: "Protokół HALT (Hungry, Angry, Lonely, Tired): przed analizą trudnych problemów wyklucz deficyty fizjologiczne: sen, nawodnienie i glikemię.",
     group: 'physiological'
   },
   {
     id: "m13",
     title: "Rezonans Interpersonalny",
     description: "Zdolność układu nerwowego do wzajemnego dostrajania stanu psychofizjologicznego w relacji z drugim człowiekiem (koregulacja).",
-    psychology: "Neurobiologia interpersonalna (Dan Siegel) i teoria przywiązania (Bowlby) – układ nerwowy rozwija się i stabilizuje poprzez bezpieczną relację z drugim człowiekiem.",
-    philosophy: "Martin Buber i ontologia relacji „Ja-Ty” – podmiotowość konstytuuje się w autentycznym spotkaniu z Drugim (Emmanuel Lévinas).",
-    science: "Aktywacja układu neuronów lustrzanych (Rizzolatti) oraz komponentów społecznych układu autonomicznego – modulacja rytmu serca i napięcia mięśniowego pod wpływem głosu i mimiki.",
-    lifehack: "Wyrównanie prozodii: w napiętej rozmowie celowo obniż ton głosu i spowolnij tempo wypowiedzi – sygnały paralingwistyczne ułatwiają fizjologiczną koregulację u rozmówcy.",
+    psychology: "Neurobiologia interpersonalna (Dan Siegel) i teoria przywiązania (Bowlby): układ nerwowy rozwija się i stabilizuje poprzez bezpieczną relację z drugim człowiekiem.",
+    philosophy: "Martin Buber i ontologia relacji „Ja-Ty”: podmiotowość konstytuuje się w autentycznym spotkaniu z Drugim (Emmanuel Lévinas).",
+    science: "Aktywacja układu neuronów lustrzanych (Rizzolatti) oraz komponentów społecznych układu autonomicznego: modulacja rytmu serca i napięcia mięśniowego pod wpływem głosu i mimiki.",
+    lifehack: "Wyrównanie prozodii: w napiętej rozmowie celowo obniż ton głosu i spowolnij tempo wypowiedzi: sygnały paralingwistyczne ułatwiają fizjologiczną koregulację u rozmówcy.",
     group: 'environmental'
   }
 ];
@@ -156,7 +156,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Świadomy Wybór Woli',
     description: 'To moment, w którym zatrzymujesz automatyzm i mówisz sobie: zaraz, nie muszę reagować odruchowo, sam wybiorę, co teraz zrobię.',
     psychology: 'Przejście z automatycznego reagowania na bodźce do celowego kierowania samokontrolą.',
-    philosophy: 'Epiktet i pojęcie prohairesis – wewnętrzna przestrzeń wyboru leżąca między bodźcem a reakcją.',
+    philosophy: 'Epiktet i pojęcie prohairesis: wewnętrzna przestrzeń wyboru leżąca między bodźcem a reakcją.',
     science: 'Aktywacja kory grzbietowo-bocznej (dlPFC) wyciszająca odruchy podkorowe.',
     lifehack: 'Przed reakcją policz w duchu do 3 i poczuj, że to Ty naciskasz przycisk akcji.'
   },
@@ -166,10 +166,10 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm3',
     type: 'awareness',
     direction: 'to',
-    label: 'Obserwacja Myśli',
-    description: 'Patrzysz na swoje myśli jak na liście płynące rzeką – widzisz je, ale nie wskakujesz do wody.',
-    psychology: 'Defuzja poznawcza (ACT). Rozdzielenie tożsamości od przepływających myśli.',
-    philosophy: 'Fenomenologia Husserla – przyglądanie się zjawiskom w umyśle bez wydawania sądu.',
+    label: 'Defuzja poznawcza myśli',
+    description: 'Utrzymanie stabilnej perspektywy świadka wobec napływających treści mentalnych, bez automatycznego angażowania się w ich treść.',
+    psychology: 'Defuzja poznawcza (ACT): rozdzielenie tożsamości od przepływających myśli.',
+    philosophy: 'Fenomenologia Husserla: przyglądanie się zjawiskom w umyśle bez wydawania sądu.',
     science: 'Wyciszenie Sieci Wzbudzeń Podstawowych (DMN) na rzecz kory przedczołowej.',
     lifehack: 'Mów w duchu: Zauważam myśl, że... zamiast: Ja jestem...'
   },
@@ -180,11 +180,11 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'awareness',
     direction: 'to',
     label: 'Obserwacja Afektu',
-    description: 'Pozwalasz emocji być w ciele jak pogodzie za oknem – nie próbujesz jej zatrzymać, czekasz aż przejdzie.',
+    description: 'Pozwalasz emocji trwać w ciele jak zjawisku pogodowemu, nie próbujesz jej zatrzymać, czekasz aż opadnie.',
     psychology: 'Uważność emocjonalna i Radykalna Akceptacja (DBT).',
-    philosophy: 'Spinoza – poznanie afektu bez oskarżania siebie o jego obecność.',
+    philosophy: 'Spinoza: poznanie afektu bez oskarżania siebie o jego obecność.',
     science: 'Aktywacja kory przedczołowej redukuje reaktywność współczulną i umożliwia gaśnięcie afektu.',
-    lifehack: 'Wizualizuj emocję jako falę – pozwól jej wzrosnąć i opadnąć bez oporu.'
+    lifehack: 'Wizualizuj emocję jako falę: pozwól jej wzrosnąć i opadnąć bez oporu.'
   },
   {
     id: 'm1-m5-awareness',
@@ -193,11 +193,11 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'awareness',
     direction: 'to',
     label: 'Zauważenie Pragnienia',
-    description: 'Patrzysz na nagłą ochotę sięgnięcia po telefon jak na falę na oceanie – wiesz, że sama opadnie.',
+    description: 'Obserwujesz impuls sięgnięcia po telefon z perspektywy świadka, wiedząc, że napięcie opadnie samoczynnie.',
     psychology: 'Technika Urge Surfing z terapii uzależnień.',
-    philosophy: 'Stoicka wstrzemięźliwość – obserwacja żądzy bez ulegania jej dyktatowi.',
+    philosophy: 'Stoicka wstrzemięźliwość: obserwacja żądzy bez ulegania jej dyktatowi.',
     science: 'Przerwanie automatycznego sygnału z jądra półleżącego do obwodów ruchowych.',
-    lifehack: 'Nastaw stoper na 3 minuty i obserwuj impuls – w większości przypadków sama opadnie.'
+    lifehack: 'Nastaw stoper na 3 minuty i obserwuj impuls: w większości przypadków napięcie opada samoczynnie.'
   },
   {
     id: 'm1-m6-awareness',
@@ -206,9 +206,9 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'awareness',
     direction: 'to',
     label: 'Uważność w Działaniu',
-    description: 'Gdy zmywasz naczynia, po prostu zmywasz naczynia – jesteś w 100% obecny w tym, co robią Twoje dłonie.',
-    psychology: 'Mindful Action – pełna obecność w prostej czynności fizycznej.',
-    philosophy: 'Praktyka Zen – siekanie drewna i noszenie wody jako pełnia bycia.',
+    description: 'Podczas wykonywania czynności zachowujesz pełną obecność w działaniu motorycznym.',
+    psychology: 'Mindful Action: pełna obecność w prostej czynności fizycznej.',
+    philosophy: 'Praktyka Zen: siekanie drewna i noszenie wody jako pełnia bycia.',
     science: 'Zwiększenie spójności sieci czuciowo-ruchowej z korą przedczołową.',
     lifehack: 'Skup się na dotyku i temperaturze wody podczas mycia rąk.'
   },
@@ -220,8 +220,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Skanowanie Ciała',
     description: 'Sprawdzasz stan swojego ciała tak, jak kierowca sprawdza wskaźniki na desce rozdzielczej samochodu.',
-    psychology: 'Body Scan – podstawa redukcji stresu opartej na uważności (MBSR).',
-    philosophy: 'Merleau-Ponty – zamieszkiwanie własnego ciała.',
+    psychology: 'Body Scan: podstawa redukcji stresu opartej na uważności (MBSR).',
+    philosophy: 'Merleau-Ponty: zamieszkiwanie własnego ciała.',
     science: 'Stymulacja kory wyspy (insula) przetwarzającej sygnały z wnętrza organizmu.',
     lifehack: 'Zamknij oczy i przeskanuj uwagę od czubka głowy do stóp.'
   },
@@ -234,7 +234,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Odzyskanie Przytomności',
     description: 'Decydujesz się przestać pędzić i wziąć głęboki oddech, by rozejrzeć się, gdzie w ogóle jesteś.',
     psychology: 'Wyjście z automatycznego pilota na rzecz świadomej metakognicji.',
-    philosophy: 'Husserlowskie epoche – zawieszenie biegu spraw na rzecz refleksji.',
+    philosophy: 'Husserlowskie epoche: zawieszenie biegu spraw na rzecz refleksji.',
     science: 'Przełączenie aktywacji z obwodów domyślnych na sieć kontroli wykonawczej.',
     lifehack: 'Ustaw cichy sygnał raz na 2 godziny z pytaniem: Co teraz robię i dlaczego?'
   },
@@ -247,7 +247,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Przekierowanie Skupienia',
     description: 'Zamiast rozmyślać o przykrości sprzed tygodnia, zmuszasz umysł do skupienia się na pracy.',
     psychology: 'Kontrola uwagi w funkcjach wykonawczych.',
-    philosophy: 'William James – cechą genialnej woli jest zdolność powracania uwagą do celu.',
+    philosophy: 'William James: cechą genialnej woli jest zdolność powracania uwagą do celu.',
     science: 'Grzbietowa kora przedczołowa wycisza niepotrzebne pętle myślowe.',
     lifehack: 'Gdy uciekasz myślami, wypowiedz głośno jedno słowo-klucz związane z zadaniem.'
   },
@@ -259,7 +259,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Blokada Impulsu (PFC)',
     description: 'Widzisz ciastko, masz wielką ochotę je zjeść, ale zabraniasz sobie wyciągnięcia po nie ręki.',
-    psychology: 'Hamowanie reakcji (Response Inhibition) – powstrzymanie odruchu.',
+    psychology: 'Hamowanie reakcji (Response Inhibition): powstrzymanie odruchu.',
     philosophy: 'Stoicki imperatyw samokontroli nad ślepym pożądaniem.',
     science: 'Brzuszno-boczna kora przedczołowa (vlPFC) wysyła sygnał wyciszający prążkowie.',
     lifehack: 'Schowaj dłonie do kieszeni i odczekaj 5 sekund.'
@@ -301,7 +301,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     psychology: 'Teoria wyczerpywania się zasobów woli (Ego Depletion).',
     philosophy: 'Ekonomia sił duchowych u Nietzschego.',
     science: 'Spadek glukozy i gromadzenie się adenozyny w korze czołowej.',
-    lifehack: 'Zmniejsz liczbę decyzji rano – przygotuj ubrania dzień wcześniej.'
+    lifehack: 'Zmniejsz liczbę decyzji rano: przygotuj ubrania dzień wcześniej.'
   },
   {
     id: 'm3-m1-conflict',
@@ -325,7 +325,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Pętla CBT (Myśl -> Uczucie)',
     description: 'Gdy pomyślisz szef mnie wywali, natychmiast czujesz ścisk w żołądku i strach.',
     psychology: 'Model A-B-C Becka w Terapii Poznawczo-Behawioralnej.',
-    philosophy: 'Epiktet – zdarzenia nie mają wartości, dopóki umysł nie nada im sądu.',
+    philosophy: 'Epiktet: zdarzenia nie mają wartości, dopóki umysł nie nada im sądu.',
     science: 'Sygnały glutaminergiczne z kory czołowej stymulujące ciało migdałowate.',
     lifehack: 'Sprawdź fakt: Czy mam dowody na tę myśl, czy to spekulacja?'
   },
@@ -366,7 +366,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     psychology: 'Utrwalanie ruminacji i wyuczona beznadziejność (Seligman).',
     philosophy: 'Nawyk myślowy jako druga natura (Arystoteles).',
     science: 'Długotrwałe wzmocnienie synaptyczne (LTP).',
-    lifehack: 'Przerywaj ruminacje w zarodku – nie pozwalaj myśli krążyć dłużej niż minutę.'
+    lifehack: 'Przerywaj ruminacje w zarodku: nie pozwalaj myśli krążyć dłużej niż minutę.'
   },
   {
     id: 'm4-m1-conflict',
@@ -374,8 +374,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm1',
     type: 'conflict',
     direction: 'to',
-    label: 'Zalew Afektywny',
-    description: 'Przytłaczająca fala gniewu lub lęku zdmuchuje perspektywę obserwatora.',
+    label: 'Fuzja afektywna z Obserwatorem',
+    description: 'Gwałtowny wyrzut neuroprzekaźników zalewa pole uwagi, powodując utożsamienie tożsamości z aktualnie przeżywaną emocją.',
     psychology: 'Porwanie emocjonalne (Amygdala Hijack).',
     philosophy: 'Niewola namiętności u Spinozy.',
     science: 'Gwałtowny skok aktywności ciała migdałowatego odłączający PFC.',
@@ -390,7 +390,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Uzasadnienie Emocjonalne',
     description: 'Odczuwany lęk sprawia, że umysł dorabia katastroficzne scenariusze, by go wyjaśnić.',
     psychology: 'Błąd poznawczy emotional reasoning.',
-    philosophy: 'Hume – rozum jest niewolnikiem namiętności.',
+    philosophy: 'Hume: rozum jest niewolnikiem namiętności.',
     science: 'Układ limbiczny wymusza spójność afektywną w korze czołowej.',
     lifehack: 'Powiedz: Czuję lęk, ale to nie oznacza, że istnieje zagrożenie.'
   },
@@ -405,7 +405,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     psychology: 'Wyzwolenie odruchu behawioralnego przez afekt.',
     philosophy: 'Spinozjański conatus napędzany afektem.',
     science: 'Układ limbiczny wyzwalający pobudzenie ruchowe w pniu mózgu.',
-    lifehack: 'Działanie przeciwne z DBT – zrób celowo miękki krok wycofania.'
+    lifehack: 'Działanie przeciwne z DBT: zrób celowo miękki krok wycofania.'
   },
   {
     id: 'm4-m6-flow',
@@ -415,7 +415,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Motywacja Afektywna',
     description: 'Emocje przygotowują ciało do przytulenia kogoś lub ucieczki z miejsca zagrożenia.',
-    psychology: 'Terapia EFT – emocje jako wektory motywacyjne.',
+    psychology: 'Terapia EFT: emocje jako wektory motywacyjne.',
     philosophy: 'Afekt jako źródło wektora życiowego.',
     science: 'Aktywacja autonomicznego układu nerwowego do działania.',
     lifehack: 'Zauważ, do jakiego czynu popycha Cię dana emocja.'
@@ -429,7 +429,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Somatyzacja Afektu',
     description: 'Smutek staje się ciężarem w klatce piersiowej, a lęk ściśniętym żołądkiem.',
     psychology: 'Terapia Somatic Experiencing (Peter Levine).',
-    philosophy: 'Merleau-Ponty – przeżywające ciało.',
+    philosophy: 'Merleau-Ponty: przeżywające ciało.',
     science: 'Wyrzut kortyzolu i zmiana tonusu naczyniowego.',
     lifehack: 'Skieruj łagodną uwagę w punkt somatycznego napięcia.'
   },
@@ -441,8 +441,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Aleksytymia (Paraliż Mowy)',
     description: 'Przytłaczająca emocja sprawia, że brakuje Ci słów, by opisać co czujesz.',
-    psychology: 'Aleksytymia traumatyczna – brak słów dla afektu.',
-    philosophy: 'Levinas – to co niewyrażalne w uderzeniu cierpienia.',
+    psychology: 'Aleksytymia traumatyczna: brak słów dla afektu.',
+    philosophy: 'Levinas: to co niewyrażalne w uderzeniu cierpienia.',
     science: 'Odłączenie funkcjonalne ciała migdałowatego od pola Broca.',
     lifehack: 'Opisz emocję kolorem lub metaforą, gdy brakuje słów.'
   },
@@ -455,9 +455,9 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Przełamanie Woli (Pokusa)',
     description: 'Potężny skok ochoty wyłącza rozsądek i zmusza wolę do uległości.',
     psychology: 'Porażka samokontroli pod wpływem dopaminy.',
-    philosophy: 'Schopenhauer – ślepy pęd wygrywający z intelektem.',
+    philosophy: 'Schopenhauer: ślepy pęd wygrywający z intelektem.',
     science: 'Wyrzut dopaminy w jadrze półleżącym wyłącza kontrolę PFC.',
-    lifehack: 'Zmień otoczenie – nie walcz z impulsem w jego zasięgu.'
+    lifehack: 'Zmień otoczenie: nie walcz z impulsem w jego zasięgu.'
   },
   {
     id: 'm5-m6-flow',
@@ -470,7 +470,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     psychology: 'Odruch automatyczny pominięty przez refleksję.',
     philosophy: 'Bezwolna determinacja fizyczna.',
     science: 'Bezpośredni szlak prążkowie-kora ruchowa.',
-    lifehack: 'Stwórz tarcie – połóż telefon w drugim pokoju.'
+    lifehack: 'Stwórz tarcie: połóż telefon w drugim pokoju.'
   },
   {
     id: 'm6-m3-flow',
@@ -481,7 +481,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Informacja Zwrotna z Działania',
     description: 'Zrobienie pierwszego kroku daje twardy dowód, który zmienia Twoje myślenie.',
     psychology: 'Eksperymenty behawioralne w CBT.',
-    philosophy: 'Pragmatyzm Peirce a – prawda testowana w działaniu.',
+    philosophy: 'Pragmatyzm Peirce a: prawda testowana w działaniu.',
     science: 'Kodowanie błędu predykcji dopaminergicznej po akcji.',
     lifehack: 'Traktuj działanie jako zbieranie danych, nie jako sprawdzian.'
   },
@@ -494,7 +494,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Sprzężenie Zwrotne Ciała',
     description: 'Uśmiech i wyprostowana postawa po kilku chwilach poprawiają odczuwany nastrój.',
     psychology: 'Hipoteza sprzężenia zwrotnego postawy (Power Posing).',
-    philosophy: 'William James – jest nam smutno, bo płaczemy.',
+    philosophy: 'William James: jest nam smutno, bo płaczemy.',
     science: 'Receptory mięśniowe wysyłające sygnał bezpieczeństwa do kory wyspy.',
     lifehack: 'Wyprostuj plecy i otwórz dłonie na 60 sekund.'
   },
@@ -507,7 +507,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Interocepcja (Ciało -> Afekt)',
     description: 'Ściśnięty żołądek z powodu głodu zostaje zinterpretowany przez mózg jako lęk.',
     psychology: 'Teoria konstruowanych emocji (Barrett).',
-    philosophy: 'Nietzsche – ciało jako wielki rozum.',
+    philosophy: 'Nietzsche: ciało jako wielki rozum.',
     science: 'Kora wyspy budująca afekt z sygnałów narządowych.',
     lifehack: 'Gdy czujesz niepokój, sprawdź najpierw czy nie jesteś po prostu głodny.'
   },
@@ -559,7 +559,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Nazywanie Afektu (Affect Labeling)',
     description: 'Nazwanie emocji precyzyjnym słowem natychmiast obniża jej natężenie.',
     psychology: 'Affect Labeling w terapii poznawczej i ACT.',
-    philosophy: 'Wittgenstein – granice języka granicami świata.',
+    philosophy: 'Wittgenstein: granice języka granicami świata.',
     science: 'Pole Broca wyciszające ciało migdałowate.',
     lifehack: 'Zamiast jest źle powiedz: czuję rozczarowanie.'
   },
@@ -609,8 +609,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'flow',
     direction: 'to',
     label: 'Bio-rytm i Otoczenie',
-    description: 'Gdy za oknem jest ciemno i ponuro przez całe tygodnie, Twoje ciało nie pyta o zdanie – produkuje mniej serotoniny i więcej melatoniny, a Ty czujesz, że po prostu brakuje Ci prądu.',
-    psychology: 'Psychologia środowiskowa opisuje to jako sezonowe zaburzenie afektu (SAD) – stan, w którym środowisko fizyczne bezpośrednio obniża napęd życiowy.',
+    description: 'Gdy za oknem panuje deficyt światła, organizm produkuje mniej serotoniny i więcej melatoniny, co bezpośrednio obniża napęd psychoruchowy.',
+    psychology: 'Psychologia środowiskowa opisuje to jako sezonowe zaburzenie afektu (SAD): stan, w którym środowisko fizyczne bezpośrednio obniża napęd życiowy.',
     philosophy: 'Determinizm materialny: organizm jest częścią przyrody i ulega jej cyklom, zanim kora mózgowa cokolwiek zdoła zaplanować.',
     science: 'Fotoperiod (ilość światła) dociera przez siatkówkę do jądra skrzyżowanego (SCN) i steruje syntezą melatoniny oraz kortyzolu w nadnerczach.',
     lifehack: 'Rano po przebudzeniu zapal jasne światło lub wyjdź na 10 minut na zewnątrz, żeby dać mózgowi sygnał do wyłączenia melatoniny.'
@@ -623,7 +623,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Nacisk i Temperatura Otoczenia',
     description: 'Ciasny kołnierzyk, szorstka metka w koszulce albo lodowaty wiatr natychmiast zmieniają to, co czujesz w ciele, zanim w ogóle pomyślisz, że coś jest nie tak.',
-    psychology: 'Przeciążenie sensoryczne – powtarzalne, nieprzyjemne bodźce dotykowe podprogowo drenują zasoby uwagi i podnoszą napięcie mięśniowe.',
+    psychology: 'Przeciążenie sensoryczne: powtarzalne, nieprzyjemne bodźce dotykowe podprogowo drenują zasoby uwagi i podnoszą napięcie mięśniowe.',
     philosophy: 'Fenomenologia Merleau-Ponty ego: ciało jest pierwszą powierzchnią styku ze światem zewnętrznym i odbiera go bezpośrednio.',
     science: 'Pobudzenie obwodowych receptorów czuciowych (mechanoreceptorów i termoreceptorów) wysyła sygnały do rdzenia kręgowego i kory czuciowej (S1).',
     lifehack: 'Usunięcie jednego irytującego bodźca fizycznego (np. zmiana ciasnego ubrania czy wyciszenie hałasu) błyskawicznie obniża bazowy poziom spięcia.'
@@ -635,11 +635,11 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'flow',
     direction: 'to',
     label: 'Wyzwalacz Środowiskowy (Afordancja)',
-    description: 'Zobaczenie chipsów leżących na wierzchu albo powiadomienia na ekranie wywołuje błyskawiczną ochotę sięgnięcia po nie, chociaż sekundę wcześniej wcale o tym nie myślałeś.',
-    psychology: 'Teoria afordancji Gibsona i reaktywność na bodźce (Cue-Reactivity) – widok okazji wyzwala odruch chęci bez udziału rozsądku.',
-    philosophy: 'Mądrość ludowa okazja czyni złodzieja – środowisko stawia przed człowiekiem pokusę, która sama ciągnie za sznurki zachowania.',
+    description: 'Zobaczenie pokusy na wierzchu lub powiadomienia na ekranie wywołuje błyskawiczną ochotę sięgnięcia po bodziec bez udziału namysłu.',
+    psychology: 'Teoria afordancji Gibsona i reaktywność na bodźce (Cue-Reactivity): widok bodźca wyzwala odruch pragnienia bez udziału namysłu.',
+    philosophy: 'Determinizm afordancji: środowisko stawia przed człowiekiem bodziec, który bezpośrednio aktywuje schemat behawioralny.',
     science: 'Gwałtowny wyrzut dopaminy w jądrze półleżącym wywołany bodźcem wzrokowym generuje sygnał nagrody jeszcze przed reakcją kory czołowej.',
-    lifehack: 'Nie walcz z silną wolą – schowaj wyzwalacz z oczu. Gdy znika bodziec wzrokowy, impuls opada o 80%.'
+    lifehack: 'Nie polegaj wyłącznie na sile woli: usuń bodziec z pola widzenia, co drastycznie obniża reaktywność dopaminową.'
   },
   {
     id: 'm11-m7-flow',
@@ -751,12 +751,12 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm3',
     type: 'flow',
     direction: 'to',
-    label: 'Klocki Językowe Myśli',
-    description: 'Nie jesteś w stanie pomyśleć skomplikowanej analizy, jeśli nie znasz odpowiednich słów. Język podsuwa klocki, z których układasz swoje wewnętrzne narracje.',
-    psychology: 'Koncepcja mowy wewnętrznej Lwa Wygotskiego. Myślenie to po prostu cichy dialog z samym sobą, ograniczony dostępnym słownictwem.',
+    label: 'Strukturyzacja myśli przez język',
+    description: 'Dostępny aparat pojęciowy wyznacza ramy wewnętrznych reprezentacji i kategoryzuje napływające bodźce poznawcze.',
+    psychology: 'Koncepcja mowy wewnętrznej Lwa Wygotskiego. Myślenie to cichy dialog ze sobą, ograniczony dostępnym aparatem pojęciowym.',
     philosophy: 'Wittgenstein: Granice mojego języka oznaczają granice mojego świata. Słowa budują geometrię myśli.',
     science: 'Sieci językowe (ośrodek Broca i Wernickego) ściśle współpracują z korą przedczołową przy generowaniu i porządkowaniu myśli.',
-    lifehack: 'Poszerzaj słownictwo opisujące zjawiska wokół siebie. Im bardziej precyzyjne słowo wybierzesz, tym mniej chaotyczna będzie myśl.'
+    lifehack: 'Wzbogacaj siatkę pojęciową o precyzyjne terminy psychologiczne i filozoficzne, poszerzając przestrzeń rozumienia własnych stanów.'
   },
   {
     id: 'm3-m10-flow',
@@ -817,12 +817,12 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm2',
     type: 'conflict',
     direction: 'to',
-    label: 'Paraliż Analityczny',
-    description: 'Analizujesz w głowie tyle scenariuszy, że nie jesteś w stanie podjąć żadnej decyzji. Im więcej myślisz, tym bardziej się blokujesz.',
-    psychology: 'Analysis Paralysis i ruminacyjna blokada decyzyjna. Overthinking zwiększa postrzegane ryzyko każdej opcji, aż żadna nie wydaje się bezpieczna.',
-    philosophy: 'Paradoks Buridana: osioł między dwoma identycznymi stogami siana umiera z głodu, bo nie potrafi wybrać.',
+    label: 'Ruminacja blokująca decyzję',
+    description: 'Nadmierna liczba symulowanych scenariuszy i przewidywanych zagrożeń wyczerpuje zasoby kory przedczołowej przed podjęciem działania.',
+    psychology: 'Ruminacyjna blokada decyzyjna: nadmiarowa symulacja wariantów zwiększa postrzegane ryzyko każdej opcji, blokując inicjację wykonawczą.',
+    philosophy: 'Paradoks Buridana: hipotetyczna niemożność wyboru pomiędzy równoważnymi alternatywami prowadzi do bezruchu decyzyjnego.',
     science: 'Nadmierna aktywność brzuszno-przyśrodkowej kory przedczołowej (vmPFC) zalewa obwody decyzyjne sprzecznymi sygnałami i paraliżuje dodatkową korę ruchową (SMA).',
-    lifehack: 'Daj sobie limit: jeśli w 5 minut nie podejmiesz decyzji, rzuć monetą. Losowa decyzja jest lepsza niż brak decyzji.'
+    lifehack: 'Ustal twardy limit czasowy na decyzję (np. 5 minut) lub zredukuj liczbę rozważanych opcji do dwóch kluczowych wariantów.'
   },
   {
     id: 'm3-m5-flow',
@@ -895,12 +895,12 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm8',
     type: 'flow',
     direction: 'to',
-    label: 'Gorąca Zmiana Przekonań',
-    description: 'W stanie euforii wierzysz, że wszystko jest możliwe. W stanie rozpaczy wierzysz, że nic się nie uda. Emocja zmienia to, w co wierzysz, z minuty na minutę.',
-    psychology: 'Hot Cognition: przetwarzanie poznawcze zależne od stanu emocjonalnego. Pod wpływem silnych emocji mózg przepisuje przekonania na ich obraz.',
-    philosophy: 'Pascalowska logika serca: serce ma swoje racje, których rozum nie zna. Emocje ustanawiają prawdy, które intelekt potem tylko dekoruje.',
+    label: 'Aktualizacja przekonań pod wpływem afektu',
+    description: 'Silny stan emocjonalny przełamuje dotychczasowe schematy poznawcze, wymuszając rewizję założeń o sobie i świecie.',
+    psychology: 'Hot Cognition: przetwarzanie poznawcze zależne od stanu afektywnego. Pod wpływem intensywnej emocji struktury korowe reorganizują bieżące przekonania.',
+    philosophy: 'Pascalowska logika serca: afekt ustanawia pierwotną matrycę znaczeń, którą aparat racjonalny wtórnie konceptualizuje.',
     science: 'Pobudzenie ciała migdałowatego moduluje konsolidację pamięci w hipokampie, wzmacniając wspomnienia zgodne z aktualnym stanem emocjonalnym.',
-    lifehack: 'Nie podejmuj trwałych decyzji życiowych w stanie silnej emocji. Zapisz decyzję, przeczekaj 24 godziny i przeczytaj ją na zimno.'
+    lifehack: 'Nie dokonuj rewizji kluczowych przekonań i decyzji życiowych w stanie silnego pobudzenia afektywnego. Odrocz ocenę sytuacji o 24 godziny.'
   },
   {
     id: 'm10-m8-override',
@@ -1169,12 +1169,12 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm1',
     type: 'conflict',
     direction: 'to',
-    label: 'Destrukcja Obserwatora',
-    description: 'Kiedy impuls jest wystarczająco silny, znika jakakolwiek zdolność patrzenia na siebie z boku. Działasz na autopilocie i dopiero po fakcie myślisz: co ja właśnie zrobiłem?',
+    label: 'Zawieszenie samoświadomości przez impuls',
+    description: 'Wysokie pobudzenie mezolimbiczne zawęża pole uwagi, czasowo odłączając korową samoobserwację na rzecz natychmiastowej gratyfikacji.',
     psychology: 'Utrata kontroli impulsywnej: intensywny impuls zawęża pole świadomości, eliminując perspektywę meta-poznawczą.',
-    philosophy: 'Platońska metafora rydwanu: gdy konie (impulsy) szaleją, woźnica (obserwator) traci lejce.',
+    philosophy: 'Platońska metafora rydwanu: gdy konie (impulsy) przejmują kontrolę, woźnica (obserwator) traci panowanie nad zaprzęgiem.',
     science: 'Masywny wyrzut dopaminy w prążkowiu dezaktywuje przyśrodkową korę przedczołową odpowiedzialną za samoświadomość.',
-    lifehack: 'Przed sytuacjami, w których wiesz, że impulsy są silne, ustaw z góry fizyczne bariery: oddaj kartę kredytową, wyjdź z pokoju, wyłącz aplikację.'
+    lifehack: 'Zaprojektuj z góry fizyczne bariery odcinające dostęp do bodźca wyzwalającego w chwilach spadku odporności.'
   },
   {
     id: 'm5-m3-flow',
@@ -1221,12 +1221,12 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm2',
     type: 'flow',
     direction: 'to',
-    label: 'Wzmocnienie lub Osłabienie Woli',
-    description: 'Każdy mały sukces dodaje Ci wiary, że potrafisz kontrolować swoje życie. Każda porażka ją odbiera. Wola nie jest stała: karmi się lub głodzi wynikami Twoich działań.',
+    label: 'Sprzężenie sprawczości z działaniem',
+    description: 'Pomyślna realizacja działania motorycznego wzmacnia poczucie sprawczości, dostarczając weryfikowalnych dowodów skuteczności wykonawczej.',
     psychology: 'Pętla wzmocnienia w teorii społeczno-poznawczej Bandury: sukces behawioralny zwiększa poczucie sprawczości, a porażka je obniża.',
     philosophy: 'Nietzscheańska wola mocy: wola rośnie przez ćwiczenie w działaniu, a więdnie przez bezczynność.',
     science: 'Sygnały nagrody z VTA po udanym działaniu wzmacniają ścieżki dopaminergiczne do kory przedczołowej, ułatwiając przyszłą inicjację działań.',
-    lifehack: 'Celowo planuj mikro-zwycięstwa: pościel łóżko rano, zrób 10 przysiadów, wyślij jeden trudny e-mail. Seria drobnych sukcesów ładuje baterię woli na resztę dnia.'
+    lifehack: 'Zaplanuj proste, natychmiastowe działanie o zerowym progu oporu, które uruchomi pętlę dopaminową i zainicjuje wektor wykonawczy.'
   },
   {
     id: 'm8-m5-flow',
@@ -1247,12 +1247,12 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm2',
     type: 'conflict',
     direction: 'to',
-    label: 'Otoczenie Wspierające lub Niszczące Wolę',
-    description: 'W cichym, uporządkowanym pokoju potrafisz pracować godzinami. W chaotycznym, hałaśliwym otoczeniu nie jesteś w stanie skupić się na pięć minut. Otoczenie wzmacnia lub demoluje Twoją wolę.',
+    label: 'Środowiskowe przeciążenie funkcji wykonawczych',
+    description: 'Chaotyczne, przebodźcowane otoczenie wyczerpuje zasoby uwagi mimowolnej, uniemożliwiając stabilne utrzymanie koncentracji celowej.',
     psychology: 'Obciążenie poznawcze ze środowiska (Environmental Cognitive Load): każdy bodziec w otoczeniu pochłania kawałek zasobów kory czołowej.',
     philosophy: 'Determinizm środowiskowy: warunki zewnętrzne nie tylko wpływają na wolę, lecz wyznaczają jej operacyjne granice.',
     science: 'Hałas powyżej 65 dB podnosi poziom kortyzolu i osłabia funkcje wykonawcze mierzone testami Stroopa i N-back.',
-    lifehack: 'Zainwestuj w słuchawki z aktywnym tłumieniem hałasu. To jedna z najbardziej opłacalnych inwestycji w Twoją produktywność.'
+    lifehack: 'Zastosuj wyciszenie akustyczne i zminimalizuj liczbę zmiennych bodźców w polu widzenia, aby zredukować niepotrzebne zużycie zasobów kory przedczołowej.'
   },
   {
     id: 'm11-m1-conflict',
@@ -1260,12 +1260,12 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm1',
     type: 'conflict',
     direction: 'to',
-    label: 'Metaboliczna Śmierć Obserwatora',
-    description: 'Po nieprzespanej nocy nie jesteś w stanie obserwować samego siebie z dystansu. Reagujesz automatycznie na każdy bodziec. Świadomość potrzebuje paliwa tak samo jak mięśnie.',
+    label: 'Wyczerpanie zasobów samoobserwacji',
+    description: 'Deficyt snu i wyczerpanie metaboliczne drastycznie redukują zdolność do metauważności, wymuszając automatyczne reakcje podkorowe.',
     psychology: 'Deprywacja snu i utrata metapoznania: badania Matthew Walkera pokazują, że brak snu obniża zdolność do samoobserwacji do poziomu porównywalnego z intoksykacją alkoholową.',
     philosophy: 'Materialny warunek ducha: świadomość nie jest czymś, co mamy niezależnie od ciała, lecz funkcją sprawnie działającego organizmu.',
     science: 'Deprywacja snu obniża łączność funkcjonalną między korą przedczołową a korą wyspy, wyłączając obwody samoświadomości.',
-    lifehack: 'Traktuj 7 godzin snu jak niepodlegającą dyskusji inwestycję. Każda godzina mniej to mierzalny spadek zdolności do autorefleksji.'
+    lifehack: 'W stanie skrajnego zmęczenia odłóż podejmowanie decyzji i trudne rozmowy do momentu regeneracji snem.'
   },
   {
     id: 'm11-m6-flow',
@@ -1273,12 +1273,12 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm6',
     type: 'flow',
     direction: 'to',
-    label: 'Energetyczna Zdolność do Działania',
-    description: 'Nie możesz biegać bez glukozy w mięśniach. Nie możesz myśleć bez glukozy w mózgu. Biochemia wyznacza twardy limit tego, ile jesteś w stanie zrobić.',
+    label: 'Metaboliczny warunek motoryki',
+    description: 'Dostępność substratów bioenergetycznych wyznacza nieprzekraczalną granicę wydolności układu nerwowo-mięśniowego.',
     psychology: 'Model zasobowy (Resource Model) w psychologii zdrowia: każde zachowanie wymaga metabolicznego paliwa i nie istnieje nieograniczona produktywność.',
-    philosophy: 'Materializm biologiczny: zamiary ducha są piękne, ale bez sprawnego ciała pozostają abstrakcjami.',
+    philosophy: 'Materializm biologiczny: zamiary ducha pozostają abstrakcją bez sprawnego nośnika biofizycznego.',
     science: 'ATP (adenozynotrójfosforan) jest walutą energetyczną każdej akcji, od skurczu mięśnia po potencjał czynnościowy w neuronie.',
-    lifehack: 'Przed wymagającym zadaniem zjedz posiłek bogaty w białko i złożone węglowodany. Nie zaczynaj maratonu na pustym baku.'
+    lifehack: 'Zapewnij stabilny poziom glikemii i odpowiednie nawodnienie przed zadaniami wymagającymi długotrwałego skupienia.'
   }
 ];
 
@@ -1287,8 +1287,8 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma1",
     title: "Fundament Biologiczny",
     description: "Genetyczny i fizjologiczny punkt wyjścia organizmu: struktura neuroanatomiczna, wrażliwość receptorowa i wrodzone uwarunkowania zdrowotne.",
-    psychology: "Niedopasowanie ewolucyjne (evolutionary mismatch) – archaiczne mechanizmy adaptacyjne łowców-zbieraczy w starciu ze środowiskiem cyfrowym i przetworzoną żywnością.",
-    philosophy: "Ciało to nasza kotwica. Cielesność jako pierwotna kondycja ludzka – egzystencja osadzona w granicach biologii, podatności na urazy i skończoności czasu.",
+    psychology: "Niedopasowanie ewolucyjne (evolutionary mismatch): archaiczne mechanizmy adaptacyjne łowców-zbieraczy w starciu ze środowiskiem cyfrowym i przetworzoną żywnością.",
+    philosophy: "Cielesność jako pierwotna kondycja ludzka: egzystencja osadzona w granicach biologii, podatności na urazy i skończoności czasu.",
     science: "Polimorfizmy genetyczne modulujące oś HPA i transport neuroprzekaźników; biologia telomerów i tempo starzenia komórkowego.",
     lifehack: "Audyt fizjologiczny: przed modyfikacją narracji psychologicznej wykonaj regularne badania krwi (profil tarczycowy, witamina D3, glikemia, parametry zapalne).",
     group: 'physiological'
@@ -1297,8 +1297,8 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma2",
     title: "Środowisko Geograficzne",
     description: "Fizyczne warunki bytowe: klimat, ekspozycja na światło słoneczne, poziom hałasu, jakość powietrza i dostęp do natury.",
-    psychology: "Teoria Przywracania Uwagi (ART, Kaplan) oraz hipoteza biofilii (Wilson) – brak kontaktu z naturą i przeciążenie bodźcami miejskimi nasilają chroniczne zmęczenie poznawcze.",
-    philosophy: "Ekofilozofia i determinizm przestrzenny – ukształtowanie krajobrazu współtworzy nawyki, kulturę oraz schematy percepcyjne człowieka.",
+    psychology: "Teoria Przywracania Uwagi (ART, Kaplan) oraz hipoteza biofilii (Wilson): brak kontaktu z naturą i przeciążenie bodźcami miejskimi nasilają chroniczne zmęczenie poznawcze.",
+    philosophy: "Ekofilozofia i determinizm przestrzenny: ukształtowanie krajobrazu współtworzy nawyki, kulturę oraz schematy percepcyjne człowieka.",
     science: "Zanieczyszczenie powietrza i brak naturalnego światła drastycznie modulują układ odpornościowy, neurogenezę oraz synchronizację rytmu okołodobowego w jądrze nadskrzyżowaniowym (SCN).",
     lifehack: "Ekspozycja fotonowa: rano wyjdź na 10-15 minut na światło dzienne bez okularów przeciwsłonecznych, aby zainicjować wyrzut kortyzolu i zestroić zegar biologiczny.",
     group: 'environmental'
@@ -1308,7 +1308,7 @@ export const MAKRO_NODES: DomainNode[] = [
     title: "Nieświadomość i Obrona",
     description: "Zestaw wypartych treści afektywnych, nieuświadomionych schematów oraz mechanizmów obronnych chroniących spójność ego.",
     psychology: "Psychologia analityczna C.G. Junga (archetyp Cienia, projekcja) oraz taksonomia mechanizmów obronnych (Anna Freud, George Vaillant).",
-    philosophy: "Krytyka iluzji czystej racjonalności kartezjańskiej – ludzki podmiot nie jest w pełni przejrzysty dla samego siebie (Nietzsche, Freud, Ricoeur).",
+    philosophy: "Krytyka iluzji czystej racjonalności kartezjańskiej: ludzki podmiot nie jest w pełni przejrzysty dla samego siebie (Nietzsche, Freud, Ricoeur).",
     science: "Nieuświadomione przetwarzanie informacji w strukturach podkorowych; potencjał gotowości (readiness potential) wyprzedzający subiektywne poczucie intencji.",
     lifehack: "Analiza projekcji: gdy czyjeś zachowanie wywołuje u Ciebie gwałtowną irytację, zapytaj: „Jaki wyparty aspekt mnie samego ten człowiek nieświadomie mi przypomina?”.",
     group: 'cognitive'
@@ -1317,8 +1317,8 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma4",
     title: "Pamięć Somatyczna (Trauma)",
     description: "Utrwalone w ciele wzorce napięciowe i neurobiologiczne ślady nierozwiązanych przeciążeń stresowych z przeszłości.",
-    psychology: "Traumatologia współczesna (Bessel van der Kolk, Peter Levine) – trauma jako zaburzenie regulacji układu nerwowego przejawiające się przewlekłą nadreaktywnością lub dysocjacją.",
-    philosophy: "Henri Bergson i koncepcja trwania (durée) – przeszłość nie przemija, lecz wnika w teraźniejszość i aktywnie koloryzuje aktualne doświadczenie.",
+    psychology: "Traumatologia współczesna (Bessel van der Kolk, Peter Levine): trauma jako zaburzenie regulacji układu nerwowego przejawiające się przewlekłą nadreaktywnością lub dysocjacją.",
+    philosophy: "Henri Bergson i koncepcja trwania (durée): przeszłość nie przemija, lecz wnika w teraźniejszość i aktywnie koloryzuje aktualne doświadczenie.",
     science: "Wpływ przewlekłego stresu na rozregulowanie osi HPA, nadreaktywność ciała migdałowatego oraz upośledzenie integracji pamięciowej w hipokampie.",
     lifehack: "Praca z ciałem bottom-up: w redukcji utrwalonego stresu wykorzystuj metody somatyczne (TRE, masaż powięziowy, regulację oddechu), bezpośrednio obniżające napięcie tkankowe.",
     group: 'physiological'
@@ -1327,8 +1327,8 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma5",
     title: "Matryca Systemowa",
     description: "Wielopokoleniowy układ relacji rodzinnych, niepisane reguły, lojalności oraz przypisane role społeczne.",
-    psychology: "Psychoterapia systemowa (Bowen, Minuchin) – objaw jednostki jest manifestacją dynamiki całej struktury rodzinnej; zjawisko traumy transgeneracyjnej.",
-    philosophy: "Strukturalizm i relacyjność – tożsamość jednostki jest zakorzeniona w sieci relacji i miejscu zajmowanym w szerszym układzie społecznym.",
+    psychology: "Psychoterapia systemowa (Bowen, Minuchin): objaw jednostki jest manifestacją dynamiki całej struktury rodzinnej; zjawisko traumy transgeneracyjnej.",
+    philosophy: "Strukturalizm i relacyjność: tożsamość jednostki jest zakorzeniona w sieci relacji i miejscu zajmowanym w szerszym układzie społecznym.",
     science: "Wczesnodziecięce wzorce przywiązania kalibrujące neurobiologię układu nagrody, nerw błędny oraz wydzielanie oksytocyny w relacjach.",
     lifehack: "Dekompozycja genogramu: zidentyfikuj powtarzające się w rodzinie schematy życiowe i nazwij je jako zewnętrzne wobec Twoich własnych wartości.",
     group: 'environmental'
@@ -1337,7 +1337,7 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma6",
     title: "Matryca Językowa (Membrana)",
     description: "Siatka pojęciowa, metafory i narracje kulturowe, przez które jednostka filtruje i artykułuje swoje doświadczenie.",
-    psychology: "Psychologia narracyjna (Bruner) i relatywizm językowy – struktura opowieści o własnym życiu decyduje o poczuciu sprawczości i dobrostanie.",
+    psychology: "Psychologia narracyjna (Bruner) i relatywizm językowy: struktura opowieści o własnym życiu decyduje o poczuciu sprawczości i dobrostanie.",
     philosophy: "Martin Heidegger: „Język jest domem bycia”. Język tworzy ramę ontologiczną wyznaczającą horyzont rozumienia świata i własnego cierpienia.",
     science: "Neurolingwistyka: metafory pojęciowe (Lakoff, Johnson) aktywują obszary kory czuciowo-ruchowej odpowiadające za realne doświadczenia fizyczne.",
     lifehack: "Audyt metafor życiowych: zastąp militarne metafory (np. „moje życie to wieczna walka”) ramami rozwojowymi („to wymagający proces budowania kompetencji”).",
@@ -1348,7 +1348,7 @@ export const MAKRO_NODES: DomainNode[] = [
     title: "Kryzysy Rozwojowe",
     description: "Przełomowe momenty w cyklu życia wymuszające reorganizację dotychczasowych schematów tożsamościowych i ról społecznych.",
     psychology: "Teoria rozwoju psychospołecznego Erika Eriksona (8 kryzysów rozwojowych) oraz teoria dezintegracji pozytywnej Kazimierza Dąbrowskiego.",
-    philosophy: "Dialektyka rozwoju (Hegel) – konieczność rozpadu dotychczasowej struktury, aby możliwa była synteza i integracja na wyższym poziomie dojrzałości.",
+    philosophy: "Dialektyka rozwoju (Hegel): konieczność rozpadu dotychczasowej struktury, aby możliwa była synteza i integracja na wyższym poziomie dojrzałości.",
     science: "Neuroplastyczność rozwojowa i fale przycinania synaptycznego (synaptic pruning) w kluczowych fazach dojrzewania kory mózgowej.",
     lifehack: "Normalizacja kryzysu: potraktuj załamanie dotychczasowych schematów jako naturalny sygnał konieczności wejścia na wyższy poziom złożoności poznawczej.",
     group: 'cognitive'
@@ -1357,8 +1357,8 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma8",
     title: "Zeitgeist (Duch Czasu)",
     description: "Dominujące narracje epoki, normy ekonomiczne, trendy technologiczne oraz zbiorowe lęki i aspiracje społeczeństwa.",
-    psychology: "Socjologia emocji i psychologia społeczna – presja optymalizacyjna, zjawisko FOMO i kultura autopromocji generowane przez współczesne media.",
-    philosophy: "Michel Foucault – koncepcja biopolityki i reżimów dyskursywnych (episteme): epoka wyznacza niepisane granice normy i racjonalności.",
+    psychology: "Socjologia emocji i psychologia społeczna: presja optymalizacyjna, zjawisko FOMO i kultura autopromocji generowane przez współczesne media.",
+    philosophy: "Michel Foucault: koncepcja biopolityki i reżimów dyskursywnych (episteme): epoka wyznacza niepisane granice normy i racjonalności.",
     science: "Dynamika rozprzestrzeniania się memów kulturowych i zarażenia afektywnego w sieciach złożonych i mediach cyfrowych.",
     lifehack: "Higiena informacyjna: radykalnie ogranicz powiadomienia z serwisów informacyjnych i mediów społecznościowych, chroniąc uwagę przed sztucznym przebodźcowaniem.",
     group: 'environmental'
@@ -1367,8 +1367,8 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma9",
     title: "Wektor Egzystencjalny (Atraktor)",
     description: "Nadrzędne poczucie sensu, hierarchia wartości i długofalowa misja integrująca codzienne wybory jednostki.",
-    psychology: "Logoterapia Viktora Frankla – wola sensu jako podstawowa siła motywacyjna człowieka; poczucie celu jako kluczowy bufor rezyliencji psychicznej.",
-    philosophy: "Egzystencjalizm (Sartre, Camus, Frankl) – konfrontacja z wolnością i konieczność samodzielnego ufundowania sensu własnego istnienia.",
+    psychology: "Logoterapia Viktora Frankla: wola sensu jako podstawowa siła motywacyjna człowieka; poczucie celu jako kluczowy bufor rezyliencji psychicznej.",
+    philosophy: "Egzystencjalizm (Sartre, Camus, Frankl): konfrontacja z wolnością i konieczność samodzielnego ufundowania sensu własnego istnienia.",
     science: "Obecność celu wiąże się ze zwiększoną plastycznością kory przedczołowej, niższą ekspresją genów prozapalnych i niższym ryzykiem otępienia w podeszłym wieku.",
     lifehack: "Ćwiczenie perspektywy ostatecznej: sformułuj 3 fundamentalne zasady, według których chciałbyś, aby oceniono Twoje życie z perspektywy jego końca.",
     group: 'executive'
@@ -1377,9 +1377,9 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma10",
     title: "Czynnik Chaosu",
     description: "Nieprzewidywalne zdarzenia losowe, fluktuacje rzeczywistości i zjawiska typu Czarny Łabędź burzące ustalone plany.",
-    psychology: "Wzrost potraumatyczny (PTG, Tedeschi, Calhoun) – reorganizacja struktur psychicznych i wykształcenie wyższej odporności po konfrontacji z kryzysem.",
-    philosophy: "Stoicka akceptacja rzeczywistości (Amor Fati) oraz etyka Nietzschego – traktowanie nieprzewidywalnych trudności jako tworzywa do wzmocnienia woli.",
-    science: "Termodynamika nierównowagowa i teoria układów złożonych – układy adaptacyjne budują wyższy stopień uporządkowania poprzez absorpcję fluktuacji.",
+    psychology: "Wzrost potraumatyczny (PTG, Tedeschi, Calhoun): reorganizacja struktur psychicznych i wykształcenie wyższej odporności po konfrontacji z kryzysem.",
+    philosophy: "Stoicka akceptacja rzeczywistości (Amor Fati) oraz etyka Nietzschego: traktowanie nieprzewidywalnych trudności jako tworzywa do wzmocnienia woli.",
+    science: "Termodynamika nierównowagowa i teoria układów złożonych: układy adaptacyjne budują wyższy stopień uporządkowania poprzez absorpcję fluktuacji.",
     lifehack: "Projektowanie antykruchości (Taleb): twórz bufory bezpieczeństwa (finansowe, emocjonalne i czasowe), aby nieoczekiwana anomalia stawała się impulsem do adaptacji.",
     group: 'awareness'
   },
@@ -1388,7 +1388,7 @@ export const MAKRO_NODES: DomainNode[] = [
     title: "Technosfera i Sieć",
     description: "Środowisko cyfrowe: urządzenia, algorytmy i sieci informacyjne pośredniczące w interakcji człowieka z rzeczywistością.",
     psychology: "Fragmentacja uwagi i stan ciągłej częściowej uwagi (continuous partial attention), prowadzące do przestymulowania układu nagrody.",
-    philosophy: "Teoria rozszerzonego umysłu (Andy Clark, David Chalmers) – urządzenia cyfrowe stanowią funkcjonalne przedłużenie biologicznego aparatu poznawczego.",
+    philosophy: "Teoria rozszerzonego umysłu (Andy Clark, David Chalmers): urządzenia cyfrowe stanowią funkcjonalne przedłużenie biologicznego aparatu poznawczego.",
     science: "Neurobiologiczny koszt ciągłego przełączania zadań (task-switching penalty); wpływ światła o krótkiej długości fali na supresję melatoniny.",
     lifehack: "Strefy beztechnologiczne: wprowadź fizyczny zakaz używania smartfona w sypialni oraz przez pierwsze 45 minut po przebudzeniu.",
     group: 'environmental'
@@ -1457,7 +1457,7 @@ export const MAKRO_LINKS: DomainLink[] = [
     label: 'Infostruktura',
     description: 'Duch epoki tworzy technologię, która z kolei redefiniuje duch czasów.',
     psychology: 'Uzależnienie od bodźców cyfrowych w nowoczesności.',
-    philosophy: 'Teoria mediów McLuhana – medium jest przekazem.',
+    philosophy: 'Teoria mediów McLuhana: medium jest przekazem.',
     science: 'Przebudowa szlaków dopaminowych przez algorytmy sieciowe.',
     lifehack: 'Rób cyfrowy detoks raz w tygodniu.'
   },
@@ -1470,7 +1470,7 @@ export const MAKRO_LINKS: DomainLink[] = [
     label: 'Ewolucja Ról Społecznych',
     description: 'Normy socjologiczne danych czasów dyktują podział ról w rodzinie i grupie.',
     psychology: 'Wpływ dyskursu kulturowego na tożsamość rolizowaną.',
-    philosophy: 'Foucault – władza dyskursu nad zachowaniem jednostek.',
+    philosophy: 'Foucault: władza dyskursu nad zachowaniem jednostek.',
     science: 'Presja społeczna modulująca poziom hormonów przywiązania.',
     lifehack: 'Sprawdź, które ze swoich ról przyjąłeś bezrefleksyjnie ze społeczeństwa.'
   },
@@ -1483,7 +1483,7 @@ export const MAKRO_LINKS: DomainLink[] = [
     label: 'Granice Poznania',
     description: 'Język i kultura próbują schwytać w słowa nieświadome pędy, tworząc napięcie.',
     psychology: 'Symbolizacja nieświadomego w psychoanalizie.',
-    philosophy: 'Wittgenstein – to o czym nie można mówić, o tym należy milczeć.',
+    philosophy: 'Wittgenstein: to o czym nie można mówić, o tym należy milczeć.',
     science: 'Sprzężenie między korą językową a strukturami głębokimi mózgu.',
     lifehack: 'Nie próbuj każdego odczucia racjonalizować słowami.'
   },
@@ -1495,7 +1495,7 @@ export const MAKRO_LINKS: DomainLink[] = [
     direction: 'both',
     label: 'Rozpad Lojalności',
     description: 'Dojrzewanie i kryzys indywidualny zmuszają do zakwestionowania sztywnych reguł rodowych.',
-    psychology: 'Indywiduacja według Junga – wychodzenie ze skryptu rodzinnego.',
+    psychology: 'Indywiduacja według Junga: wychodzenie ze skryptu rodzinnego.',
     philosophy: 'Bunt egzystencjalny przeciw tradycji.',
     science: 'Przebudowa połączeń synaptycznych w korze przedczołowej u progu dojrzałości.',
     lifehack: 'Zaakceptuj fakt, że rozwój czasem wymaga niepoprawności wobec oczekiwań innych.'

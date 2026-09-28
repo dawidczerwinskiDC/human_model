@@ -449,7 +449,7 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
 
     const symbol = dl.direction === 'both' ? '⇄' : '➔';
     document.getElementById('node-title')!.textContent = `${fromNode.title} ${symbol} ${toNode.title}`;
-    document.getElementById('node-desc')!.textContent = `${dl.label} — ${dl.description}`;
+    document.getElementById('node-desc')!.textContent = `${dl.label}: ${dl.description}`;
     document.getElementById('node-psych')!.textContent = dl.psychology;
     document.getElementById('node-phil')!.textContent = dl.philosophy;
     document.getElementById('node-sci')!.textContent = dl.science;
@@ -602,7 +602,8 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
         
         ctx.font = "14px Inter";
         ctx.fillStyle = 'rgba(0, 229, 255, 0.5)';
-        ctx.fillText("MATRYCA JĘZYKOWA (MEMBRANA)", centerX - 120, centerY - radius - 10);
+        ctx.textAlign = 'center';
+        ctx.fillText("MATRYCA JĘZYKOWA (MEMBRANA KULTUROWA)", centerX, centerY - radius - 10);
       }
     }
   });

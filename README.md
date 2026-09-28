@@ -1,27 +1,27 @@
-# Human Model
+# Human Model: Mapa Poznawczo-Biologiczna Człowieka
 
-Interaktywna mapa modeli poznawczych, neurobiologicznych i filozoficznych służąca do systematycznej dekompozycji ludzkich zachowań, stanów afektywnych i decyzji.
+Systematyczna mapa modeli neurobiologicznych, psychologicznych i filozoficznych służąca do precyzyjnej dekompozycji ludzkich zachowań, stanów afektywnych i decyzji.
 
-## Architektura Modelu
+## Architektura i Skale Czasowe
 
-System operuje na dwóch sprzężonych ze sobą skalach czasowych i funkcjonalnych:
+System integruje dwie sprzężone skale funkcjonowania organizmu:
 
-- **Mikro (Tu i Teraz)** – procesy zachodzące w ułamkach sekund i minutach: uwaga, hamowanie wykonawcze, pętle nawykowe, biochemia mózgu, interocepcja oraz natychmiastowe reakcje afektywne na bodźce środowiskowe.
-- **Makro (Całe Życie)** – długofalowy fundament biologiczny i kulturowy: niedopasowanie ewolucyjne, pamięć somatyczna, matryca systemowa, kryzysy rozwojowe, dynamika epoki oraz wektor egzystencjalny.
+1. **Mikro (Tu i teraz):** Procesy zachodzące w horyzoncie milisekund, sekund i minut: metauważność Obserwatora (m1), wola wykonawcza (m2), strumień myśli (m3), dynamika afektu (m4), impulsy (m5), działania motoryczne (m6), sygnały interoceptywne (m7), bieżące przekonania (m8), bodźce środowiskowe (m9), struktura językowa (m10), zasoby metaboliczne (m11) oraz rezonans interpersonalny (m13).
+2. **Makro (Fundament życiowy):** Długoterminowe uwarunkowania biologiczne i kulturowe: genetyka i fizjologia (ma1), środowisko geograficzne (ma2), mechanizmy obronne (ma3), pamięć somatyczna traumy (ma4), matryca relacji systemowych (ma5), język epoki (ma6), kryzysy tożsamościowe (ma7), uwarunkowania Zeitgeistu (ma8), wektor egzystencjalny (ma9), zdarzenia losowe (ma10) oraz technosfera cyfrowa (ma11).
 
-Każdy węzeł oraz relacja w grafie opiera się na 4 filarach analitycznych:
-1. **Psychologia** (nurt terapeutyczny, modele poznawczo-behawioralne, ACT, psychoanaliza, terapia systemowa)
-2. **Filozofia** (stoicyzm, fenomenologia, egzystencjalizm, pragmatyzm, hermeneutyka)
-3. **Nauka** (neurobiologia, fizjologia, sieci neuronalne DMN/SN/CEN, neuroendokrynologia)
-4. **Wskazówka Operacyjna** (precyzyjny protokół behawioralny i psychofizjologiczny)
+## Cztery Filary Analityczne
 
-## Silnik Analityczny (AI Tracer)
+Każdy węzeł oraz relacja w grafie opiera się na 4 filarach wiedzy:
+- **Psychologia:** Paradygmaty poznawczo-behawioralne (CBT), trzecia fala (ACT, DBT), psychologia humanistyczna i systemowa.
+- **Filozofia:** Fenomenologia, epistemologia krytyczna, stoicyzm, pragmatyzm oraz egzystencjalizm.
+- **Neurobiologia i fizjologia:** Układ autonomiczny, sieci neuronalne (DMN, CEN, Salience Network), neuroendokrynologia i interocepcja.
+- **Protokół operacyjny:** Precyzyjna, wykonalna natychmiast procedura behawioralna lub somatyczna.
 
-Aplikacja integruje wieloetapowy moduł wnioskowania AI (OpenRouter / LLM), który dokonuje dekompozycji opisanych sytuacji życiowych, trasuje ścieżkę przyczynowo-skutkową na grafie i generuje konkretne punkty interwencji behawioralnej.
+## Analiza Sytuacji (Silnik Wnioskujący)
 
-## Technologia
+Moduł analityczny umożliwia rozbicie dowolnego zdarzenia lub tekstu na nieprzerwany ciąg przyczynowo-skutkowy w grafie, lokalizację kluczowego ogniwa reakcji oraz wygenerowanie celowanego protokołu interwencji.
 
-- **Frontend:** Vite, TypeScript, Vanilla CSS, Vis.js Network, Lucide Icons.
-- **Weryfikacja typów:** `tsc --noEmit`
-- **Budowanie:** `npm run build`
+## Weryfikacja Techniczna
 
+- Sprawdzenie typów: `npx tsc --noEmit`
+- Budowa produkcyjna: `npm run build`

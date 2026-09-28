@@ -56,8 +56,8 @@ export class AiTracerPanel {
         <div class="ai-title-wrap">
           <div class="ai-icon-badge"><i data-lucide="sparkles"></i></div>
           <div>
-            <h2>Analiza Sytuacyjna AI</h2>
-            <p class="ai-subtitle">Interaktywna dekompozycja psychomechaniki i biologii zachowań</p>
+            <h2>Analiza Sytuacji</h2>
+            <p class="ai-subtitle">Identyfikacja zależności między ciałem, afektem a świadomością</p>
           </div>
         </div>
         <div class="ai-header-actions">
@@ -74,33 +74,33 @@ export class AiTracerPanel {
       </div>
 
       <div id="ai-settings-drawer" class="ai-settings-drawer hidden">
-        <h4><i data-lucide="key"></i> Ustawienia API (OpenRouter / Google AI Studio)</h4>
+        <h4><i data-lucide="key"></i> Konfiguracja dostępu do modelu</h4>
         <label>
           Klucz API (OpenRouter lub Google AI Studio):
           <input type="password" id="input-openrouter-key" placeholder="sk-or-v1-... lub AIzaSy..." value="${savedKey}" />
         </label>
         <label>
-          Model Domyślny OpenRouter:
+          Model wnioskujący (OpenRouter):
           <select id="select-openrouter-model" class="model-select">
-            <option value="google/gemma-4-31b-it:free" ${savedModel === 'google/gemma-4-31b-it:free' ? 'selected' : ''}>Google Gemma 4 31B (Free) — (Rekomendowany)</option>
-            <option value="openrouter/free" ${savedModel === 'openrouter/free' ? 'selected' : ''}>Auto OpenRouter Router (Free) — (Rekomendowany Auto)</option>
-            <option value="google/gemma-4-26b-a4b-it:free" ${savedModel === 'google/gemma-4-26b-a4b-it:free' ? 'selected' : ''}>Google Gemma 4 26B A4B (Free) — (Szybki)</option>
-            <option value="nvidia/nemotron-3-super-120b-a12b:free" ${savedModel === 'nvidia/nemotron-3-super-120b-a12b:free' ? 'selected' : ''}>NVIDIA Nemotron 3 Super 120B (Free)</option>
-            <option value="nvidia/nemotron-3-ultra-550b-a55b:free" ${savedModel === 'nvidia/nemotron-3-ultra-550b-a55b:free' ? 'selected' : ''}>NVIDIA Nemotron 3 Ultra 550B (Free - 1M Kontekst)</option>
-            <option value="openai/gpt-oss-20b:free" ${savedModel === 'openai/gpt-oss-20b:free' ? 'selected' : ''}>OpenAI GPT OSS 20B (Free)</option>
+            <option value="google/gemma-4-31b-it:free" ${savedModel === 'google/gemma-4-31b-it:free' ? 'selected' : ''}>Google Gemma 4 31B (Darmowy, zalecany)</option>
+            <option value="openrouter/free" ${savedModel === 'openrouter/free' ? 'selected' : ''}>OpenRouter Auto Router (Darmowy)</option>
+            <option value="google/gemma-4-26b-a4b-it:free" ${savedModel === 'google/gemma-4-26b-a4b-it:free' ? 'selected' : ''}>Google Gemma 4 26B (Darmowy, szybki)</option>
+            <option value="nvidia/nemotron-3-super-120b-a12b:free" ${savedModel === 'nvidia/nemotron-3-super-120b-a12b:free' ? 'selected' : ''}>NVIDIA Nemotron 3 Super 120B (Darmowy)</option>
+            <option value="nvidia/nemotron-3-ultra-550b-a55b:free" ${savedModel === 'nvidia/nemotron-3-ultra-550b-a55b:free' ? 'selected' : ''}>NVIDIA Nemotron 3 Ultra 550B (Darmowy, okno 1M)</option>
+            <option value="openai/gpt-oss-20b:free" ${savedModel === 'openai/gpt-oss-20b:free' ? 'selected' : ''}>OpenAI GPT OSS 20B (Darmowy)</option>
           </select>
         </label>
         <label>
-          Poziom Myślenia AI (Reasoning Effort):
+          Głębokość wnioskowania (Reasoning Effort):
           <select id="select-openrouter-reasoning" class="model-select">
-            <option value="low" ${savedReasoning === 'low' ? 'selected' : ''}>Niski (Szybka analiza)</option>
-            <option value="medium" ${savedReasoning === 'medium' ? 'selected' : ''}>Średni (Zbalansowany)</option>
-            <option value="high" ${savedReasoning === 'high' ? 'selected' : ''}>Wysoki (Maksymalnie głęboki ślad)</option>
+            <option value="low" ${savedReasoning === 'low' ? 'selected' : ''}>Niski: szybka rekonstrukcja ścieżki</option>
+            <option value="medium" ${savedReasoning === 'medium' ? 'selected' : ''}>Średni: zbalansowana analiza procesów</option>
+            <option value="high" ${savedReasoning === 'high' ? 'selected' : ''}>Wysoki: pełna dekompozycja wielowymiarowa</option>
           </select>
         </label>
         <div class="settings-actions">
-          <button id="btn-save-settings" class="btn-save-sm">Zapisz Ustawienia</button>
-          <button id="btn-clear-settings" class="btn-clear-sm" style="margin-left: 8px; background: transparent; border: 1px solid var(--border-color, #444); color: #ff6b6b; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Usuń Klucz</button>
+          <button id="btn-save-settings" class="btn-save-sm">Zapisz ustawienia</button>
+          <button id="btn-clear-settings" class="btn-clear-sm" style="margin-left: 8px; background: transparent; border: 1px solid var(--border-color, #444); color: #ff6b6b; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Usuń klucz API</button>
         </div>
       </div>
 
@@ -111,10 +111,10 @@ export class AiTracerPanel {
             <div class="login-icon-badge">
               <i data-lucide="shield-lock"></i>
             </div>
-            <h3>Wymagane Logowanie / Klucz API</h3>
+            <h3>Dostęp do modelu analitycznego</h3>
             <p>
-              Darmowa analiza behawioralna AI wymaga połączenia z Twoim darmowym kontem OpenRouter.
-              Zaloguj się przez Google, aby pobrać Twój osobisty API Key i odblokować analizę.
+              Do zmapowania sytuacji na grafie potrzebny jest klucz modelu językowego.
+              Możesz zalogować się przez OpenRouter lub podać własny klucz w ustawieniach.
             </p>
             <button id="btn-login-openrouter" class="btn-openrouter-login">
               <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18">
@@ -123,10 +123,10 @@ export class AiTracerPanel {
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
               </svg>
-              <span>Zaloguj się przez Google / OpenRouter</span>
+              <span>Zaloguj się przez OpenRouter (Google)</span>
             </button>
             <div class="login-wall-footer">
-              <span>Masz własny klucz API? <button id="btn-open-settings-link" class="btn-link">Wklej go w Ustawieniach</button></span>
+              <span>Masz własny klucz API? <button id="btn-open-settings-link" class="btn-link">Wprowadź go w ustawieniach</button></span>
             </div>
           </div>
         </div>
@@ -134,48 +134,48 @@ export class AiTracerPanel {
         <!-- INPUT SECTION -->
         <section id="ai-input-section" class="ai-input-section">
           <div class="ai-mode-selector-wrap" style="margin-bottom: 10px;">
-            <span class="mode-selector-label" style="font-size: 0.82rem; color: #888; display: block; margin-bottom: 4px;">Tryb Analizy:</span>
+            <span class="mode-selector-label" style="font-size: 0.82rem; color: #888; display: block; margin-bottom: 4px;">Typ analizowanej treści:</span>
             <div class="mode-tabs" style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button class="mode-tab active" data-mode="behavioral" style="padding: 6px 12px; border-radius: 6px; background: rgba(255,255,255,0.08); border: 1px solid var(--border-color, #444); color: #fff; cursor: pointer; font-size: 0.85rem;"><i data-lucide="message-square" style="width:14px; height:14px; vertical-align:-2px;"></i> Sytuacja Behawioralna</button>
-              <button class="mode-tab" data-mode="literary" style="padding: 6px 12px; border-radius: 6px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color, #333); color: #aaa; cursor: pointer; font-size: 0.85rem;"><i data-lucide="music" style="width:14px; height:14px; vertical-align:-2px;"></i> Tekst / Poezja / Piosenka</button>
-              <button class="mode-tab" data-mode="philosophical" style="padding: 6px 12px; border-radius: 6px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color, #333); color: #aaa; cursor: pointer; font-size: 0.85rem;"><i data-lucide="landmark" style="width:14px; height:14px; vertical-align:-2px;"></i> Filozofia & Sztuka</button>
+              <button class="mode-tab active" data-mode="behavioral" style="padding: 6px 12px; border-radius: 6px; background: rgba(255,255,255,0.08); border: 1px solid var(--border-color, #444); color: #fff; cursor: pointer; font-size: 0.85rem;"><i data-lucide="message-square" style="width:14px; height:14px; vertical-align:-2px;"></i> Reakcja i zachowanie</button>
+              <button class="mode-tab" data-mode="literary" style="padding: 6px 12px; border-radius: 6px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color, #333); color: #aaa; cursor: pointer; font-size: 0.85rem;"><i data-lucide="music" style="width:14px; height:14px; vertical-align:-2px;"></i> Utwór literacki lub tekst piosenki</button>
+              <button class="mode-tab" data-mode="philosophical" style="padding: 6px 12px; border-radius: 6px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color, #333); color: #aaa; cursor: pointer; font-size: 0.85rem;"><i data-lucide="landmark" style="width:14px; height:14px; vertical-align:-2px;"></i> Koncepcja filozoficzna lub dzieło</button>
             </div>
           </div>
 
           <div class="ai-dimension-selector-wrap" style="margin-bottom: 12px;">
-            <span class="mode-selector-label" style="font-size: 0.82rem; color: #888; display: block; margin-bottom: 4px;">Akcent Wymiaru (3D):</span>
+            <span class="mode-selector-label" style="font-size: 0.82rem; color: #888; display: block; margin-bottom: 4px;">Punkt ciężkości analizy:</span>
             <div class="dimension-chips" style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button class="dim-chip active" data-dim="balanced" style="padding: 4px 10px; border-radius: 12px; background: rgba(79, 172, 254, 0.2); border: 1px solid #4facfe; color: #4facfe; cursor: pointer; font-size: 0.8rem;">⚖️ Zbalansowany</button>
-              <button class="dim-chip" data-dim="philosophy" style="padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: #aaa; cursor: pointer; font-size: 0.8rem;">🏛️ Filozofia</button>
-              <button class="dim-chip" data-dim="psychology" style="padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: #aaa; cursor: pointer; font-size: 0.8rem;">🧘 Psychologia</button>
-              <button class="dim-chip" data-dim="science" style="padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: #aaa; cursor: pointer; font-size: 0.8rem;">🧠 Nauka</button>
+              <button class="dim-chip active" data-dim="balanced" style="padding: 4px 10px; border-radius: 12px; background: rgba(79, 172, 254, 0.2); border: 1px solid #4facfe; color: #4facfe; cursor: pointer; font-size: 0.8rem;">Zrównoważony</button>
+              <button class="dim-chip" data-dim="philosophy" style="padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: #aaa; cursor: pointer; font-size: 0.8rem;">Filozofia i ontologia</button>
+              <button class="dim-chip" data-dim="psychology" style="padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: #aaa; cursor: pointer; font-size: 0.8rem;">Psychologia poznawcza</button>
+              <button class="dim-chip" data-dim="science" style="padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: #aaa; cursor: pointer; font-size: 0.8rem;">Neurobiologia i fizjologia</button>
             </div>
           </div>
 
-          <label for="ai-story-input" id="input-label-text" class="input-label">Opisz zdarzenie ze swojego dnia:</label>
-          <textarea id="ai-story-input" rows="4" placeholder="np. Po całym tygodniu pracy bez ani jednego dnia regeneracji doszło do gwałtownej kłótni z bliską osobą. Co zaszło pod spodem?"></textarea>
+          <label for="ai-story-input" id="input-label-text" class="input-label">Opisz konkretną sytuację lub fragment doświadczenia:</label>
+          <textarea id="ai-story-input" rows="4" placeholder="np. Po wyczerpującym tygodniu pracy drobna uwaga bliskiej osoby wywołała we mnie gwałtowny wybuch gniewu, mimo wcześniejszych postanowień zachowania spokoju."></textarea>
           
           <div class="ai-presets-wrap">
-            <span class="presets-label">Szybkie przykłady:</span>
+            <span class="presets-label">Przykładowe sytuacje:</span>
             <div id="presets-chips-container" class="presets-chips">
-              <button class="preset-chip" data-preset="Po całym tygodniu pracy bez ani jednego dnia regeneracji doszło do gwałtownej kłótni z bliską osobą. Co zaszło pod spodem?">💬 Kłótnia po przemęczeniu</button>
-              <button class="preset-chip" data-preset="Mimo postanowienia diety, po stresującej rozmowie z przełożonym sięgnąłem po wysokokaloryczne przekąski.">🍔 Regulacja stresu jedzeniem</button>
-              <button class="preset-chip" data-preset="Od trzech dni odkładam wysłanie trudnego maila z wyjaśnieniem błędu w projekcie i odczuwam somatyczny ucisk w żołądku.">⏰ Prokrastynacja i lęk</button>
-              <button class="preset-chip" data-preset="Gdy ktoś zajechał mi drogę w korku, poczułem gwałtowny wyrzut wściekłości i uderzyłem w kierownicę.">⚡ Impulsywny wybuch złości</button>
+              <button class="preset-chip" data-preset="Po całym tygodniu pracy bez regeneracji drobna uwaga bliskiej osoby wywołała gwałtowny wybuch gniewu. Reakcja była całkowicie niewspółmierna do bodźca.">Przemęczenie i spadek samokontroli</button>
+              <button class="preset-chip" data-preset="Mimo postanowienia o dyscyplinie, po trudnej rozmowie z przełożonym automatycznie sięgnąłem po jedzenie, próbując stłumić napięcie w ciele.">Kompensacja napięcia jedzeniem</button>
+              <button class="preset-chip" data-preset="Od kilku dni odkładam wysłanie wiadomości z przyznaniem się do błędu w projekcie. Przy każdej próbie otwarcia skrzynki odczuwam fizyczny ucisk w żołądku i uciekam w inne zadania.">Odwlekanie trudnej konfrontacji</button>
+              <button class="preset-chip" data-preset="Gdy inny kierowca zajechał mi drogę, poczułem natychmiastowy przypływ wściekłości i uderzyłem w kierownicę, działając szybciej niż jakakolwiek racjonalna myśl.">Gwałtowny odruch złości w korku</button>
             </div>
           </div>
 
           <button id="btn-start-interview" class="btn-primary-ai">
             <i data-lucide="help-circle"></i>
-            <span>Przeanalizuj Sytuację (Wywiad Doprecyzowujący)</span>
+            <span>Rozpocznij analizę (3 pytania doprecyzowujące)</span>
           </button>
         </section>
 
         <!-- STAGE 2: CLARIFYING QUESTIONS INTERVIEW -->
         <div id="ai-interview-wrapper" class="ai-interview-wrapper hidden">
           <div class="interview-header-card">
-            <h3><i data-lucide="message-square"></i> Doprecyzowanie Kontekstu (3 Pytania AI)</h3>
-            <p>Aby analiza precyzyjnie odzwierciedlała Twój stan, odpowiedz zwięźle na poniższe pytania:</p>
+            <h3><i data-lucide="message-square"></i> Doprecyzowanie kontekstu</h3>
+            <p>Krótkie odpowiedzi na poniższe pytania pozwolą precyzyjnie ustalić przebieg reakcji i zaangażowane struktury modelu:</p>
           </div>
 
           <div id="interview-questions-list" class="interview-questions-list"></div>
@@ -183,11 +183,11 @@ export class AiTracerPanel {
           <div class="interview-actions">
             <button id="btn-submit-interview" class="btn-primary-ai">
               <i data-lucide="brain-circuit"></i>
-              <span>Wygeneruj Głęboki Ślad AI</span>
+              <span>Odtwórz ścieżkę w modelu</span>
             </button>
             <button id="btn-skip-interview" class="btn-secondary-ai">
               <i data-lucide="zap"></i>
-              <span>Pomiń wywiad i generuj od razu</span>
+              <span>Pomiń pytania i przejdź do analizy</span>
             </button>
           </div>
         </div>
@@ -197,22 +197,22 @@ export class AiTracerPanel {
           <div class="ai-stage-progress">
             <div class="stage-step" data-stage="1">
               <span class="step-num-badge">1</span>
-              <span>Ścieżka Węzłów</span>
+              <span>Ścieżka w grafie</span>
             </div>
             <div class="stage-step-arrow">➔</div>
             <div class="stage-step" data-stage="2">
               <span class="step-num-badge">2</span>
-              <span>Dekompozycja 3D</span>
+              <span>Analiza wielowymiarowa</span>
             </div>
             <div class="stage-step-arrow">➔</div>
             <div class="stage-step" data-stage="3">
               <span class="step-num-badge">3</span>
-              <span>Synteza & Stoper</span>
+              <span>Synteza i protokół</span>
             </div>
           </div>
 
           <div class="ai-spinner"></div>
-          <p id="ai-loading-text">Inicjalizacja 3-etapowego pipeline'u analizy...</p>
+          <p id="ai-loading-text">Analizuję sytuację i wyznaczam sekwencję przejść w modelu...</p>
         </div>
 
         <div id="ai-error-box" class="ai-error-box hidden">
@@ -225,15 +225,15 @@ export class AiTracerPanel {
           <!-- CONTEXT HEADER CARD -->
           <div id="result-context-card" class="result-context-card">
             <div class="context-card-top">
-              <h3><i data-lucide="file-text"></i> Kontekst Zgłoszenia i Wywiadu</h3>
-              <button id="btn-edit-story" class="btn-edit-sm"><i data-lucide="edit-2"></i> Edytuj</button>
+              <h3><i data-lucide="file-text"></i> Opis sytuacji i kontekst</h3>
+              <button id="btn-edit-story" class="btn-edit-sm"><i data-lucide="edit-2"></i> Edytuj opis</button>
             </div>
             <div class="context-story-box">
-              <strong>💬 Pierwotny Opis:</strong>
+              <strong>Opis wyjściowy:</strong>
               <p id="context-story-text"></p>
             </div>
             <div id="context-answers-box" class="context-answers-box hidden">
-              <strong>❓ Doprecyzowanie Faktów (Wywiad):</strong>
+              <strong>Odpowiedzi doprecyzowujące:</strong>
               <div id="context-qa-list" class="context-qa-list"></div>
             </div>
           </div>
@@ -241,8 +241,8 @@ export class AiTracerPanel {
           <!-- IDENTIFIED PATH LIVE CARD (STAGE 1 DONE) -->
           <div id="identified-path-card" class="identified-path-card hidden">
             <div class="path-card-header">
-              <h3><i data-lucide="git-commit"></i> Zidentyfikowana Ścieżka Przyczynowo-Skutkowa</h3>
-              <span class="path-ready-badge">Wyznaczono w Etapie 1 ✓</span>
+              <h3><i data-lucide="git-commit"></i> Rozpoznany ciąg przyczynowo-skutkowy</h3>
+              <span class="path-ready-badge">Zidentyfikowano w modelu ✓</span>
             </div>
             <div id="identified-path-chips" class="identified-path-chips"></div>
           </div>
@@ -250,34 +250,34 @@ export class AiTracerPanel {
           <!-- DYNAMIC SYNTHESIS CARD -->
           <div id="result-summary-card" class="result-summary-card hidden">
             <div class="card-header-flex">
-              <h3 id="synthesis-header-title"><i data-lucide="activity"></i> Synteza Mechaniki</h3>
+              <h3 id="synthesis-header-title"><i data-lucide="activity"></i> Dynamika procesu</h3>
               <span id="result-model-badge" class="model-used-badge"></span>
             </div>
             <p id="result-summary-text"></p>
             <div class="root-cause-badge">
-              <strong>Przyczyna Źródłowa:</strong> <span id="result-root-cause"></span>
+              <strong>Kluczowe ogniwo reakcji:</strong> <span id="result-root-cause"></span>
             </div>
           </div>
 
           <div id="observer-card" class="observer-result-card hidden">
-            <h3><i data-lucide="eye"></i> Rola Jaźni / Obserwator (m1)</h3>
+            <h3><i data-lucide="eye"></i> Pozycja Obserwatora (Jaźń)</h3>
             <p id="result-observer-text"></p>
           </div>
 
           <div class="timeline-section">
-            <h3><i data-lucide="list-ordered"></i> Sekwencja Przepływu Kroki</h3>
+            <h3><i data-lucide="list-ordered"></i> Przebieg krok po kroku</h3>
             <div id="timeline-steps-list" class="timeline-steps-list"></div>
           </div>
 
           <div id="lifehack-card" class="lifehack-result-card hidden">
-            <h3><i data-lucide="zap"></i> Wskazówka Operacyjna (Stoper)</h3>
+            <h3><i data-lucide="zap"></i> Protokół interwencji behawioralnej</h3>
             <p id="result-lifehack-text"></p>
           </div>
 
           <div class="results-export-actions">
             <button id="btn-copy-report" class="btn-export-primary">
               <i data-lucide="copy"></i>
-              <span>Kopiuj Pełny Raport Analizy (.md)</span>
+              <span>Kopiuj raport w formacie Markdown</span>
             </button>
           </div>
         </div>
@@ -898,28 +898,28 @@ export class AiTracerPanel {
 
     if (mode === 'literary') {
       if (labelText) labelText.textContent = 'Wklej tekst utworu, piosenki lub wiersza:';
-      if (textarea) textarea.placeholder = 'Wklej słowa piosenki (np. MARINA - Ancient Dreams in a Modern Land) lub wiersza...';
+      if (textarea) textarea.placeholder = 'Wklej słowa piosenki (np. MARINA: Ancient Dreams in a Modern Land) lub wiersza...';
       container.innerHTML = `
-        <button class="preset-chip" data-preset="You don't have to be like everybody else\nYou don't have to fit into the norm\nYou are not here to conform\nI am here to take a look inside myself\nRecognize that I could be the eye, the eye of the storm\n\nI am not my body, not my mind or my brain (Ha!)\nNot my thoughts or feelings, I am not my DNA\nI am the observer, I'm a witness of life">🎵 MARINA - Ancient Dreams</button>
-        <button class="preset-chip" data-preset="Nic dwa razy się nie zdarza\ni nie zdarzy. Z tej przyczyny\nzrodziliśmy się bez wprawy\ni pomrzemy bez rutyny.\n\nChoćbyśmy uczniami byli\nnajtępszymi w szkole świata,\nnie będziemy poprawiali\nżadnej zimy ani lata.">📜 W. Szymborska - Nic dwa razy</button>
-        <button class="preset-chip" data-preset="Często dla rozrywki męże z załogi\nChwytają albatrosy, te pyszne ptaki morskie,\nCo płyną za statkiem, jak orły podniebne,\nNad gorzkimi falami, towarzysze podróżne.">🎧 Baudelaire - Albatros</button>
+        <button class="preset-chip" data-preset="You don't have to be like everybody else\nYou don't have to fit into the norm\nYou are not here to conform\nI am here to take a look inside myself\nRecognize that I could be the eye, the eye of the storm\n\nI am not my body, not my mind or my brain (Ha!)\nNot my thoughts or feelings, I am not my DNA\nI am the observer, I'm a witness of life">MARINA: Ancient Dreams</button>
+        <button class="preset-chip" data-preset="Nic dwa razy się nie zdarza\ni nie zdarzy. Z tej przyczyny\nzrodziliśmy się bez wprawy\ni pomrzemy bez rutyny.\n\nChoćbyśmy uczniami byli\nnajtępszymi w szkole świata,\nnie będziemy poprawiali\nżadnej zimy ani lata.">W. Szymborska: Nic dwa razy</button>
+        <button class="preset-chip" data-preset="Często dla rozrywki męże z załogi\nChwytają albatrosy, te pyszne ptaki morskie,\nCo płyną za statkiem, jak orły podniebne,\nNad gorzkimi falami, towarzysze podróżne.">Baudelaire: Albatros</button>
       `;
     } else if (mode === 'philosophical') {
       if (labelText) labelText.textContent = 'Wpisz myśl filozoficzną, aforyzm lub opis dzieła sztuki:';
       if (textarea) textarea.placeholder = 'np. Epiktet: Nie same rzeczy niepokoją ludzi, lecz ich wyobrażenia o rzeczach...';
       container.innerHTML = `
-        <button class="preset-chip" data-preset="Nie same rzeczy niepokoją ludzi, lecz ich wyobrażenia i przekonania o tych rzeczach. Gdy doznajemy trudności, nie obwiniajmy innych, lecz samych siebie i nasze własne sądy.">🏛️ Epiktet - Rozmyślania (Stoicyzm)</button>
-        <button class="preset-chip" data-preset="Edvard Munch - Krzyk (1893). Obraz przedstawia postać trzymającą się za głowę z szeroko otwartymi ustami na tle płonącego nieba. Wizualizacja lęku egzystencjalnego i ucieczki przed przebodźcowaniem.">🎨 Munch - Krzyk (Symbolizm)</button>
-        <button class="preset-chip" data-preset="Człowiek jest skazany na wolność. Skazany, ponieważ sam siebie nie stworzył, a jednak wolny, gdyż raz rzucony w świat, jest odpowiedzialny za wszystko, co czyni.">💭 J.P. Sartre - Egzystencjalizm</button>
+        <button class="preset-chip" data-preset="Nie same rzeczy niepokoją ludzi, lecz ich wyobrażenia i przekonania o tych rzeczach. Gdy doznajemy trudności, nie obwiniajmy innych, lecz samych siebie i nasze własne sądy.">Epiktet: Rozmyślania (Stoicyzm)</button>
+        <button class="preset-chip" data-preset="Edvard Munch: Krzyk (1893). Obraz przedstawia postać trzymającą się za głowę z szeroko otwartymi ustami na tle płonącego nieba. Wizualizacja lęku egzystencjalnego i ucieczki przed przebodźcowaniem.">Munch: Krzyk (Symbolizm)</button>
+        <button class="preset-chip" data-preset="Człowiek jest skazany na wolność. Skazany, ponieważ sam siebie nie stworzył, a jednak wolny, gdyż raz rzucony w świat, jest odpowiedzialny za wszystko, co czyni.">J.P. Sartre: Egzystencjalizm</button>
       `;
     } else {
       if (labelText) labelText.textContent = 'Opisz zdarzenie ze swojego dnia:';
       if (textarea) textarea.placeholder = 'np. Po całym tygodniu pracy bez ani dnia przerwy pokłóciłem się i zerwałem z dziewczyną. Co się stało tak naprawdę?';
       container.innerHTML = `
-        <button class="preset-chip" data-preset="Po całym tygodniu pracy bez ani dnia przerwy pokłóciłem się i zerwałem z dziewczyną. Co się stało tak naprawdę?">💬 Kłótnia po pracy</button>
-        <button class="preset-chip" data-preset="Mimo mocnego postanowienia diety, po stresoogennej rozmowie z szefem zjadłem dużą pizzę i słodycze.">🍔 Zajadanie stresu</button>
-        <button class="preset-chip" data-preset="Od trzech dni odkładam wysłanie trudnego maila z wyjaśnieniem błędu w projekcie i odczuwam ściśnięty żołądek.">⏰ Prokrastynacja zadania</button>
-        <button class="preset-chip" data-preset="Gdy ktoś zajechał mi drogę w korku, poczułem gwałtowną falę wściekłości i uderzyłem w kierownicę.">⚡ Wybuch złości w korku</button>
+        <button class="preset-chip" data-preset="Po całym tygodniu pracy bez ani dnia przerwy pokłóciłem się i zerwałem z dziewczyną. Co się stało tak naprawdę?">Kłótnia po pracy</button>
+        <button class="preset-chip" data-preset="Mimo mocnego postanowienia diety, po stresoogennej rozmowie z szefem zjadłem dużą pizzę i słodycze.">Zajadanie stresu</button>
+        <button class="preset-chip" data-preset="Od trzech dni odkładam wysłanie trudnego maila z wyjaśnieniem błędu w projekcie i odczuwam ściśnięty żołądek.">Prokrastynacja zadania</button>
+        <button class="preset-chip" data-preset="Gdy ktoś zajechał mi drogę w korku, poczułem gwałtowną falę wściekłości i uderzyłem w kierownicę.">Wybuch złości w korku</button>
       `;
     }
 
@@ -998,7 +998,7 @@ export class AiTracerPanel {
       Object.entries(result.interviewAnswers).forEach(([q, a]) => {
         const qaItem = document.createElement('div');
         qaItem.className = 'context-qa-item';
-        qaItem.innerHTML = `<span class="qa-q">❓ ${q}</span><span class="qa-a">➔ ${a}</span>`;
+        qaItem.innerHTML = `<span class="qa-q">Pytanie: ${q}</span><span class="qa-a">Odpowiedź: ${a}</span>`;
         qaList.appendChild(qaItem);
       });
       answersBox.classList.remove('hidden');
@@ -1051,10 +1051,10 @@ export class AiTracerPanel {
               <strong class="step-title">${step.title}</strong>
               ${isObserver ? '<span class="observer-tag">KLUCZOWY OBSERWATOR</span>' : ''}
             </div>
-            ${step.quote ? `<div class="step-quote-box" style="margin: 6px 0; padding: 6px 10px; background: rgba(79, 172, 254, 0.12); border-left: 3px solid #4facfe; border-radius: 4px; font-style: italic; font-size: 0.88rem; color: #e0f2fe;">💬 <strong>Cytat / Wers:</strong> "${step.quote}"</div>` : ''}
-            <p class="step-trigger">⚡ <strong>Wyzwalacz:</strong> ${step.trigger}</p>
-            <p class="step-desc">🧠 <strong>Co się stało:</strong> ${step.whatHappened}</p>
-            <p class="step-why">🔍 <strong>Mechanika kroku (3D):</strong> ${step.whyItHappened}</p>
+            ${step.quote ? `<div class="step-quote-box" style="margin: 6px 0; padding: 6px 10px; background: rgba(79, 172, 254, 0.12); border-left: 3px solid #4facfe; border-radius: 4px; font-style: italic; font-size: 0.88rem; color: #e0f2fe;"><strong>Cytat:</strong> "${step.quote}"</div>` : ''}
+            <p class="step-trigger"><strong>Wyzwalacz:</strong> ${step.trigger}</p>
+            <p class="step-desc"><strong>Reakcja:</strong> ${step.whatHappened}</p>
+            <p class="step-why"><strong>Mechanizm:</strong> ${step.whyItHappened}</p>
           </div>
         `;
 
@@ -1077,7 +1077,7 @@ export class AiTracerPanel {
           transitionCard.innerHTML = `
             <div class="edge-line-visual"></div>
             <div class="edge-text-content">
-              <span class="edge-flow-arrow">➔ PRZEPŁYW IMPETU (${step.nodeId} ➔ ${nextStep.nodeId}):</span>
+              <span class="edge-flow-arrow">PRZEJŚCIE (${step.nodeId} ➔ ${nextStep.nodeId}):</span>
               <p>${edgeExp?.transitionText || `Przeniesienie sygnału z ${step.title} do ${nextStep.title}.`}</p>
             </div>
           `;
@@ -1093,37 +1093,37 @@ export class AiTracerPanel {
     if (!this.lastAnalysisResult) return;
 
     const r = this.lastAnalysisResult;
-    let md = `# Raport Analizy Sytuacyjnej Human Model\n\n`;
+    let md = `# Raport analizy sytuacyjnej Human Model\n\n`;
     md += `**Czas:** ${r.createdAt || 'b/d'} | **Model AI:** ${r.usedModel || 'b/d'}\n\n`;
-    md += `## 💬 Pierwotna Sytuacja Zgłoszona\n> ${r.initialStory}\n\n`;
+    md += `## Sytuacja wyjściowa\n> ${r.initialStory}\n\n`;
 
     if (r.interviewAnswers && Object.keys(r.interviewAnswers).length > 0) {
-      md += `## ❓ Doprecyzowanie z Wywiadu\n`;
+      md += `## Doprecyzowanie (wywiad)\n`;
       Object.entries(r.interviewAnswers).forEach(([q, a]) => {
         md += `- **Pytanie:** ${q}\n  - **Odpowiedź:** ${a}\n`;
       });
       md += `\n`;
     }
 
-    md += `## 🧠 Synteza Mechaniki\n${r.summary}\n\n`;
-    md += `**Przyczyna Źródłowa:** ${r.rootCause}\n\n`;
-    md += `## 👁️ Rola Jaźni / Obserwatora (m1)\n${r.observerRoleSummary}\n\n`;
-    md += `## 🔄 Sekwencja Przepływu Kroki (Dekompozycja 3D)\n`;
+    md += `## Synteza mechaniki\n${r.summary}\n\n`;
+    md += `**Przyczyna źródłowa:** ${r.rootCause}\n\n`;
+    md += `## Rola Obserwatora (m1)\n${r.observerRoleSummary}\n\n`;
+    md += `## Przebieg sytuacji krok po kroku\n`;
 
     r.steps.forEach((s) => {
-      md += `### Krok ${s.step}: ${s.nodeId} - ${s.title}\n`;
+      md += `### Krok ${s.step}: ${s.nodeId}: ${s.title}\n`;
       md += `- **Wyzwalacz:** ${s.trigger}\n`;
-      md += `- **Co się stało:** ${s.whatHappened}\n`;
-      md += `- **Mechanika 3D:** ${s.whyItHappened}\n\n`;
+      md += `- **Reakcja:** ${s.whatHappened}\n`;
+      md += `- **Mechanizm:** ${s.whyItHappened}\n\n`;
     });
 
-    md += `## ⚡ Wskazówka Operacyjna (Stoper)\n${r.operationalLifehack}\n`;
+    md += `## Protokół operacyjny\n${r.operationalLifehack}\n`;
 
     navigator.clipboard.writeText(md).then(() => {
       const btn = this.container.querySelector('#btn-copy-report span');
       if (btn) {
         const orig = btn.textContent;
-        btn.textContent = 'Skopiowano Raport w Markdown! ✓';
+        btn.textContent = 'Skopiowano raport do schowka ✓';
         setTimeout(() => {
           btn.textContent = orig;
         }, 2500);
@@ -1148,17 +1148,17 @@ export class AiTracerPanel {
     if (!titleEl) return;
 
     if (!this.lastAnalysisResult || index < 0) {
-      titleEl.innerHTML = `<i data-lucide="activity"></i> Synteza Mechaniki Całej Sytuacji`;
+      titleEl.innerHTML = `<i data-lucide="activity"></i> Synteza mechaniki całej sytuacji`;
       createIcons({ icons });
       return;
     }
 
     const totalSteps = this.lastAnalysisResult.storyNodes.length;
-    titleEl.innerHTML = `<i data-lucide="activity"></i> Synteza Mechaniki — Krok ${index + 1} z ${totalSteps} (Węzeł: ${nodeId})`;
+    titleEl.innerHTML = `<i data-lucide="activity"></i> Synteza mechaniki: krok ${index + 1} z ${totalSteps} (Węzeł: ${nodeId})`;
     createIcons({ icons });
   }
 
-  private showLoading(show: boolean, text: string = 'Generuję głęboką sekwencję przepływu na grafie...') {
+  private showLoading(show: boolean, text: string = 'Generuję sekwencję przejść na modelu...') {
     const loading = this.container.querySelector('#ai-loading');
     const loadingText = this.container.querySelector('#ai-loading-text');
     if (loadingText) loadingText.textContent = text;

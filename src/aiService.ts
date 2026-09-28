@@ -173,10 +173,10 @@ export async function generateClarifyingQuestions(
   }
 
   const trimmedKey = apiKey.trim();
-  const prompt = `Jesteś analitykiem behawioralnym. Użytkownik podał opis sytuacji ze swojego dnia: "${userStory}".
-Zadaj dokładnie 3 bardzo konkretne, celowane pytania doprecyzowujące w języku polskim, które pozwolą odkryć tło i mechanikę (np. dlaczego doszło do impulsu, co działo się w ciele, jak zareagowała druga strona).
+  const prompt = `Działasz jako analityk kognitywno-behawioralny. Użytkownik podał opis sytuacji: "${userStory}".
+Zadaj dokładnie 3 konkretne, precyzyjne pytania doprecyzowujące w języku polskim, które pozwolą ustalić chronologię i mechanizm zdarzenia (np. stan pobudzenia somatycznego, moment utraty dystansu poznawczego, reakcja otoczenia).
 
-Zwróć TYLKO czysty obiekt JSON po polsku:
+Zwróć wyłącznie poprawny obiekt JSON:
 {
   "questions": [
     "Pytanie 1?",
@@ -190,7 +190,7 @@ Zwróć TYLKO czysty obiekt JSON po polsku:
     ...FALLBACK_MODELS.filter((m) => m !== requestedModel)
   ];
 
-  callbacks?.onLog?.(`Inicjalizacja generowania pytań doprecyzowujących dla wstępnego opisu...`, 'info');
+  callbacks?.onLog?.(`Generowanie pytań doprecyzowujących...`, 'info');
 
   for (const targetModel of candidateModels) {
     try {
@@ -228,7 +228,7 @@ Zwróć TYLKO czysty obiekt JSON po polsku:
 
       const parsed = cleanJsonResponse(raw);
       if (Array.isArray(parsed.questions) && parsed.questions.length >= 3) {
-        callbacks?.onLog?.(`Pomyślnie wygenerowano 3 pytania doprecyzowujące!`, 'success');
+        callbacks?.onLog?.(`Wygenerowano 3 pytania doprecyzowujące.`, 'success');
         return parsed.questions.slice(0, 3);
       }
     } catch (err: any) {
@@ -236,11 +236,11 @@ Zwróć TYLKO czysty obiekt JSON po polsku:
     }
   }
 
-  callbacks?.onLog?.(`Wykorzystanie zapasowych pytań uniwersalnych.`, 'info');
+  callbacks?.onLog?.(`Zastosowano zestaw pytań bazowych.`, 'info');
   return [
-    'Czy ta reakcja pojawiła się nagle, czy napięcie narastało już od dłuższego czasu?',
-    'Jak zareagowało Twoje ciało i druga strona w momencie kulminacji?',
-    'Czy pojawił się moment pauzy Obserwator (m1), czy impuls natychmiast przejął kontrolę?'
+    'Czy ta reakcja pojawiła się nagle, czy napięcie narastało stopniowo?',
+    'Jakie sygnały płynęły z ciała i jak zareagowało otoczenie w punkcie kulminacyjnym?',
+    'Czy w trakcie zdarzenia pojawiła się pauza na samoobserwację (Obserwator m1), czy impuls natychmiast zdeterminował działanie?'
   ];
 }
 
@@ -477,33 +477,34 @@ export async function analyzeSituation(
   // ETAP 1: Fast Path Finder (~600 tokenów)
   // ==========================================
   callbacks?.onLog?.(`══════════════════════════════════════════════════════════════`, 'info');
-  callbacks?.onLog?.(`▶ ETAP 1/3: Wyznaczanie Ścieżki (Tryb: ${analysisMode.toUpperCase()})...`, 'info');
+  callbacks?.onLog?.(`▶ ETAP 1/3: Wyznaczanie ścieżki (Tryb: ${analysisMode.toUpperCase()})...`, 'info');
   callbacks?.onLog?.(`══════════════════════════════════════════════════════════════`, 'info');
-  callbacks?.onStageProgress?.(1, 'Wyznaczanie Ścieżki w Grafie...');
+  callbacks?.onStageProgress?.(1, 'Wyznaczanie ścieżki w modelu...');
 
   const compactNodes = formatNodesCompact(MIKRO_NODES);
   const compactLinks = formatLinksCompact(MIKRO_LINKS);
 
-  let modeInstruction1 = 'Twoim celem jest wyznaczenie sekwencji węzłów (storyNodes), po których przebiegła sytuacja użytkownika.';
+  let modeInstruction1 = 'Twoim celem jest wyznaczenie sekwencji węzłów (storyNodes) odzwierciedlającej dynamikę opisanej sytuacji.';
   if (analysisMode === 'literary') {
-    modeInstruction1 = 'Twoim celem jest wyznaczenie sekwencji węzłów (storyNodes), które odzwierciedlają kolejne wersy, strofy i myśl przewodnią utworu/piosenki/wiersza.';
+    modeInstruction1 = 'Twoim celem jest wyznaczenie sekwencji węzłów (storyNodes) odwzorowującej strukturę i motywy przewodnie utworu.';
   } else if (analysisMode === 'philosophical') {
-    modeInstruction1 = 'Twoim celem jest wyznaczenie sekwencji węzłów (storyNodes), które odzwierciedlają założenia filozoficzne, ontologiczne i idee zawarte w podanym tekście.';
+    modeInstruction1 = 'Twoim celem jest wyznaczenie sekwencji węzłów (storyNodes) odwzorowującej pojęcia i założenia filozoficzne tekstu.';
   }
 
-  const stage1Prompt = `Jesteś szybkim nawigatorem po grafie "Human Model".
+  const stage1Prompt = `Działasz jako silnik wnioskowania w systemie Human Model.
+Twoim zadaniem jest odwzorowanie podanej treści na sekwencję przejść pomiędzy węzłami modelu kognitywno-behawioralnego.
 ${modeInstruction1}
 
-Dostępne Węzły:
+Dostępne węzły:
 ${compactNodes}
 
-Dozwolone Przejścia:
+Dozwolone przejścia:
 ${compactLinks}
 ${formattedAnswersContext}
-Wymogi:
-1. ZAWSZE dołącz węzeł 'm1' (Jaźń / Obserwator) na odpowiednim etapie ścieżki.
-2. Ścieżka powinna mieć od 5 do 8 kroków.
-3. Wyłącznie czysty JSON w języku polskim:
+Wymagania:
+1. Zawsze uwzględnij węzeł 'm1' (Jaźń / Obserwator) na właściwym etapie sekwencji.
+2. Sekwencja powinna liczyć od 5 do 8 węzłów.
+3. Odpowiedz wyłącznie poprawnym obiektem JSON w formacie:
 {
   "storyNodes": ["m13", "m8", "m1", "m7", "m11", "m3", "m4", "m2"]
 }`;
@@ -530,7 +531,7 @@ Wymogi:
     storyNodes = pathExp.expandedNodes;
     matchedLinks = pathExp.matchedLinks;
   } catch (err: any) {
-    callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 1. Użycie wbudowanej heurystyki grafu...`, 'warn', 1);
+    callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 1. Zastosowano wbudowaną heurystykę modelu...`, 'warn', 1);
     const fallbackDefaultNodes = analysisMode === 'literary'
       ? ['m13', 'm8', 'm1', 'm7', 'm11', 'm3', 'm4', 'm2']
       : ['m11', 'm7', 'm4', 'm3', 'm1', 'm5', 'm2', 'm6'];
@@ -544,12 +545,12 @@ Wymogi:
   callbacks?.onStageProgress?.(1, 'Ścieżka wyznaczona', { storyNodes, matchedLinks });
 
   // ==========================================
-  // ETAP 2: Trójwymiarowa Dekompozycja Kroków
+  // ETAP 2: Analiza Wielowymiarowa Kroków
   // ==========================================
   callbacks?.onLog?.(`══════════════════════════════════════════════════════════════`, 'info', 2);
-  callbacks?.onLog?.(`▶ ETAP 2/3: Dekompozycja (Tryb: ${analysisMode.toUpperCase()}, Akcent: ${dimensionFocus.toUpperCase()})...`, 'info', 2);
+  callbacks?.onLog?.(`▶ ETAP 2/3: Analiza wielowymiarowa kroków (Tryb: ${analysisMode.toUpperCase()}, Akcent: ${dimensionFocus.toUpperCase()})...`, 'info', 2);
   callbacks?.onLog?.(`══════════════════════════════════════════════════════════════`, 'info', 2);
-  callbacks?.onStageProgress?.(2, 'Dekompozycja Kroków 3D...');
+  callbacks?.onStageProgress?.(2, 'Analiza wielowymiarowa kroków...');
 
   const activeNodesDefs = MIKRO_NODES.filter((n) => storyNodes.includes(n.id));
   const activeNodes3D = formatActiveNodes3D(activeNodesDefs);
@@ -557,26 +558,26 @@ Wymogi:
 
   let modeInstruction2 = '';
   if (analysisMode === 'literary') {
-    modeInstruction2 = `NAKAZ TRYBU LITERACKIEGO / PIOSENKI:
-Dla KAŻDEGO kroku w "steps" MUSISZ podać pole "quote" zawierające BEZPOŚREDNI CYTAT (strofę lub wers) z wpisu użytkownika, np. "I am not my body, not my mind or my brain". Zadbaj o to, by cytat pasował bezpośrednio do danego węzła!`;
+    modeInstruction2 = `WYMÓG TRYBU LITERACKIEGO:
+Dla każdego kroku w "steps" podaj pole "quote" zawierające bezpośredni cytat (strofę lub wers) z tekstu użytkownika. Dopasuj cytat bezpośrednio do funkcji danego węzła.`;
   } else if (analysisMode === 'philosophical') {
-    modeInstruction2 = `NAKAZ TRYBU FILOZOFICZNEGO / SZTUKI:
-Dla KAŻDEGO kroku w "steps" podaj pole "quote" zawierające cytowany fragment / ideę lub symbolikę oraz dokonaj głębokiej rozbiórki ontologicznej i fenomenologicznej.`;
+    modeInstruction2 = `WYMÓG TRYBU FILOZOFICZNEGO:
+Dla każdego kroku w "steps" podaj pole "quote" zawierające cytowany fragment, ideę lub pojęcie oraz przeprowadź analizę ontologiczną i fenomenologiczną.`;
   }
 
   let focusInstruction = '';
   if (dimensionFocus === 'philosophy') {
-    focusInstruction = `AKCENT WYMIARU: Poświęć ponad 50% miejsca na Wymiar Filozoficzny (Stoicyzm, Kant, Husserl, Anatta, Fenomenologia).`;
+    focusInstruction = `GŁÓWNY NACISK: Poświęć szczególną uwagę perspektywie filozoficznej (stoicyzm, fenomenologia, epistemologia, anatta).`;
   } else if (dimensionFocus === 'psychology') {
-    focusInstruction = `AKCENT WYMIARU: Poświęć ponad 50% miejsca na Wymiar Psychologiczny (ACT, CBT, emocje, fuzja, schematy poznawcze).`;
+    focusInstruction = `GŁÓWNY NACISK: Poświęć szczególną uwagę perspektywie psychologicznej (CBT, ACT, regulacja emocjonalna, fuzja poznawcza, schematy).`;
   } else if (dimensionFocus === 'science') {
-    focusInstruction = `AKCENT WYMIARU: Poświęć ponad 50% miejsca na Wymiar Naukowy (Neurobiologia, DMN, PFC, hormony, biochemia).`;
+    focusInstruction = `GŁÓWNY NACISK: Poświęć szczególną uwagę perspektywie naukowej (neurobiologia, kora przedczołowa, sieć DMN, neuroprzekaźniki, biochemia).`;
   }
 
-  const stage2Prompt = `Jesteś światowej klasy analitykiem behawioralnym i filozoficznym.
-Wyznaczono następującą sekwencję w grafie: ${storyNodes.join(' -> ')}.
+  const stage2Prompt = `Działasz jako precyzyjny analityk kognitywistyki i fenomenologii w systemie Human Model.
+Wyznaczono następującą sekwencję przejść: ${storyNodes.join(' -> ')}.
 
-Oto DEDYKOWANA WIEDZA w 3 WYMIARACH (Nauka, Psychologia, Filozofia) dla aktywnych węzłów i relacji:
+Wiedza dziedzinowa w 3 perspektywach (nauka, psychologia, filozofia) dla aktywnych węzłów i relacji:
 ${activeNodes3D}
 
 ${activeLinks3D}
@@ -584,19 +585,19 @@ ${formattedAnswersContext}
 ${modeInstruction2}
 ${focusInstruction}
 
-BEZWZGLĘDNE NAKAZY DEKOMPOZYCJI (100% POLSKI):
-1. Wszystkie polskie opisy wyzwalaczy i wyjaśnień bez anglicyzmów!
-2. Dla KAŻDEGO węzła w sekwencji (${storyNodes.join(', ')}) podaj obiekt w "steps":
-   - "quote": cytat lub fragment tekstu użytkownika (wymagany w trybie literackim/filozoficznym).
-   - "trigger": konkretny wyzwalacz.
-   - "whatHappened": co się stało na tym etapie.
-   - "whyItHappened": Wyjaśnienie w 3 wymiarach (Nauka, Psychologia, Filozofia) łączące cytat z mechaniką węzła.
-3. W "edgeExplanations" dla każdego przejścia podaj "transitionText" po polsku.
+Zasady analizy:
+1. Wszelkie sformułowania w języku polskim, w precyzyjnym rejestrze naukowym i fenomenologicznym, bez kolokwializmów i anglicyzmów.
+2. Dla każdego węzła w sekwencji (${storyNodes.join(', ')}) przygotuj element tablicy "steps":
+   - "quote": bezpośredni cytat lub odniesienie do fragmentu wypowiedzi użytkownika.
+   - "trigger": bezpośredni bodziec wyzwalający.
+   - "whatHappened": obserwowalna reakcja behawioralna lub poznawcza.
+   - "whyItHappened": wielowymiarowy mechanizm (nauka, psychologia, filozofia) łączący kontekst z dynamiką węzła.
+3. W "edgeExplanations" dla każdego przejścia podaj "transitionText" opisujący dynamikę transferu pobudzenia.
 
-Zwróć TYLKO czysty JSON:
+Zwróć wyłącznie poprawny obiekt JSON:
 {
   "edgeExplanations": [
-    { "fromNodeId": "m13", "toNodeId": "m8", "transitionText": "Przełamanie presji społecznej zmienia milczący filtr przekonań." }
+    { "fromNodeId": "m13", "toNodeId": "m8", "transitionText": "Przełamanie presji społecznej modyfikuje milczące założenia poznawcze." }
   ],
   "steps": [
     {
@@ -604,9 +605,9 @@ Zwróć TYLKO czysty JSON:
       "nodeId": "m13",
       "title": "Rezonans Interpersonalny",
       "quote": "You don't have to fit into the norm",
-      "trigger": "Nacisk otoczenia na konformizm",
-      "whatHappened": "Wycofanie bezrefleksyjnego dopasowywania się do oczekiwań grupy.",
-      "whyItHappened": "Nauka: Wyłączenie domyślnej reakcji układu lustrzanego na presję otoczenia. Psychologia: Wzrost autonomii poznawczej i przełamanie potrzeby aprobaty. Filozofia: Egzystencjalne odrzucenie inauthenticity (Heideggerian Das Man) na rzecz autentycznego istnienia."
+      "trigger": "Nacisk grupy na konformizm",
+      "whatHappened": "Zawieszenie automatycznego dopasowywania się do oczekiwań otoczenia.",
+      "whyItHappened": "Nauka: Wygaszenie automatycznej odpowiedzi układu neuronów lustrzanych na sygnały presji. Psychologia: Wzrost autonomii poznawczej i redukcja lęku przed odrzuceniem. Filozofia: Przejście od nieautentycznego podporządkowania (Das Man) do autonomicznego samookreślenia."
     }
   ]
 }`;
@@ -632,7 +633,7 @@ Zwróć TYLKO czysty JSON:
       throw new Error('Pusta struktura kroków w odpowiedzi API');
     }
   } catch (err: any) {
-    callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 2. Używanie wbudowanego generatora dekompozycji 3D...`, 'warn', 2);
+    callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 2. Zastosowano wbudowany mechanizm dekompozycji...`, 'warn', 2);
     
     const lines = userStory.split('\n').map(l => l.trim()).filter(l => l.length > 3);
     
@@ -640,13 +641,13 @@ Zwróć TYLKO czysty JSON:
       const nodeDef = MIKRO_NODES.find(n => n.id === nodeId);
       const quote = lines[idx % lines.length] || `Wers ${idx + 1}`;
       
-      let why = `Wymiar Naukowy: ${nodeDef?.science || 'Aktywacja struktury mózgowej.'} Wymiar Psychologiczny: ${nodeDef?.psychology || 'Reakcja poznawcza.'} Wymiar Filozoficzny: ${nodeDef?.philosophy || 'Perspektywa egzystencjalna.'}`;
+      let why = `Perspektywa naukowa: ${nodeDef?.science || 'Aktywacja struktur korowo-podkorowych.'} Perspektywa psychologiczna: ${nodeDef?.psychology || 'Proces poznawczo-afektywny.'} Perspektywa filozoficzna: ${nodeDef?.philosophy || 'Ujęcie fenomenologiczne.'}`;
       if (dimensionFocus === 'philosophy') {
-        why = `Wymiar Filozoficzny (Akcent): ${nodeDef?.philosophy || 'Głęboka perspektywa ontologiczna.'} | Psychologia: ${nodeDef?.psychology || ''} | Nauka: ${nodeDef?.science || ''}`;
+        why = `Perspektywa filozoficzna: ${nodeDef?.philosophy || 'Analiza ontologiczna i epistemologiczna.'} | Psychologia: ${nodeDef?.psychology || ''} | Nauka: ${nodeDef?.science || ''}`;
       } else if (dimensionFocus === 'psychology') {
-        why = `Wymiar Psychologiczny (Akcent): ${nodeDef?.psychology || 'Proces regulacji afektu i woli.'} | Filozofia: ${nodeDef?.philosophy || ''} | Nauka: ${nodeDef?.science || ''}`;
+        why = `Perspektywa psychologiczna: ${nodeDef?.psychology || 'Regulacja afektu i kontrola wolicjonalna.'} | Filozofia: ${nodeDef?.philosophy || ''} | Nauka: ${nodeDef?.science || ''}`;
       } else if (dimensionFocus === 'science') {
-        why = `Wymiar Naukowy (Akcent): ${nodeDef?.science || 'Pobudzenie neurologiczne i biochemiczne.'} | Psychologia: ${nodeDef?.psychology || ''} | Filozofia: ${nodeDef?.philosophy || ''}`;
+        why = `Perspektywa naukowa: ${nodeDef?.science || 'Neurobiologia i dynamika neuroprzekaźników.'} | Psychologia: ${nodeDef?.psychology || ''} | Filozofia: ${nodeDef?.philosophy || ''}`;
       }
 
       return {
@@ -655,7 +656,7 @@ Zwróć TYLKO czysty JSON:
         title: nodeDef?.title || nodeId,
         quote: (analysisMode === 'literary' || analysisMode === 'philosophical') ? quote : undefined,
         trigger: `Aktywacja węzła ${nodeDef?.title || nodeId}`,
-        whatHappened: nodeDef?.description || 'Przeniesienie sygnału w układowym ciągu przyczynowym.',
+        whatHappened: nodeDef?.description || 'Przeniesienie pobudzenia w sekwencji przyczynowo-skutkowej.',
         whyItHappened: why,
         isSelfObserver: nodeId === 'm1'
       };
@@ -668,34 +669,34 @@ Zwróć TYLKO czysty JSON:
     }));
   }
 
-  callbacks?.onLog?.(`[ETAP 2/3 Sukces]: Zdekomponowano trójwymiarowo wszystkie kroki.`, 'success', 2);
-  callbacks?.onStageProgress?.(2, 'Zdekomponowano kroki 3D', { steps, edgeExplanations });
+  callbacks?.onLog?.(`[ETAP 2/3 Sukces]: Zakończono analizę wielowymiarową wszystkich kroków.`, 'success', 2);
+  callbacks?.onStageProgress?.(2, 'Zakończono analizę wielowymiarową kroków', { steps, edgeExplanations });
 
   // ==========================================
-  // ETAP 3: Meta-Synteza Jaźni (m1), Root Cause i Lifehacki
+  // ETAP 3: Synteza Systemowa i Protokół Operacyjny
   // ==========================================
   callbacks?.onLog?.(`══════════════════════════════════════════════════════════════`, 'info', 3);
-  callbacks?.onLog?.(`▶ ETAP 3/3: Meta-Synteza Jaźni (m1) i Stoperów...`, 'info', 3);
+  callbacks?.onLog?.(`▶ ETAP 3/3: Synteza systemowa i protokół operacyjny...`, 'info', 3);
   callbacks?.onLog?.(`══════════════════════════════════════════════════════════════`, 'info', 3);
-  callbacks?.onStageProgress?.(3, 'Meta-Synteza i Stopery...');
+  callbacks?.onStageProgress?.(3, 'Synteza systemowa i protokół operacyjny...');
 
   const activeLifehacks = activeNodesDefs
     .map((n) => `- ${n.title}: ${n.lifehack}`)
     .join('\n');
 
-  const stage3Prompt = `Jesteś mistrzem syntezy systemu "Human Model".
-Oto wygenerowane kroki dekompozycji (Tryb: ${analysisMode}): ${JSON.stringify(steps || [])}.
+  const stage3Prompt = `Działasz jako analityk syntezy systemowej Human Model.
+Kroki analizowanej sekwencji (tryb: ${analysisMode}): ${JSON.stringify(steps || [])}.
 
-Dostępne Stopery / Lifehacki dla aktywnych węzłów:
+Dostępne protokoły operacyjne dla aktywnych węzłów:
 ${activeLifehacks}
 
-Zbuduj końcowe wnioski w 100% po polsku:
-1. "summary": Krótkie 2-3 zdaniowe podsumowanie całej mechaniki i analizowanej treści po polsku.
-2. "observerRoleSummary": Szczegółowy opis roli i stanu Jaźni / Obserwatora (m1) w tej wypowiedzi/sytuacji.
-3. "rootCause": Mechaniczna przyczyna źródłowa / kluczowy punkt zwrotny na poziomie systemowym.
-4. "operationalLifehack": Praktyczna wskazówka (Stoper / Lifehack) do zastosowania na co dzień.
+Sformułuj wnioski analityczne w języku polskim:
+1. "summary": Zwięzła synteza dynamiki sytuacji (2-3 zdania).
+2. "observerRoleSummary": Rola i status Jaźni / Obserwatora (m1) w przebiegu zdarzenia (czy zachowano dystans poznawczy, czy nastąpiła fuzja z afektem).
+3. "rootCause": Przyczyna źródłowa oraz punkt zwrotny w dynamice kaskady.
+4. "operationalLifehack": Protokół operacyjny: konkretna interwencja behawioralna lub poznawcza hamująca kaskadę.
 
-Zwróć TYLKO czysty JSON:
+Zwróć wyłącznie poprawny obiekt JSON:
 {
   "summary": "...",
   "observerRoleSummary": "...",
@@ -703,10 +704,10 @@ Zwróć TYLKO czysty JSON:
   "operationalLifehack": "..."
 }`;
 
-  let summary = 'Podsumowanie mechaniczne analizowanego wpisu.';
-  let observerRoleSummary = 'Jaźń (m1) weszła w pozycję czystego Obserwatora strumienia świadomości.';
-  let rootCause = 'Przełamanie schematu identyfikacji z myślami i uczuciami.';
-  let operationalLifehack = 'Praktykuj defuzję poznawczą: nazywaj stany wewnętrzne jako spostrzeżenia Obserwatora.';
+  let summary = 'Sekwencja ukazuje przeniesienie napięcia z poziomu somatycznego na decyzyjny przy ograniczonej samoregulacji.';
+  let observerRoleSummary = 'Jaźń (m1) utraciła dystans poznawczy w punkcie kulminacyjnym, wchodząc w fuzję z dominującym afektem.';
+  let rootCause = 'Wyczerpanie zasobów metabolicznych osłabiło hamowanie korowe, umożliwiając automatyczne wyładowanie impulsu.';
+  let operationalLifehack = 'Wprowadź 10-sekundową pauzę somatyczną (wydech dłuższy od wdechu) przed podjęciem działania, aby przywrócić kontrolę przedczołową.';
 
   try {
     const stage3Result = await callOpenRouterApiStream(
@@ -726,10 +727,10 @@ Zwróć TYLKO czysty JSON:
       if (parsedStage3.operationalLifehack) operationalLifehack = parsedStage3.operationalLifehack;
     }
   } catch (err: any) {
-    callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 3. Wykorzystanie wbudowanej syntezy taksonomicznej...`, 'warn', 3);
+    callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 3. Zastosowano domyślną syntezę modelu...`, 'warn', 3);
   }
 
-  callbacks?.onLog?.(`[ETAP 3/3 Sukces]: Generowanie pełnego śladu zakończone!`, 'success', 3);
+  callbacks?.onLog?.(`[ETAP 3/3 Sukces]: Analiza sekwencji zakończona pomyślnie.`, 'success', 3);
 
   const patchedSteps = patchStepsToCoverExpandedNodes(steps, storyNodes);
 
@@ -831,8 +832,8 @@ async function analyzeWithGoogleDirect(
 
   callbacks?.onLog?.(`Wysyłanie zapytania do Google AI Studio REST API (Gemini 1.5 Flash)...`, 'info');
 
-  const prompt = `Jesteś światowej klasy analitykiem behawioralnym w projekcie Human Model.
-WSZYSTKIE opisy i wyjaśnienia w wygenerowanym obiekcie JSON MUSZĄ być w 100% w języku polskim!
+  const prompt = `Działasz jako precyzyjny analityk kognitywistyki w systemie Human Model.
+Wszystkie opisy i analizy w wygenerowanym obiekcie JSON muszą być sformułowane w języku polskim, w ścisłym rejestrze naukowo-filozoficznym.
 
 Węzły:
 ${compactNodes}
@@ -840,35 +841,35 @@ ${compactNodes}
 Krawędzie:
 ${compactLinks}
 
-Wywiad: ${formattedAnswers}
+Wywiad doprecyzowujący: ${formattedAnswers}
 
 Wymogi odnośnie kroków:
-Dla każdego kroku pole "whyItHappened" MUSI zawierać 3 wymiary po polsku:
-- Wymiar Naukowy (Neurobiologia/Biochemia)
-- Wymiar Psychologiczny (Mechanizmy afektu/samokontroli)
-- Wymiar Filozoficzny (Egzystencja/Samoświadomość)
+Dla każdego kroku pole "whyItHappened" musi łączyć 3 perspektywy:
+- Perspektywa naukowa (neurobiologia, biochemia)
+- Perspektywa psychologiczna (mechanizmy poznawczo-behawioralne, regulacja emocji)
+- Perspektywa filozoficzna (fenomenologia, epistemologia, egzystencja)
 
-Zwróć TYLKO czysty wygenerowany JSON:
+Zwróć wyłącznie poprawny obiekt JSON:
 {
-  "summary": "Naukowe 2-3 zdaniowe podsumowanie mechaniki całej sytuacji po polsku",
+  "summary": "Naukowa synteza mechaniki całej sytuacji (2-3 zdania)",
   "storyNodes": ["m11", "m7", "m4", "m3", "m1", "m5", "m2", "m6"],
   "edgeExplanations": [
-    { "fromNodeId": "m11", "toNodeId": "m7", "transitionText": "Opis przeniesienia sygnału po polsku" }
+    { "fromNodeId": "m11", "toNodeId": "m7", "transitionText": "Opis przeniesienia pobudzenia po polsku" }
   ],
   "steps": [
     {
       "step": 1,
       "nodeId": "m11",
       "title": "Biochemia / Stan Metaboliczny",
-      "trigger": "8h pracy",
-      "whatHappened": "Spadek glukozy w mózgu",
-      "whyItHappened": "Wymiar Naukowy: Kora czołowa utraciła ATP niezbędne do hamowania impulsów. Wymiar Psychologiczny: Wyczerpanie woli (ego depletion) uniemożliwia regulację emocji. Wymiar Filozoficzny: Wola i racjonalność wymagają sprawnego nośnika biologicznego.",
+      "trigger": "Wielogodzinny wysiłek poznawczy bez regeneracji",
+      "whatHappened": "Wyczerpanie rezerw metabolicznych kory przedczołowej",
+      "whyItHappened": "Perspektywa naukowa: Spadek dostępności ATP obniża efektywność hamowania w obwodach czołowo-podkorowych. Perspektywa psychologiczna: Zjawisko ego depletion osłabia zdolność do świadomej samokontroli. Perspektywa filozoficzna: Wola i racjonalny namysł są bezpośrednio uwarunkowane stanem nośnika somatycznego.",
       "isSelfObserver": false
     }
   ],
-  "observerRoleSummary": "Opis roli Jaźni po polsku",
-  "rootCause": "Przyczyna źródłowa po polsku",
-  "operationalLifehack": "Wskazówka (Stoper) po polsku"
+  "observerRoleSummary": "Rola Jaźni / Obserwatora w sekwencji",
+  "rootCause": "Przyczyna źródłowa kaskady",
+  "operationalLifehack": "Protokół operacyjny do zastosowania w momencie krytycznym"
 }
 
 Sytuacja: "${userStory}"`;
