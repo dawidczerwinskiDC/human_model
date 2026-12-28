@@ -13,6 +13,73 @@ interface StageTerminalData {
   metrics: { promptTokens: number; completionTokens: number; speedTokSec: number; durationMs: number } | null;
 }
 
+interface ModePresetConfig {
+  label: string;
+  placeholder: string;
+  presets: Array<{ title: string; text: string }>;
+}
+
+const MODE_PRESETS: Record<AnalysisMode, ModePresetConfig> = {
+  behavioral: {
+    label: 'Opisz konkretną sytuację lub fragment doświadczenia:',
+    placeholder: 'np. Po wyczerpującym tygodniu pracy drobna uwaga bliskiej osoby wywołała gwałtowny wybuch gniewu, mimo wcześniejszych postanowień zachowania spokoju.',
+    presets: [
+      {
+        title: 'Przemęczenie i spadek samokontroli',
+        text: 'Po całym tygodniu pracy bez regeneracji drobna uwaga bliskiej osoby wywołała gwałtowny wybuch gniewu. Reakcja była całkowicie niewspółmierna do bodźca.'
+      },
+      {
+        title: 'Kompensacja napięcia jedzeniem',
+        text: 'Mimo postanowienia o dyscyplinie, po trudnej rozmowie z przełożonym automatycznie sięgnąłem po jedzenie, próbując stłumić napięcie w ciele.'
+      },
+      {
+        title: 'Odwlekanie trudnej konfrontacji',
+        text: 'Od kilku dni odkładam wysłanie wiadomości z przyznaniem się do błędu w projekcie. Przy każdej próbie otwarcia skrzynki odczuwam fizyczny ucisk w żołądku i uciekam w inne zadania.'
+      },
+      {
+        title: 'Gwałtowny odruch złości w korku',
+        text: 'Gdy inny kierowca zajechał mi drogę, poczułem natychmiastowy przypływ wściekłości i uderzyłem w kierownicę, działając szybciej niż jakakolwiek racjonalna myśl.'
+      }
+    ]
+  },
+  literary: {
+    label: 'Wklej tekst utworu, piosenki lub wiersza:',
+    placeholder: 'Wklej słowa piosenki (np. MARINA: Ancient Dreams in a Modern Land) lub wiersza...',
+    presets: [
+      {
+        title: 'MARINA: Ancient Dreams',
+        text: "You don't have to be like everybody else\nYou don't have to fit into the norm\nYou are not here to conform\nI am here to take a look inside myself\nRecognize that I could be the eye, the eye of the storm\n\nI am not my body, not my mind or my brain (Ha!)\nNot my thoughts or feelings, I am not my DNA\nI am the observer, I'm a witness of life"
+      },
+      {
+        title: 'W. Szymborska: Nic dwa razy',
+        text: 'Nic dwa razy się nie zdarza\ni nie zdarzy. Z tej przyczyny\nzrodziliśmy się bez wprawy\ni pomrzemy bez rutyny.\n\nChoćbyśmy uczniami byli\nnajtępszymi w szkole świata,\nnie będziemy repetować\nżadnej zimy ani lata.'
+      },
+      {
+        title: 'Ch. Baudelaire: Albatros (przeł. A. Lange)',
+        text: 'Czasami marynarze dla pustej zabawy\nChwytają albatrosy, wielkie morskie ptaki,\nCo, niby towarzysze spokojni, mkną w szlaki\nGorzkich otchłani morza, które prują nawy.'
+      }
+    ]
+  },
+  philosophical: {
+    label: 'Wpisz myśl filozoficzną, aforyzm lub opis dzieła sztuki:',
+    placeholder: 'np. Epiktet (Encheiridion V): Nie same rzeczy bynajmniej, ale mniemania o rzeczach budzą w ludziach niepokój...',
+    presets: [
+      {
+        title: 'Epiktet: Encheiridion V (Stoicyzm)',
+        text: 'Nie same rzeczy bynajmniej, ale mniemania o rzeczach budzą w ludziach niepokój. Gdy więc napotykamy na przeszkody lub doznajemy niepokoju, nie obwiniajmy nikogo innego, lecz samych siebie, czyli własne mniemania.'
+      },
+      {
+        title: 'E. Munch: Krzyk (Ekspresjonizm, 1893)',
+        text: 'Edvard Munch: Krzyk (1893). Postać na moście zasłania uszy wobec „nieskończonego krzyku przenikającego naturę” (dziennik artysty z 1892 r.) pod krwistoczerwonym niebem. Ekspresyjny zapis gwałtownego lęku egzystencjalnego i utraty oparcia.'
+      },
+      {
+        title: 'J.-P. Sartre: Egzystencjalizm jest humanizmem',
+        text: 'Człowiek jest skazany na wolność. Skazany, ponieważ nie jest stworzony przez siebie samego, a pomimo to wolny, ponieważ raz wrzucony w świat, jest odpowiedzialny za wszystko, co robi.'
+      }
+    ]
+  }
+};
+
 export class AiTracerPanel {
   private container: HTMLElement;
   private animationController: TracerAnimationController;
@@ -38,6 +105,7 @@ export class AiTracerPanel {
     this.setupEventListeners();
     this.setupAnimationCallbacks();
     this.setupTopPlayerEventListeners();
+    this.updatePresetsForMode(this.currentAnalysisMode);
     this.updateAuthState();
   }
 
@@ -157,12 +225,11 @@ export class AiTracerPanel {
           
           <div class="ai-presets-wrap">
             <span class="presets-label">Przykładowe sytuacje:</span>
-            <div id="presets-chips-container" class="presets-chips">
-              <button class="preset-chip" data-preset="Po całym tygodniu pracy bez regeneracji drobna uwaga bliskiej osoby wywołała gwałtowny wybuch gniewu. Reakcja była całkowicie niewspółmierna do bodźca.">Przemęczenie i spadek samokontroli</button>
-              <button class="preset-chip" data-preset="Mimo postanowienia o dyscyplinie, po trudnej rozmowie z przełożonym automatycznie sięgnąłem po jedzenie, próbując stłumić napięcie w ciele.">Kompensacja napięcia jedzeniem</button>
-              <button class="preset-chip" data-preset="Od kilku dni odkładam wysłanie wiadomości z przyznaniem się do błędu w projekcie. Przy każdej próbie otwarcia skrzynki odczuwam fizyczny ucisk w żołądku i uciekam w inne zadania.">Odwlekanie trudnej konfrontacji</button>
-              <button class="preset-chip" data-preset="Gdy inny kierowca zajechał mi drogę, poczułem natychmiastowy przypływ wściekłości i uderzyłem w kierownicę, działając szybciej niż jakakolwiek racjonalna myśl.">Gwałtowny odruch złości w korku</button>
-            </div>
+            <div id="presets-chips-container" class="presets-chips"></div>
+          </div>
+
+          <div class="ai-safety-notice" role="note" style="margin: 10px 0 12px; padding: 8px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.76rem; line-height: 1.45; color: #9ca3af;">
+            <strong style="color: #d1d5db;">Narzędzie edukacyjne (niekliniczne):</strong> analiza nie stanowi diagnozy ani psychoterapii. Wpisany tekst jest wysyłany bezpośrednio do wybranego dostawcy API (OpenRouter / Google AI Studio) bez zapisu na serwerze aplikacji — unikaj danych wrażliwych (art. 9 RODO). W kryzysie psychicznym skontaktuj się z pomocą: <strong style="color: #e5e7eb;">116 123</strong> (PL) lub <strong style="color: #e5e7eb;">112</strong>.
           </div>
 
           <button id="btn-start-interview" class="btn-primary-ai">
@@ -896,41 +963,28 @@ export class AiTracerPanel {
     const textarea = this.container.querySelector('#ai-story-input') as HTMLTextAreaElement;
     if (!container) return;
 
-    if (mode === 'literary') {
-      if (labelText) labelText.textContent = 'Wklej tekst utworu, piosenki lub wiersza:';
-      if (textarea) textarea.placeholder = 'Wklej słowa piosenki (np. MARINA: Ancient Dreams in a Modern Land) lub wiersza...';
-      container.innerHTML = `
-        <button class="preset-chip" data-preset="You don't have to be like everybody else\nYou don't have to fit into the norm\nYou are not here to conform\nI am here to take a look inside myself\nRecognize that I could be the eye, the eye of the storm\n\nI am not my body, not my mind or my brain (Ha!)\nNot my thoughts or feelings, I am not my DNA\nI am the observer, I'm a witness of life">MARINA: Ancient Dreams</button>
-        <button class="preset-chip" data-preset="Nic dwa razy się nie zdarza\ni nie zdarzy. Z tej przyczyny\nzrodziliśmy się bez wprawy\ni pomrzemy bez rutyny.\n\nChoćbyśmy uczniami byli\nnajtępszymi w szkole świata,\nnie będziemy poprawiali\nżadnej zimy ani lata.">W. Szymborska: Nic dwa razy</button>
-        <button class="preset-chip" data-preset="Często dla rozrywki męże z załogi\nChwytają albatrosy, te pyszne ptaki morskie,\nCo płyną za statkiem, jak orły podniebne,\nNad gorzkimi falami, towarzysze podróżne.">Baudelaire: Albatros</button>
-      `;
-    } else if (mode === 'philosophical') {
-      if (labelText) labelText.textContent = 'Wpisz myśl filozoficzną, aforyzm lub opis dzieła sztuki:';
-      if (textarea) textarea.placeholder = 'np. Epiktet: Nie same rzeczy niepokoją ludzi, lecz ich wyobrażenia o rzeczach...';
-      container.innerHTML = `
-        <button class="preset-chip" data-preset="Nie same rzeczy niepokoją ludzi, lecz ich wyobrażenia i przekonania o tych rzeczach. Gdy doznajemy trudności, nie obwiniajmy innych, lecz samych siebie i nasze własne sądy.">Epiktet: Rozmyślania (Stoicyzm)</button>
-        <button class="preset-chip" data-preset="Edvard Munch: Krzyk (1893). Obraz przedstawia postać trzymającą się za głowę z szeroko otwartymi ustami na tle płonącego nieba. Wizualizacja lęku egzystencjalnego i ucieczki przed przebodźcowaniem.">Munch: Krzyk (Symbolizm)</button>
-        <button class="preset-chip" data-preset="Człowiek jest skazany na wolność. Skazany, ponieważ sam siebie nie stworzył, a jednak wolny, gdyż raz rzucony w świat, jest odpowiedzialny za wszystko, co czyni.">J.P. Sartre: Egzystencjalizm</button>
-      `;
-    } else {
-      if (labelText) labelText.textContent = 'Opisz zdarzenie ze swojego dnia:';
-      if (textarea) textarea.placeholder = 'np. Po całym tygodniu pracy bez ani dnia przerwy pokłóciłem się i zerwałem z dziewczyną. Co się stało tak naprawdę?';
-      container.innerHTML = `
-        <button class="preset-chip" data-preset="Po całym tygodniu pracy bez ani dnia przerwy pokłóciłem się i zerwałem z dziewczyną. Co się stało tak naprawdę?">Kłótnia po pracy</button>
-        <button class="preset-chip" data-preset="Mimo mocnego postanowienia diety, po stresoogennej rozmowie z szefem zjadłem dużą pizzę i słodycze.">Zajadanie stresu</button>
-        <button class="preset-chip" data-preset="Od trzech dni odkładam wysłanie trudnego maila z wyjaśnieniem błędu w projekcie i odczuwam ściśnięty żołądek.">Prokrastynacja zadania</button>
-        <button class="preset-chip" data-preset="Gdy ktoś zajechał mi drogę w korku, poczułem gwałtowną falę wściekłości i uderzyłem w kierownicę.">Wybuch złości w korku</button>
-      `;
-    }
+    const cfg = MODE_PRESETS[mode] || MODE_PRESETS.behavioral;
+    if (labelText) labelText.textContent = cfg.label;
+    if (textarea) textarea.placeholder = cfg.placeholder;
 
-    container.querySelectorAll('.preset-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const text = chip.getAttribute('data-preset');
-        if (text && textarea) {
-          textarea.value = text;
-        }
+    container.innerHTML = '';
+    cfg.presets.forEach((preset) => {
+      const btn = document.createElement('button');
+      btn.className = 'preset-chip';
+      btn.type = 'button';
+      btn.textContent = preset.title;
+      btn.addEventListener('click', () => {
+        if (textarea) textarea.value = preset.text;
       });
+      container.appendChild(btn);
     });
+  }
+
+  private ensureMikroCanvasActive() {
+    const mikroTab = document.querySelector('[data-tab="mikro"]') as HTMLElement | null;
+    if (mikroTab && !mikroTab.classList.contains('active')) {
+      mikroTab.click();
+    }
   }
 
   private async handleRunFullAnalysisWithInterview(skipAnswers: boolean = false) {
@@ -938,6 +992,8 @@ export class AiTracerPanel {
     const story = textarea?.value.trim();
 
     if (!story) return;
+
+    this.ensureMikroCanvasActive();
 
     const answersMap: Record<string, string> = {};
     if (!skipAnswers) {

@@ -29,7 +29,7 @@ export const MIKRO_NODES: DomainNode[] = [
     title: "Jaźń / Obserwator",
     description: "Zdolność do metauważności: przyglądania się własnym myślom, emocjom i stanom fizjologicznym bez automatycznego utożsamiania się z nimi.",
     psychology: "Terapia Akceptacji i Zaangażowania (ACT) definiuje ten stan jako „Ja-jako-kontekst” (decentracja). To stabilna perspektywa obserwatora, która oddziela tożsamość od przemijających treści psychicznych.",
-    philosophy: "Buddyjska koncepcja braku trwałego ego (Anatta) oraz fenomenologiczna redukcja (epoche) Edmunda Husserla, czyli doświadczenie czystego świadka strumienia świadomości.",
+    philosophy: "Rozróżnienie trzech tradycji: Advaita Vedanta opisuje niezmiennego świadka (Sakshi), buddyjska koncepcja Anatta dekonstruuje trwałe „ja” na rzecz procesualnego strumienia doświadczenia i uważności (sati), a fenomenologiczna redukcja (epoché) Edmunda Husserla zawiesza nastawienie naturalne, by badać same akty świadomości.",
     science: "Stan metauważności wiąże się z wyciszeniem Sieci Wzbudzeń Podstawowych (DMN) na rzecz Sieci Istotności (Salience Network, w tym przednia kora wyspy, dACC) oraz kory przedczołowej.",
     lifehack: "Defuzja poznawcza: zamień zdanie „Jestem wściekły” na „Zauważam w sobie pojawienie się wściekłości”. Ta subtelna zmiana językowa natychmiast buduje dystans poznawczy.",
     group: 'awareness'
@@ -40,7 +40,7 @@ export const MIKRO_NODES: DomainNode[] = [
     description: "Zdolność do hamowania odruchów podkorowych i świadomego kierowania działaniem w zgodzie z nadrzędnymi celami.",
     psychology: "Psychologia poznawcza bada funkcje wykonawcze (hamowanie, przełączanie, aktualizację pamięci roboczej). Współczesne modele ujmują samokontrolę jako proces dynamicznej alokacji zasobów i kalkulacji kosztu alternatywnego (Inzlicht, Kurzban).",
     philosophy: "Stoickie pojęcie prohairesis (Epiktet), czyli wewnętrzna dyspozycja wolitywna i przestrzeń wyboru moralnego, stanowiąca jedyną sferę podlegającą naszej pełnej kontroli.",
-    science: "Grzbietowo-boczna kora przedczołowa (dlPFC) oraz grzbietowa część przedniego zakrętu obręczy (dACC), wysyłające sygnały hamujące (GABA-ergiczne) do struktur limbicznych i prążkowia.",
+    science: "Grzbietowo-boczna kora przedczołowa (dlPFC) oraz grzbietowa część przedniego zakrętu obręczy (dACC), wysyłające projekcje glutaminergiczne aktywujące lokalne interneurony hamujące (GABA) w strukturach limbicznych i prążkowiu.",
     lifehack: "Protokół pauzy bodziec-reakcja: przy silnym bodźcu odczekaj 5 sekund z kontrolowanym wydechem, dając czas korze przedczołowej na zablokowanie automatyzmu podkorowego.",
     group: 'executive'
   },
@@ -71,7 +71,7 @@ export const MIKRO_NODES: DomainNode[] = [
     psychology: "W psychoanalizie odpowiadają zasadzie przyjemności aparatu Id. W terapii behawioralnej i uzależnień analizowane jako stany głodu nawykowego (craving).",
     philosophy: "Thomas Hobbes: mechanika ludzkich popędów rządzona pożądaniem (appetite) i awersją (aversion). Stoicka wstrzemięźliwość wobec pierwszych poruszeń (propatheia).",
     science: "Sygnalizacja dopaminergiczna w szlaku mezolimbicznym (VTA do jądra półleżącego) kodująca atrakcyjność bodźca (incentive salience wg Berridge'a) oraz błąd predykcji nagrody.",
-    lifehack: "Protokół Urge Surfing (Alan Marlatt): obserwuj fizyczną falę pragnienia bez walki i ulegania: szczyt pobudzenia dopaminergicznego opada samoistnie w ciągu 2-3 minut.",
+    lifehack: "Protokół Urge Surfing (Alan Marlatt): obserwuj falę pragnienia bez walki i bez ulegania. Niepodtrzymywana fala głodu zwykle narasta, osiąga szczyt i opada samoistnie w ciągu 15-30 minut.",
     group: 'emotional'
   },
   {
@@ -88,7 +88,7 @@ export const MIKRO_NODES: DomainNode[] = [
     id: "m7",
     title: "Wrażenia z ciała",
     description: "Ciągły napływ sygnałów czuciowych i wisceralnych z narządów, mięśni i układu krążenia, stanowiący bazę nastroju.",
-    psychology: "Podejścia somatyczne (Levine, van der Kolk): ciało przechowuje ślady przeciążenia stresowego w postaci przewlekłego napięcia mięśniowego i wzorców oddechowych.",
+    psychology: "Podejścia somatyczne zwracają uwagę na przewlekłe napięcie mięśniowe i wzorce oddechowe utrwalone przez stres (przy czym interocepcja i warunkowanie autonomiczne nie oznaczają dosłownego magazynowania wspomnień w tkankach).",
     philosophy: "Maurice Merleau-Ponty: fenomenologia ciała własnego (corps propre): nie „mamy” ciała, lecz „jesteśmy” ucieleśnionym bytem w świecie.",
     science: "Interocepcja przetwarzana w tylnej i przedniej korze wyspy (A.D. Craig) oraz regulacja napięcia układu autonomicznego (nerw błędny, zmienność rytmu zatokowego HRV).",
     lifehack: "Fizjologiczne westchnienie (Spiegel, Huberman): dwa szybkie wdechy nosem z dopełnieniem płuc i długi, powolny wydech ustami natychmiast obniżają pobudzenie współczulne.",
@@ -140,7 +140,7 @@ export const MIKRO_NODES: DomainNode[] = [
     description: "Zdolność układu nerwowego do wzajemnego dostrajania stanu psychofizjologicznego w relacji z drugim człowiekiem (koregulacja).",
     psychology: "Neurobiologia interpersonalna (Dan Siegel) i teoria przywiązania (Bowlby): układ nerwowy rozwija się i stabilizuje poprzez bezpieczną relację z drugim człowiekiem.",
     philosophy: "Martin Buber i ontologia relacji „Ja-Ty”: podmiotowość konstytuuje się w autentycznym spotkaniu z Drugim (Emmanuel Lévinas).",
-    science: "Aktywacja układu neuronów lustrzanych (Rizzolatti) oraz komponentów społecznych układu autonomicznego: modulacja rytmu serca i napięcia mięśniowego pod wpływem głosu i mimiki.",
+    science: "Sieci percepcji społecznej (bruzda skroniowa górna STS, kora wyspy, mPFC) oraz regulacja sercowo-błędna obniżają pobudzenie współczulne w odpowiedzi na sygnały bezpieczeństwa (prozodia głosu, mimika, kontakt). Układ neuronów lustrzanych wspiera jedynie podstawowe mapowanie sensomotoryczne.",
     lifehack: "Wyrównanie prozodii: w napiętej rozmowie celowo obniż ton głosu i spowolnij tempo wypowiedzi: sygnały paralingwistyczne ułatwiają fizjologiczną koregulację u rozmówcy.",
     group: 'environmental'
   }
@@ -156,7 +156,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Świadomy Wybór Woli',
     description: 'To moment, w którym zatrzymujesz automatyzm i mówisz sobie: zaraz, nie muszę reagować odruchowo, sam wybiorę, co teraz zrobię.',
     psychology: 'Przejście z automatycznego reagowania na bodźce do celowego kierowania samokontrolą.',
-    philosophy: 'Epiktet i pojęcie prohairesis: wewnętrzna przestrzeń wyboru leżąca między bodźcem a reakcją.',
+    philosophy: "Epiktet (Diatryby) i pojęcie prohairesis: zdolność rozważnego wyboru i kierowania własnym osądem wobec napływających wyobrażeń.",
     science: 'Aktywacja kory grzbietowo-bocznej (dlPFC) wyciszająca odruchy podkorowe.',
     lifehack: 'Przed reakcją policz w duchu do 3 i poczuj, że to Ty naciskasz przycisk akcji.'
   },
@@ -197,7 +197,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     psychology: 'Technika Urge Surfing z terapii uzależnień.',
     philosophy: 'Stoicka wstrzemięźliwość: obserwacja żądzy bez ulegania jej dyktatowi.',
     science: 'Przerwanie automatycznego sygnału z jądra półleżącego do obwodów ruchowych.',
-    lifehack: 'Nastaw stoper na 3 minuty i obserwuj impuls: w większości przypadków napięcie opada samoczynnie.'
+    lifehack: "Zastosuj technikę Urge Surfing (Marlatt): nieodreagowana fala głodu zwykle narasta, osiąga szczyt i wygasa samoistnie w ciągu 15-30 minut."
   },
   {
     id: 'm1-m6-awareness',
@@ -234,7 +234,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Odzyskanie Przytomności',
     description: 'Decydujesz się przestać pędzić i wziąć głęboki oddech, by rozejrzeć się, gdzie w ogóle jesteś.',
     psychology: 'Wyjście z automatycznego pilota na rzecz świadomej metakognicji.',
-    philosophy: 'Husserlowskie epoche: zawieszenie biegu spraw na rzecz refleksji.',
+    philosophy: "Husserlowskie epoché: metodyczne zawieszenie nastawienia naturalnego i nawykowych sądów o rzeczywistości, by zbadać sam proces przeżywania.",
     science: 'Przełączenie aktywacji z obwodów domyślnych na sieć kontroli wykonawczej.',
     lifehack: 'Ustaw cichy sygnał raz na 2 godziny z pytaniem: Co teraz robię i dlaczego?'
   },
@@ -247,7 +247,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Przekierowanie Skupienia',
     description: 'Zamiast rozmyślać o przykrości sprzed tygodnia, zmuszasz umysł do skupienia się na pracy.',
     psychology: 'Kontrola uwagi w funkcjach wykonawczych.',
-    philosophy: 'William James: cechą genialnej woli jest zdolność powracania uwagą do celu.',
+    philosophy: "William James (Zasady psychologii, rozdz. XI): zdolność dobrowolnego przywracania błądzącej uwagi jest korzeniem osądu, charakteru i woli.",
     science: 'Grzbietowa kora przedczołowa wycisza niepotrzebne pętle myślowe.',
     lifehack: 'Gdy uciekasz myślami, wypowiedz głośno jedno słowo-klucz związane z zadaniem.'
   },
@@ -273,7 +273,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Inicjacja Czynu',
     description: 'Nie masz ochoty wstać z łóżka, ale zrzucasz kołdrę i stawiasz stopy na podłodze.',
     psychology: 'Przełamywanie oporu inicjacji działania (aktywacja behawioralna).',
-    philosophy: 'Zasadniczy akt woli u Bergsona.',
+    philosophy: "Bergson (O bezpośrednich danych świadomości): wolny czyn wyrasta ze spójnej decyzji całego podmiotu, nie z mechanicznego odruchu.",
     science: 'Projekcje z dlPFC do dodatkowej kory ruchowej (SMA) uruchamiające ruch.',
     lifehack: 'Odlicz 5-4-3-2-1 i wykonaj ruch bez dyskusji z umysłem.'
   },
@@ -286,7 +286,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Kontrola Oddechu',
     description: 'Czujesz stres, więc celowo zwalniasz oddech i rozluźniasz ramiona, by zmusić ciało do spokoju.',
     psychology: 'Celowa regulacja somatyczna top-down.',
-    philosophy: 'Panowanie nad machiną ciała u Kartezjusza.',
+    philosophy: "Kartezjusz (Namiętności duszy, art. 45-50): wola nie steruje reakcjami ciała bezpośrednim rozkazem, lecz pośrednio, przez zmianę uwagi i nawyków somatycznych.",
     science: 'Świadoma praca przepony aktywuje włókna nerwu błędnego obniżające tętno.',
     lifehack: 'Zrób 3 oddechy: 4 sekundy wdech, 7 zatrzymanie, 8 wydech.'
   },
@@ -298,9 +298,9 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Zużycie Paliwa Decyzyjnego',
     description: 'Im więcej trudnych decyzji podejmujesz w ciągu dnia, tym bardziej czujesz się wykończony wieczorem.',
-    psychology: 'Teoria wyczerpywania się zasobów woli (Ego Depletion).',
-    philosophy: 'Ekonomia sił duchowych u Nietzschego.',
-    science: 'Spadek glukozy i gromadzenie się adenozyny w korze czołowej.',
+    psychology: "Model kosztu alternatywnego i zmęczenia poznawczego (Inzlicht, Kurzban): długotrwała kontrola poznawcza obniża gotowość do dalszego wysiłku na rzecz tańszych reakcji nawykowych.",
+    philosophy: "Ekonomia sił witalnych u Nietzschego.",
+    science: "Lokalna akumulacja glutaminianu w bocznej korze przedczołowej (Wiehler i in., 2022) oraz narastanie adenozyny sygnalizują potrzebę regeneracji i obniżają kosztowo aktywność kontrolną.",
     lifehack: 'Zmniejsz liczbę decyzji rano: przygotuj ubrania dzień wcześniej.'
   },
   {
@@ -313,7 +313,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Przerażająca myśl tak bardzo Cię straszy, że zapominasz, że to tylko myśl i traktujesz ją jak fakt.',
     psychology: 'Fuzja poznawcza (Cognitive Fusion) w terapii ACT.',
     philosophy: 'Zagubienie w świecie wyobrażeń (Spinoza).',
-    science: 'Nadaktywność DMN przysłaniająca korę obwodową.',
+    science: "Nadaktywność sieci trybu domyślnego (DMN) utrudniająca przełączenie uwagi na sieci zadaniowe (CEN/DAN) i przetwarzanie bieżących bodźców sensorycznych.",
     lifehack: 'Wyobraź sobie straszną myśl napisaną śmieszną czcionką.'
   },
   {
@@ -324,7 +324,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Pętla CBT (Myśl -> Uczucie)',
     description: 'Gdy pomyślisz szef mnie wywali, natychmiast czujesz ścisk w żołądku i strach.',
-    psychology: 'Model A-B-C Becka w Terapii Poznawczo-Behawioralnej.',
+    psychology: "Model poznawczy Aarona Becka (myśl automatyczna wpływa na afekt) oraz model A-B-C Alberta Ellisa (REBT).",
     philosophy: 'Epiktet: zdarzenia nie mają wartości, dopóki umysł nie nada im sądu.',
     science: 'Sygnały glutaminergiczne z kory czołowej stymulujące ciało migdałowate.',
     lifehack: 'Sprawdź fakt: Czy mam dowody na tę myśl, czy to spekulacja?'
@@ -351,7 +351,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Psychosomatyka Stresu',
     description: 'Zamartwianie się sprawami sprawia, że po dwóch godzinach boli Cię kark i głowa.',
     psychology: 'Reakcja psychosomatyczna na przewlekłe ruminacje.',
-    philosophy: 'Kartezjańska spójność substancji myślanej i rozciągłej.',
+    philosophy: "Monizm dwuaspektowy Spinozy (Etyka II, tw. 7): procesy umysłowe i cielesne to dwa aspekty tej samej aktywności organizmu (w kontrze do dualizmu substancji myślącej i rozciągłej u Kartezjusza).",
     science: 'Przewlekła aktywacja osi HPA wyrzuca kortyzol i obkurcza naczynia.',
     lifehack: 'Gdy zauważysz ruminacje, zrób 10 przysiadów.'
   },
@@ -363,7 +363,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Krystalizacja Schematu',
     description: 'Powtarzanie sobie nigdy mi się nie uda sprawia, że po miesiącu zaczynasz w to głęboko wierzyć.',
-    psychology: 'Utrwalanie ruminacji i wyuczona beznadziejność (Seligman).',
+    psychology: "Utrwalanie ruminacji oraz wyuczona bezradność w rewizji Maiera i Seligmana (2016): bierność jest domyślną odpowiedzią układu nerwowego (DRN), a wyuczona jest kontrola (vmPFC).",
     philosophy: 'Nawyk myślowy jako druga natura (Arystoteles).',
     science: 'Długotrwałe wzmocnienie synaptyczne (LTP).',
     lifehack: 'Przerywaj ruminacje w zarodku: nie pozwalaj myśli krążyć dłużej niż minutę.'
@@ -401,7 +401,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'flow',
     direction: 'to',
     label: 'Zasilanie Impulsu',
-    description: 'Intensywna złość błyskawicznie zamienia się w impuls do ataku lub uderzenia w stoł.',
+    description: 'Intensywna złość błyskawicznie zamienia się w impuls do ataku lub uderzenia w stół.',
     psychology: 'Wyzwolenie odruchu behawioralnego przez afekt.',
     philosophy: 'Spinozjański conatus napędzany afektem.',
     science: 'Układ limbiczny wyzwalający pobudzenie ruchowe w pniu mózgu.',
@@ -456,7 +456,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Potężny skok ochoty wyłącza rozsądek i zmusza wolę do uległości.',
     psychology: 'Porażka samokontroli pod wpływem dopaminy.',
     philosophy: 'Schopenhauer: ślepy pęd wygrywający z intelektem.',
-    science: 'Wyrzut dopaminy w jadrze półleżącym wyłącza kontrolę PFC.',
+    science: 'Silna sygnalizacja dopaminergiczna w jądrze półleżącym obniża względną wagę kontroli przedczołowej.',
     lifehack: 'Zmień otoczenie: nie walcz z impulsem w jego zasięgu.'
   },
   {
@@ -466,8 +466,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'flow',
     direction: 'to',
     label: 'Działanie Impulsywne',
-    description: 'Sęgasz po telefon bez myślenia natychmiast, gdy poczujesz sekundę nudy.',
-    psychology: 'Odruch automatyczny pominięty przez refleksję.',
+    description: 'Sięgasz po telefon bez namysłu natychmiast, gdy pojawia się krótki moment nudy.',
+    psychology: 'Odruch automatyczny pominięty przez refleksję.',
     philosophy: 'Bezwolna determinacja fizyczna.',
     science: 'Bezpośredni szlak prążkowie-kora ruchowa.',
     lifehack: 'Stwórz tarcie: połóż telefon w drugim pokoju.'
@@ -481,8 +481,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Informacja Zwrotna z Działania',
     description: 'Zrobienie pierwszego kroku daje twardy dowód, który zmienia Twoje myślenie.',
     psychology: 'Eksperymenty behawioralne w CBT.',
-    philosophy: 'Pragmatyzm Peirce a: prawda testowana w działaniu.',
-    science: 'Kodowanie błędu predykcji dopaminergicznej po akcji.',
+    philosophy: "Pragmatyzm Peirce'a: prawdziwość hipotezy sprawdza się poprzez jej praktyczne konsekwencje w działaniu.",
+    science: 'Kodowanie błędu predykcji nagrody (RPE) w obwodach dopaminergicznych (Schultz i in., 1997).',
     lifehack: 'Traktuj działanie jako zbieranie danych, nie jako sprawdzian.'
   },
   {
@@ -493,8 +493,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Sprzężenie Zwrotne Ciała',
     description: 'Uśmiech i wyprostowana postawa po kilku chwilach poprawiają odczuwany nastrój.',
-    psychology: 'Hipoteza sprzężenia zwrotnego postawy (Power Posing).',
-    philosophy: 'William James: jest nam smutno, bo płaczemy.',
+    psychology: "Ucieleśnione sprzężenie zwrotne postawy i mimiki (Körner i in., 2022; Coles i in., 2022): otwarta postawa nie zmienia poziomu kortyzolu ani testosteronu, lecz umiarkowanie moduluje subiektywne poczucie pewności.",
+    philosophy: "William James (1884) zapoczątkował dyskusję o cielesnym podłożu emocji, dziś ujmowanym szerzej w teoriach interocepcji (Damasio, Barrett).",
     science: 'Receptory mięśniowe wysyłające sygnał bezpieczeństwa do kory wyspy.',
     lifehack: 'Wyprostuj plecy i otwórz dłonie na 60 sekund.'
   },
@@ -560,7 +560,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Nazwanie emocji precyzyjnym słowem natychmiast obniża jej natężenie.',
     psychology: 'Affect Labeling w terapii poznawczej i ACT.',
     philosophy: 'Wittgenstein: granice języka granicami świata.',
-    science: 'Pole Broca wyciszające ciało migdałowate.',
+    science: "Aktywacja prawej brzuszno-bocznej kory przedczołowej (rVLPFC) współpracującej z mPFC hamuje reaktywność ciała migdałowatego (Lieberman i in., 2007); ośrodki językowe lewej półkuli (w tym pole Broki) odpowiadają za dobór słów.",
     lifehack: 'Zamiast jest źle powiedz: czuję rozczarowanie.'
   },
   {
@@ -570,10 +570,10 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'flow',
     direction: 'to',
     label: 'Zasilanie Funkcji Wykonawczych',
-    description: 'Sen i jedzenie dają kora czołowej siłę niezbędną do trzymania nerwów na wodzy.',
-    psychology: 'Budżetowanie metaboliczne samokontroli.',
-    philosophy: 'Materializm biologiczny.',
-    science: 'Dopływ glukozy niezbędny dla pracy vlPFC.',
+    description: "Regeneracja snem i stabilny metabolizm utrzymują sprawność kory przedczołowej niezbędną do samoregulacji.",
+    psychology: "Budżetowanie fizjologiczne i poznawcze samokontroli (sen, obciążenie allostatyczne, koszt wysiłku).",
+    philosophy: "Materializm biologiczny: procesy wykonawcze wymagają sprawnego podłoża neurofizjologicznego.",
+    science: "Higiena snu i stabilna homeostaza energetyczna ograniczają akumulację adenozyny i glutaminianu w bocznej korze przedczołowej.",
     lifehack: 'Nie podejmuj kluczowych ustaleń na zmęczeniu (HALT).'
   },
   {
@@ -597,9 +597,9 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Koregulacja Somatyczna',
     description: 'Obecność spokojnej osoby wycisza kołatanie serca i układ nerwowy.',
-    psychology: 'Teoria poliwagalna Stephena Porgesa.',
-    philosophy: 'Relacja Ja-Ty u Martina Bubera.',
-    science: 'Gałąź brzuszna nerwu błędnego obniżająca tętno.',
+    psychology: "Społeczne buforowanie stresu i teoria przywiązania: sygnały bezpieczeństwa w relacji obniżają reaktywność stresową (współczesna fizjologia odrzuca jednak założenia neuroanatomiczne teorii poliwagalnej; Grossman i in., 2026).",
+    philosophy: "Relacja Ja-Ty u Martina Bubera.",
+    science: "Regulacja przywspółczulna (jądro dwuznaczne, nerw błędny) oraz hamowanie osi HPA obniżają tętno i napięcie współczulne.",
     lifehack: 'Szukaj spokojnego kontaktu wzrokowego w strefie stresu.'
   },
   {
@@ -612,7 +612,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Gdy za oknem panuje deficyt światła, organizm produkuje mniej serotoniny i więcej melatoniny, co bezpośrednio obniża napęd psychoruchowy.',
     psychology: 'Psychologia środowiskowa opisuje to jako sezonowe zaburzenie afektu (SAD): stan, w którym środowisko fizyczne bezpośrednio obniża napęd życiowy.',
     philosophy: 'Determinizm materialny: organizm jest częścią przyrody i ulega jej cyklom, zanim kora mózgowa cokolwiek zdoła zaplanować.',
-    science: 'Fotoperiod (ilość światła) dociera przez siatkówkę do jądra skrzyżowanego (SCN) i steruje syntezą melatoniny oraz kortyzolu w nadnerczach.',
+    science: "Fotoperiod dociera przez melanopsynowe komórki zwojowe siatkówki (ipRGC) do jądra nadskrzyżowaniowego podwzgórza (SCN), synchronizując wydzielanie melatoniny, kortyzolu i obrót serotoniny (Lambert i in., 2002).",
     lifehack: 'Rano po przebudzeniu zapal jasne światło lub wyjdź na 10 minut na zewnątrz, żeby dać mózgowi sygnał do wyłączenia melatoniny.'
   },
   {
@@ -624,7 +624,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Nacisk i Temperatura Otoczenia',
     description: 'Ciasny kołnierzyk, szorstka metka w koszulce albo lodowaty wiatr natychmiast zmieniają to, co czujesz w ciele, zanim w ogóle pomyślisz, że coś jest nie tak.',
     psychology: 'Przeciążenie sensoryczne: powtarzalne, nieprzyjemne bodźce dotykowe podprogowo drenują zasoby uwagi i podnoszą napięcie mięśniowe.',
-    philosophy: 'Fenomenologia Merleau-Ponty ego: ciało jest pierwszą powierzchnią styku ze światem zewnętrznym i odbiera go bezpośrednio.',
+    philosophy: "Fenomenologia Merleau-Ponty'ego: ciało jest pierwszą powierzchnią styku ze światem zewnętrznym i odbiera go bezpośrednio.",
     science: 'Pobudzenie obwodowych receptorów czuciowych (mechanoreceptorów i termoreceptorów) wysyła sygnały do rdzenia kręgowego i kory czuciowej (S1).',
     lifehack: 'Usunięcie jednego irytującego bodźca fizycznego (np. zmiana ciasnego ubrania czy wyciszenie hałasu) błyskawicznie obniża bazowy poziom spięcia.'
   },
@@ -664,7 +664,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Intensywny wysiłek fizyczny, gorączka albo skurcz mięśni natychmiast zmieniają skład krwi, tętno i poziomy hormonów. Ciało nie czeka na pozwolenie kory mózgowej.',
     psychology: 'Sprzężenie zwrotne somatyczno-endokrynne. Aktywność fizyczna zmienia biochemię szybciej niż jakakolwiek interwencja psychologiczna.',
     philosophy: 'Ciało jako samodzielny sprawca zmian wewnętrznych, a nie bierna maszyna czekająca na rozkazy umysłu.',
-    science: 'Wysiłek fizyczny powoduje wyrzut endorfin, BDNF i adrenaliny, jednocześnie obniżając poziom kortyzolu w ciągu 20-30 minut.',
+    science: "Umiarkowany wysiłek tlenowy (20-30+ min) stymuluje BDNF i lipofilne endokannabinoidy (anandamid) poprawiające nastrój (Siebers i in., 2021). Intensywny trening chwilowo podnosi kortyzol (Hill i in., 2008), natomiast regularny ruch obniża bazową reaktywność osi HPA.",
     lifehack: 'Gdy czujesz się fatalnie i żadna myśl nie pomaga, zrób 20 przysiadów. Wymuszona zmiana biochemii działa szybciej niż racjonalizowanie.'
   },
   {
@@ -673,11 +673,11 @@ export const MIKRO_LINKS: DomainLink[] = [
     to: 'm5',
     type: 'flow',
     direction: 'to',
-    label: 'Spadek Hamowania przy Wyczyszczonej Baterii',
-    description: 'Kiedy jesteś niewyspany albo bardzo głodny, masz dziesięć razy mniej cierpliwości i ulegasz impulsom zjedzenia śmieciowego jedzenia lub wybuchnięcia gniewem.',
-    psychology: 'Teoria ego depletion i brak zasobów metabolicznych do samokontroli.',
-    philosophy: 'Nietzscheańska krytyka czystej woli: tak zwana słabość charakteru to często po prostu wyczerpanie biologiczne.',
-    science: 'Spadek glukozy w korze grzbietowo-bocznej (dlPFC) uniemożliwia wysyłanie hamujących sygnałów GABA-ergicznych do obwodów nagrody.',
+    label: 'Spadek kontroli poznawczej przy zmęczeniu',
+    description: 'Deprywacja snu i długotrwałe obciążenie fizjologiczne istotnie obniżają próg tolerancji i zwiększają podatność na reakcje impulsywne.',
+    psychology: 'Model zmęczenia poznawczego i kosztu alternatywnego (Inzlicht, Kurzban): przeciążony organizm przełącza się z kosztownej kontroli celowej na tańsze reakcje nawykowe.',
+    philosophy: 'Nietzscheańska krytyka czystej woli: tak zwana słabość charakteru bywa w istocie wyczerpaniem biologicznym.',
+    science: 'Akumulacja adenozyny oraz glutaminianu w bocznej korze przedczołowej (Wiehler i in., 2022) obniża efektywność projekcji glutaminergicznych do lokalnych obwodów hamujących (GABA).',
     lifehack: 'Gdy czujesz nagły, agresywny impuls ulegania nawykowi, sprawdź najpierw czy nie działa reguła HALT (Głód, Złość, Samotność, Zmęczenie).'
   },
   {
@@ -690,7 +690,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Stan zapalny w ciele albo zjazd po stymulantach wywołuje czarne myśli i mgłę mózgową. Nie dlatego, że masz problemy psychiczne, ale dlatego że mózg dosłownie nie ma paliwa.',
     psychology: 'Biologiczna podstawa ruminacji. Osłabiona elastyczność poznawcza pod wpływem obciążenia metabolicznego nie pozwala umysłowi przeskakiwać między perspektywami.',
     philosophy: 'Spinozjańska równoległość: porządek i połączenie myśli jest tym samym, co porządek i połączenie stanów ciała.',
-    science: 'Proinflamacyjne cytokiny aktywują mikroglej w mózgu i zmieniają metabolizm tryptofanu, wywołując czarne scenariusze myślowe.',
+    science: 'Cytokiny prozapalne (IL-1beta, IL-6, TNF-alfa) aktywują mikroglej i enzym IDO, przekierowując metabolizm tryptofanu z syntezy serotoniny na szlak kinureninowy (Dantzer i in., 2008; Miller i Raison, 2016).',
     lifehack: 'Nie próbuj przegadać racjonalnie mgły mózgowej przy wyczerpaniu. Zrób przerwę na sen lub lekki ruch, by zresetować biochemię.'
   },
   {
@@ -702,9 +702,9 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Stresogeneza Biochemiczna',
     description: 'Zamartwianie się w głowie natychmiast zalewa krew kortyzolem. Wystarczą dwie godziny ruminacji, żebyś czuł się, jakbyś przebiegł maraton.',
     psychology: 'Ruminacja jako generator stresu biochemicznego. Obsesyjne przeżuwanie myśli uruchamia reakcję stresową identyczną z fizycznym zagrożeniem.',
-    philosophy: 'Kartezjańska spójność substancji myślanej i rozciągłej: myśl potrafi zmienić chemię ciała równie skutecznie jak trucizna.',
+    philosophy: 'Monizm dwuaspektowy Spinozy (w kontrze do dualizmu substancji myślącej i rozciągłej Kartezjusza): proces poznawczy i reakcja endokrynna to sprzężone oblicza jednego procesu organizmu.',
     science: 'Przewlekła aktywacja osi HPA przez ruminacje powoduje wyrzut kortyzolu, wzrost cytokin zapalnych i obkurczenie naczyń krwionośnych.',
-    lifehack: 'Gdy przyłapiesz się na godzinnym zamartwianiu, wstań i zrób cokolwiek fizycznego. Mózg nie potrafi jednocześnie ruminować i koordynować ruch.'
+    lifehack: 'Przerwij ruminacje złożonym zadaniem ruchowym lub koordynacyjnym wymagającym uwagi. Prosty spacer pozwala dalej ruminować, natomiast wymagająca koordynacja silniej konkuruje z aktywnością DMN.'
   },
   {
     id: 'm13-m5-flow',
@@ -729,7 +729,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Wchodzisz do pokoju, w którym ktoś jest wściekły albo przerażony, i natychmiast czujesz ciężar w żołądku. Nie musisz wiedzieć, o co chodzi. Ciało rozmówcy już Ci powiedziało.',
     psychology: 'Zjawisko zarażania emocjonalnego (Emotional Contagion). Układ nerwowy automatycznie kopiuje stan afektywny osoby w pobliżu.',
     philosophy: 'Relacja Ja-Ty Martina Bubera: autentyczne spotkanie z drugim człowiekiem zmienia bezpośrednio nasz wewnętrzny stan czucia.',
-    science: 'Neurony lustrzane i gałąź brzuszna nerwu błędnego odczytują mikroekspresje twarzy i napięcia mięśniowe u rozmówcy w ułamkach sekundy.',
+    science: 'Sieci percepcji społecznej (bruzda skroniowa górna STS, ciało migdałowate, kora wyspy) błyskawicznie integrują ton głosu, postawę i ekspresję twarzy rozmówcy, modulując układ autonomiczny odbiorcy.',
     lifehack: 'Zanim wejdziesz na spotkanie z kimś zdenerwowanym, zrób trzy głębokie oddechy. Wchodzisz z niższym tonem bazowym i trudniej Cię zarazić.'
   },
   {
@@ -742,7 +742,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Twój spokój potrafi wyciszyć kogoś w panice. I odwrotnie, Twoja niekontrolowana złość rozprzestrzenia się na wszystkich w pokoju jak pożar.',
     psychology: 'Koregulacja emocjonalna: zdolność jednej osoby do stabilizowania lub destabilizowania układu nerwowego drugiej przez sam stan własnego ciała.',
     philosophy: 'Levinasowski Inny: moja emocja nie kończy się na mojej skórze, lecz przenika w przestrzeń spotkania i zmienia drugiego człowieka.',
-    science: 'Aktywacja gałęzi brzusznej nerwu błędnego u nadawcy moduluje ton głosu i mimikę, wymuszając fizjologiczną synchronizację u odbiorcy.',
+    science: 'Spokojna prozodia głosu, mimika i stabilny rytm oddechu nadawcy działają jako sygnały bezpieczeństwa przetwarzane przez sieci korowo-limbiczne odbiorcy, wspierając wyciszenie układu współczulnego.',
     lifehack: 'Podczas trudnej rozmowy świadomie obniż ton głosu i zwolnij oddech. Zmusisz układ nerwowy drugiej osoby do koregulacji w dół.'
   },
   {
@@ -780,7 +780,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Okulary Uwagi Obserwatora',
     description: 'Gdy głęboko wierzysz, że jesteś niezdarą, Obserwator w Tobie natychmiast wyłapuje każdy twój potknięty krok, a całkowicie ignoruje momenty, gdy poradziłeś sobie świetnie.',
     psychology: 'Uwaga selektywna i błąd potwierdzenia (Confirmation Bias): przekonania decydują o tym, na co w ogóle zwracasz uwagę.',
-    philosophy: 'Kantyzm fenomenologiczny: nie widzimy rzeczy takimi, jakimi są, ale takimi, jakimi są nasze ramy pojęciowe.',
+    philosophy: "Teoria obciążenia obserwacji teorią (N.R. Hanson, T. Kuhn) oraz psychologia konstruktów osobistych (G. Kelly): przyjęte założenia selekcjonują dane trafiające do uwagi.",
     science: 'Pętla ze wzgórza do kory wzrokowej i czuciowej, która przesyła do świadomej uwagi tylko sygnały zgodne z wewnętrznym modelem predykcyjnym.',
     lifehack: 'Gdy zauważysz, że stale wyłapujesz z otoczenia tylko negatywy, zapytaj Obserwatora: Na co jeszcze teraz NIE zwracam uwagi? To rozszerza pole świadomości.'
   },
@@ -846,7 +846,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Odwaga lub Paraliż Emocjonalny',
     description: 'Paraliżujący strach przed odmową sprawia, że nie jesteś w stanie nawet podnieść telefonu i zadzwonić. Albo odwrotnie: gniew daje Ci siłę do walki, której normalnie byś nie miał.',
     psychology: 'Dwukierunkowy wpływ emocji na wolę. Lęk może całkowicie zablokować inicjację działania, podczas gdy kontrolowany gniew bywa źródłem energii do przełamania oporu.',
-    philosophy: 'Arystotelesowska odwaga: cnota nie polega na braku strachu, lecz na działaniu pomimo niego.',
+    philosophy: "Arystoteles (Etyka nikomachejska III.6-9): odwaga to złoty środek między tchórzostwem a zuchwałością, polegający na adekwatnej ocenie zagrożenia i działaniu mimo lęku.",
     science: 'Wysoki poziom kortyzolu w trybie lękowym dezaktywuje korę przedczołową, a umiarkowany poziom noradrenaliny przy kontrolowanym gniewie ją wzmacnia.',
     lifehack: 'Gdy strach Cię paraliżuje, wykonaj najmniejszy możliwy krok. Nie dzwoń jeszcze, tylko znajdź numer. Mikro-akcja łamie inercję strachu.'
   },
@@ -857,9 +857,9 @@ export const MIKRO_LINKS: DomainLink[] = [
     type: 'conflict',
     direction: 'to',
     label: 'Paraliż lub Mobilizacja Schematyczna',
-    description: 'Gdy głęboko wierzysz, że i tak się nie uda, nie jesteś w stanie zmusić się do pierwszego kroku. Ale gdy wierzysz, że potrafisz, wola rośnie trzykrotnie.',
-    psychology: 'Poczucie własnej skuteczności (Self-Efficacy) Alberta Bandury. Przekonanie o własnej kompetencji jest silniejszym predyktorem działania niż obiektywne umiejętności.',
-    philosophy: 'Nietzscheańska wola mocy: wiara w siebie nie jest iluzją, lecz warunkiem koniecznym każdego czynu twórczego.',
+    description: 'Przekonanie o braku kompetencji blokuje podjęcie działania, natomiast uzasadnione poczucie sprawczości istotnie zwiększa wytrwałość wykonawczą.',
+    psychology: 'Poczucie własnej skuteczności (Self-Efficacy) Alberta Bandury: ocena własnej kompetencji silnie prognozuje inicjację i wytrwałość w działaniu.',
+    philosophy: 'Nietzsche (Tako rzecze Zaratustra): wola mocy rozumiana jako samoprzezwyciężanie (Selbstüberwindung) i zdolność przekraczania oporu, nie jako powierzchowna pewność siebie.',
     science: 'Przekonanie o własnej skuteczności koreluje z wyższą aktywnością grzbietowej kory przedczołowej i niższą reaktywnością ciała migdałowatego.',
     lifehack: 'Przypomnij sobie ostatnią trudną rzecz, którą udało Ci się zrobić. Dosłownie zwizualizuj tamten moment sukcesu. To ładuje baterię poczucia skuteczności.'
   },
@@ -871,7 +871,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Generowanie Afektu z Przekonań',
     description: 'Gdybyś głęboko wierzył, że jesteś bezwartościowy, każda drobna krytyka wbijałaby się jak nóż. To nie krytyka boli. Boli przekonanie, które ją wyolbrzymia.',
-    psychology: 'Model A-B-C Aarona Becka: nie zdarzenia (A) wywołują emocje (C), ale nasze przekonania o nich (B). To rdzeń całej terapii poznawczej.',
+    psychology: 'Model A-B-C Alberta Ellisa (REBT) oraz model poznawczy Aarona Becka: to interpretacje i przekonania (B), nie same zdarzenia (A), determinują profil reakcji emocjonalnej (C).',
     philosophy: 'Epiktet: Nie niepokoją nas rzeczy, lecz mniemania, jakie mamy o rzeczach.',
     science: 'Utrwalone schematy poznawcze w korze czołowej obniżają próg aktywacji ciała migdałowatego, czyniąc osobę nadmiernie wrażliwą na zgodne bodźce.',
     lifehack: 'Gdy emocja jest nieproporcjonalnie silna do sytuacji, zapytaj: jakie przekonanie musiałoby być prawdą, żebym czuł to tak mocno?'
@@ -884,7 +884,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Samospełniające się Proroctwo',
     description: 'Kto wierzy, że nie da rady, nawet nie próbuje. Kto wierzy, że potrafi, próbuje i zbiera dowody na swoją skuteczność. Przekonanie buduje lub niszczy działanie.',
-    psychology: 'Samospełniająca się przepowiednia (Self-Fulfilling Prophecy) Roberta Mertona i wyuczona bezradność (Learned Helplessness) Martina Seligmana.',
+    psychology: 'Samospełniająca się przepowiednia Roberta Mertona oraz wyuczona bezradność w rewizji Maiera i Seligmana (2016): brak doświadczenia sprawczości utrzymuje domyślną bierność (DRN) bez hamowania przez vmPFC.',
     philosophy: 'Pragmatyzm Williama Jamesa: wiara w sukces jest jednym z warunków osiągnięcia sukcesu.',
     science: 'Niskie poczucie skuteczności obniża aktywność kory przedruchowej (pre-SMA), co fizycznie utrudnia inicjację ruchu.',
     lifehack: 'Zacznij od zadania tak małego, że nie jesteś w stanie nie wierzyć, że Ci się uda. Zbuduj serię drobnych sukcesów.'
@@ -898,7 +898,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Aktualizacja przekonań pod wpływem afektu',
     description: 'Silny stan emocjonalny przełamuje dotychczasowe schematy poznawcze, wymuszając rewizję założeń o sobie i świecie.',
     psychology: 'Hot Cognition: przetwarzanie poznawcze zależne od stanu afektywnego. Pod wpływem intensywnej emocji struktury korowe reorganizują bieżące przekonania.',
-    philosophy: 'Pascalowska logika serca: afekt ustanawia pierwotną matrycę znaczeń, którą aparat racjonalny wtórnie konceptualizuje.',
+    philosophy: 'David Hume i współczesna filozofia emocji (Martha Nussbaum): emocje zawierają sądy wartościujące i modyfikują poznawczą ocenę sytuacji (w odróżnieniu od intuicji pierwszych zasad u Pascala).',
     science: 'Pobudzenie ciała migdałowatego moduluje konsolidację pamięci w hipokampie, wzmacniając wspomnienia zgodne z aktualnym stanem emocjonalnym.',
     lifehack: 'Nie dokonuj rewizji kluczowych przekonań i decyzji życiowych w stanie silnego pobudzenia afektywnego. Odrocz ocenę sytuacji o 24 godziny.'
   },
@@ -910,7 +910,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Reframing Językowy',
     description: 'Zamiana słów "jestem ofiarą" na "to była trudna sytuacja, z którą sobie poradziłem" zmienia nie tylko słowa, ale całe przekonanie o sobie.',
-    psychology: 'Reframing poznawczy w terapii narracyjnej i NLP. Zmiana opowieści o sobie zmienia schemat, przez który filtrujesz rzeczywistość.',
+    psychology: 'Restrukturyzacja poznawcza (CBT) i terapia narracyjna: modyfikacja schematów językowych zmienia ocenę poznawczą i sposób filtrowania doświadczenia.',
     philosophy: 'Hermeneutyka Ricoeura: tożsamość jest narracją, a nie faktem. Kto zmienia swoją historię, zmienia siebie.',
     science: 'Nowe wzorce językowe tworzą alternatywne ścieżki synaptyczne w korze czołowej, stopniowo osłabiając stare schematy przez brak użycia.',
     lifehack: 'Przepisz jedno bolesne wspomnienie z trzeciej osoby, jakbyś opowiadał historię komuś obcemu. Dystans językowy zmienia perspektywę.'
@@ -937,8 +937,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Dowód Empiryczny',
     description: 'Myślałeś, że nie dasz rady poprowadzić prezentacji, ale poprowadziłeś i ludzie klaskali. Twoje przekonanie o nieudolności właśnie dostało cios w szczękę od rzeczywistości.',
     psychology: 'Eksperymenty behawioralne w CBT. Terapeuta celowo zachęca do podjęcia działania, by klient sam zobaczył, że katastroficzny scenariusz się nie sprawdził.',
-    philosophy: 'Pragmatyzm Peirce a: prawda testowana w działaniu, nie w teorii. Czyn jest jedynym arbitrem przekonań.',
-    science: 'Błąd predykcji dopaminergicznej: gdy wynik jest lepszy niż oczekiwano, sygnał z VTA koryguje model predykcyjny w korze czołowej.',
+    philosophy: "Pragmatyzm Peirce'a: weryfikacja przekonań dokonuje się przez empiryczne konsekwencje działania.",
+    science: 'Błąd predykcji nagrody (RPE, Schultz i in., 1997): wynik lepszy od oczekiwań generuje sygnał z VTA korygujący model predykcyjny w korze przedczołowej.',
     lifehack: 'Prowadź dziennik eksperymentów: zapisz czego się boisz, zrób to, zapisz co się naprawdę stało. Dowody rozbijają schematy.'
   },
   {
@@ -975,7 +975,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Akt Relacyjny',
     description: 'Przytulenie kogoś, podanie mu herbaty w trudnym momencie albo po prostu siedzenie obok w ciszy. To nie myśli ani słowa budują relacje. To konkretne czyny.',
-    psychology: 'Teoria przywiązania Bowlby ego: bezpieczne przywiązanie buduje się przez powtarzalne, responsywne zachowania opiekuna wobec dziecka.',
+    psychology: "Teoria przywiązania Bowlby'ego: bezpieczne przywiązanie kształtuje się przez powtarzalne, responsywne zachowania opiekuna.",
     philosophy: 'Buberowska relacja Ja-Ty realizuje się w czynie, nie w intencji. Miłość bez gestu jest abstrakcją.',
     science: 'Fizyczny dotyk i bliskość wyzwalają wyrzut oksytocyny i wazopresyny, wzmacniając obwody przywiązania w jądrze półleżącym.',
     lifehack: 'Zamiast mówić bliskiej osobie, że Ci na niej zależy, zrób coś konkretnego: przynieś kawę, pomasuj ramiona, wyłącz telefon przy rozmowie.'
@@ -1016,7 +1016,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Wchodzisz do katedry i czujesz spokój. Wchodzisz do zatłoczonego metra i czujesz napięcie. Przestrzeń nastrajała ludzkie emocje na tysiąclecia przed wynalezieniem psychoterapii.',
     psychology: 'Psychologia środowiskowa: Roger Ulrich udowodnił, że nawet widok zieleni z okna szpitala przyspiesza zdrowienie i obniża zapotrzebowanie na środki przeciwbólowe.',
     philosophy: 'Genius loci: duch miejsca. Starożytni wiedzieli, że przestrzenie mają zdolność kształtowania stanów wewnętrznych.',
-    science: 'Jasne, przestronne wnętrza zwiększają syntezę serotoniny, podczas gdy ciasne, ciemne przestrzenie podnoszą bazowy poziom kortyzolu.',
+    science: 'Ekspozycja na jasne światło dzienne podnosi obrót serotoniny (Lambert i in., 2002), a przestronność wnętrz sprzyja myśleniu abstrakcyjnemu i niższemu poczuciu zagrożenia (Meyers-Levy i Zhu, 2007).',
     lifehack: 'Gdy czujesz się przytłoczony, wyjdź na otwartą przestrzeń. Dosłownie. Horyzont i niebo fizycznie obniżają napięcie w układzie nerwowym.'
   },
   {
@@ -1028,9 +1028,9 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Sąsiedztwo Relacyjne',
     description: 'Nie możesz zbudować głębokiej relacji z kimś, kogo nie ma w Twoim zasięgu fizycznym. Otoczenie determinuje, z kim w ogóle masz szansę się połączyć.',
     psychology: 'Efekt bliskości (Proximity Effect) w psychologii społecznej: fizyczna odległość jest jednym z najsilniejszych predyktorów powstawania relacji.',
-    philosophy: 'Heideggerowski Mitsein (bycie-z): nie wybieramy relacji w abstrakcji, lecz z puli osób, które los umieścił w naszym otoczeniu.',
-    science: 'Częstość kontaktu wzrokowego i fizycznej bliskości zwiększa wyrzut oksytocyny i obniża reaktywność ciała migdałowatego wobec danej osoby.',
-    lifehack: 'Jeśli chcesz budować bliższe relacje z kimś, zwiększ częstość fizycznych spotkań. Nie ma skrótu. Ekrany nie wyzwalają oksytocyny.'
+    philosophy: 'Fenomenologia przestrzeni życiowej i psychologia ekologiczna: realna bliskość fizyczna wyznacza horyzont konkretnych spotkań (w odróżnieniu od ontologicznej struktury Mitsein u Heideggera, obecnej także w samotności).',
+    science: 'Kontakt osobisty oraz głosowa komunikacja z prozodiami wspierają wydzielanie oksytocyny i obniżają kortyzol, podczas gdy sama komunikacja tekstowa nie wywołuje tego efektu (Seltzer i in., 2012).',
+    lifehack: 'Zastępuj czysto tekstowe wymiany rozmową głosową lub spotkaniem na żywo w ważnych relacjach, aby przywrócić prozodię i sygnały koregulacji.'
   },
   {
     id: 'm10-m13-flow',
@@ -1040,8 +1040,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Komunikacja Relacyjna',
     description: 'Jedno niefortunne słowo potrafi zniszczyć relację budowaną latami. Jedno właściwe zdanie potrafi rozpuścić wieloletnią urazę. Język to tkanka, z której szyte są relacje.',
-    psychology: 'Cztery Jeźdźcy Apokalipsy Johna Gottmana: krytyka, pogarda, defensywność i wycofanie to wzorce językowe, które niszczą związki z 93% trafnością predykcji.',
-    philosophy: 'Habermasowska etyka dyskursu: autentyczna relacja wymaga komunikacji wolnej od przemocy i manipulacji.',
+    psychology: 'Czterej Jeźdźcy Apokalipsy Johna Gottmana (krytyka, pogarda, defensywność, wycofanie) to silne markery ryzyka kryzysu relacji (cytowane często „93%” pochodziło jednak z dopasowania wstecznego bez niezależnej walidacji krzyżowej; Heyman i Smith Slep, 2001).',
+    philosophy: 'Etyka dyskursu Habermasa (komunikacja wolna od panowania) oraz Porozumienie bez Przemocy (NVC) Marshalla Rosenberga w relacjach osobistych.',
     science: 'Ton głosu i dobór słów modulują aktywność ciała migdałowatego u odbiorcy. Słowa nacechowane pogardą wywołują reakcję stresową identyczną z fizycznym zagrożeniem.',
     lifehack: 'Zamień zdania zaczynające się od Ty zawsze... na Ja czuję, kiedy... Jedno słowo zmienia komunikat z ataku na informację.'
   },
@@ -1055,7 +1055,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Lustro Relacyjne',
     description: 'Ktoś zadaje Ci pytanie, na które nie znasz odpowiedzi, i nagle widzisz siebie z boku. Druga osoba działa jak lustro, w którym zauważasz rzeczy niewidoczne, gdy jesteś sam.',
     psychology: 'Relacyjna funkcja świadka (Witnessing) w terapii. Obecność drugiego człowieka aktywuje metapoznanie, którego nie osiągniesz w izolacji.',
-    philosophy: 'Sartre owskie spojrzenie Innego: uświadamiamy sobie siebie w pełni dopiero wtedy, gdy ktoś na nas patrzy.',
+    philosophy: "Interakcjonizm symboliczny (G.H. Mead) i relacyjność dialogiczna (M. Buber): obraz siebie krystalizuje się w dialogu z drugim człowiekiem (w kontrze do alienującego spojrzenia Innego, le regard, u Sartre'a).",
     science: 'Kontakt społeczny aktywuje korę przyśrodkową (mPFC) i połączenie skroniowo-ciemieniowe (TPJ), odpowiedzialne za samoświadomość i teorię umysłu.',
     lifehack: 'Gdy czujesz się zagubiony, porozmawiaj z kimś zaufanym. Nie po radę, lecz po perspektywę. Samo mówienie na głos przy świadku uruchamia wgląd.'
   },
@@ -1067,7 +1067,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Partner Odpowiedzialności',
     description: 'Dużo łatwiej wstać na trening o szóstej rano, gdy wiesz, że ktoś czeka na Ciebie pod siłownią. Obecność drugiego człowieka wzmacnia wolę, bo dodaje zewnętrzną stawkę.',
-    psychology: 'Accountability Partnership: badania nad zmianą zachowań pokazują, że zobowiązanie wobec drugiej osoby zwiększa szansę na dotrzymanie postanowienia o 65%.',
+    psychology: 'Zobowiązanie społeczne (Accountability): regularne raportowanie postępów drugiej osobie istotnie podnosi realizację celów (np. w badaniu G. Matthews, 2007: 76% vs 43% przy samych niepisanych postanowieniach).',
     philosophy: 'Levinasowska odpowiedzialność przed twarzą Innego: obecność drugiego nakłada na nas zobowiązanie, którego nie jesteśmy w stanie nałożyć sami na siebie.',
     science: 'Świadomość obserwacji społecznej zwiększa aktywność grzbietowej kory przedczołowej (dlPFC) i obniża impulsywność mierzoną testami Go/No-Go.',
     lifehack: 'Znajdź jedną osobę do wzajemnego rozliczania. Codziennie rano wyślijcie sobie nawzajem jednozdaniowy plan dnia.'
@@ -1095,8 +1095,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'W towarzystwie nieświadomie zmieniasz sposób mówienia, chodzenia, a nawet jedzenia. Obecność innych ludzi nadpisuje Twoje indywidualne wzorce zachowania.',
     psychology: 'Eksperymenty konformizmu Solomona Ascha: nawet inteligentni ludzie zmieniają oczywistą odpowiedź pod wpływem grupy.',
     philosophy: 'Heideggerowski das Man: w trybie codzienności zachowujemy się tak jak się zachowuje, a nie tak jak chcemy.',
-    science: 'Neurony lustrzane w korze przedruchowej automatycznie kopiują wzorce motoryczne obserwowanych osób, zmieniając zachowanie bez udziału świadomości.',
-    lifehack: 'Dobieraj otoczenie ludzi tak samo starannie, jak dobierasz dietę. Automatycznie stajesz się średnią pięciu osób, z którymi spędzasz najwięcej czasu.'
+    science: 'Uczenie społeczne i mapowanie sensomotoryczne w korze przedruchowej sprzyjają nieświadomemu dostosowaniu mimiki, postawy i zachowań do normy grupowej (Heyes i Catmur, 2022).',
+    lifehack: 'Świadomie dobieraj grupy odniesienia i środowiska pracy, ponieważ powtarzalne normy otoczenia niepostrzeżenie kształtują codzienne nawyki.'
   },
   {
     id: 'm13-m8-flow',
@@ -1119,7 +1119,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Oksytocyna Relacyjna',
     description: 'Przytulenie bliskiej osoby dosłownie zmienia skład Twojej krwi. Samotność robi to samo, ale w drugą stronę, podnosząc stan zapalny i kortyzol.',
-    psychology: 'Neuronaukowe badania Johna Cacioppo nad samotnością: chroniczna izolacja społeczna jest tak samo szkodliwa dla zdrowia jak palenie 15 papierosów dziennie.',
+    psychology: 'Metaanalizy Julianne Holt-Lunstad i wsp. (2010, PLOS Medicine) wykazały, że przewlekła izolacja społeczna wiąże się z ryzykiem śmiertelności porównywalnym do palenia do 15 papierosów dziennie, a badania Johna Cacioppo opisały jej mechanizmy zapalne i stresowe.',
     philosophy: 'Arystoteles: człowiek jest z natury zwierzęciem społecznym. Poza relacjami jest albo bogiem, albo bestią.',
     science: 'Bliski kontakt fizyczny wyzwala oksytocynę z przysadki mózgowej, obniża kortyzol i markery zapalne (CRP, IL-6).',
     lifehack: 'Jeśli czujesz się chronicznie wyczerpany i nie wiesz dlaczego, policz godziny fizycznego kontaktu z ludźmi w ostatnim tygodniu. Izolacja drenuje biochemię.'
@@ -1135,7 +1135,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     psychology: 'Somatyczne wyczerpanie zasobów wykonawczych. Ból i zmęczenie fizyczne konsumują te same zasoby poznawcze, które potrzebne są do samokontroli.',
     philosophy: 'Schopenhauer: wola jest ślepa i potężna, ale operuje w granicach, które wyznacza ciało.',
     science: 'Sygnały bólowe z rdzenia kręgowego priorytetowo zajmują zasoby kory przedczołowej, odciągając je od funkcji wykonawczych.',
-    lifehack: 'Nie walcz z ciałem siłą woli. Najpierw rozwiąż problem fizyczny: weź prysznic, połknij ibuprofen, prześpij się godzinę. Potem wracaj do pracy.'
+    lifehack: 'Zamiast forsować koncentrację w ostrym bólu lub wyczerpaniu, zaadresuj najpierw przyczynę fizyczną: odpoczynek, nawodnienie, sen, a przy utrzymujących się objawach konsultację medyczną.'
   },
   {
     id: 'm7-m5-flow',
@@ -1185,8 +1185,8 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Racjonalizacja Impulsu',
     description: 'Chcesz kupić niepotrzebną rzecz i natychmiast Twój umysł zaczyna wytwarzać powody, dlaczego to świetna inwestycja. Impuls przychodzi pierwszy, a logika jest tylko jego adwokatem.',
     psychology: 'Racjonalizacja motywowana (Motivated Reasoning): umysł generuje argumenty nie po to, by dotrzeć do prawdy, ale by uzasadnić już podjętą emocjonalną decyzję.',
-    philosophy: 'Hume: rozum jest i powinien być jedynie sługą namiętności. Logika nie rządzi, logika obsługuje.',
-    science: 'Aktywacja prążkowia (chcenie) poprzedza aktywację kory czołowej (uzasadnienie), co widać w badaniach fMRI z opóźnieniem 200-500 ms.',
+    philosophy: 'David Hume (Traktat o naturze ludzkiej 2.3.3): rozum pozostaje narzędziem na usługach namiętności, a w psychologii poznawczej często konstruuje uzasadnienia po fakcie.',
+    science: 'W pętlach korowo-prążkowiowych bodźce o wysokiej wartości nagradzającej szybko uruchamiają sygnały motywacyjne, które kora przedczołowa często racjonalizuje wtórnie (Kunda, 1990).',
     lifehack: 'Gdy łapiesz się na gorączkowym szukaniu powodów, żeby coś zrobić, zapytaj: czy te argumenty pojawiły się PRZED ochotą czy PO niej?'
   },
   {
@@ -1197,7 +1197,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Frustracja Niespełnienia',
     description: 'Chciałeś zjeść to ciastko, ale się powstrzymałeś, i teraz czujesz irytację i frustrację. Zablokowany impuls nie znika: zamienia się w emocję.',
-    psychology: 'Hipoteza frustracji-agresji Dollarda: zablokowany popęd generuje frustrację, która szuka ujścia w emocji lub zachowaniu agresywnym.',
+    psychology: 'Hipoteza frustracji-agresji (Dollard i in., 1939) w rewizji Leonarda Berkowitza (1989): zablokowany cel sprzyja agresji lub irytacji pośrednio, o ile wzbudzi negatywny afekt i odpowiednią ocenę poznawczą.',
     philosophy: 'Freudowska ekonomia libidinalna: zablokowana energia popędowa musi znaleźć ujście, bo nie może po prostu zniknąć.',
     science: 'Zahamowanie odpowiedzi motorycznej przy wysokim pobudzeniu dopaminowym generuje sygnał błędu w przednim zakręcie obręczy (ACC), odczuwany jako frustracja.',
     lifehack: 'Gdy po powstrzymaniu impulsu czujesz narastającą irytację, nie walcz z nią. Skieruj tę energię w działanie fizyczne: spacer, przysiady, sprzątanie.'
@@ -1211,7 +1211,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     label: 'Somatyka Impulsu',
     description: 'Gdy nachodzi Cię silna ochota na coś zakazanego, serce przyspiesza, dłonie się pocą, mięśnie napinają. Impuls to nie abstrakcyjna myśl: to fizyczne przygotowanie ciała do akcji.',
     psychology: 'Somatyczne markery impulsu (Damasio): ciało przygotowuje się do działania, zanim umysł podjął świadomą decyzję.',
-    philosophy: 'Spinozjański conatus: dążenie do przetrwania i przyjemności wyraża się jednocześnie jako psychiczna chęć i fizyczne napięcie.',
+    philosophy: 'Spinozjański conatus (Etyka III, tw. 6-7): dążenie organizmu do zachowania własnego bytu i zwiększenia mocy działania wyraża się jednocześnie jako stan psychiczny i mobilizacja cielesna.',
     science: 'Aktywacja układu współczulnego przez podwzgórze: wzrost tętna, rozszerzenie źrenic i napięcie mięśni szkieletowych w ramach przygotowania do akcji.',
     lifehack: 'Zauważ, gdzie w ciele czujesz impuls: żołądek, klatka piersiowa, ręce? Samo skierowanie uwagi na to miejsce aktywuje korę wyspy i włącza hamulce.'
   },
@@ -1251,7 +1251,7 @@ export const MIKRO_LINKS: DomainLink[] = [
     description: 'Chaotyczne, przebodźcowane otoczenie wyczerpuje zasoby uwagi mimowolnej, uniemożliwiając stabilne utrzymanie koncentracji celowej.',
     psychology: 'Obciążenie poznawcze ze środowiska (Environmental Cognitive Load): każdy bodziec w otoczeniu pochłania kawałek zasobów kory czołowej.',
     philosophy: 'Determinizm środowiskowy: warunki zewnętrzne nie tylko wpływają na wolę, lecz wyznaczają jej operacyjne granice.',
-    science: 'Hałas powyżej 65 dB podnosi poziom kortyzolu i osłabia funkcje wykonawcze mierzone testami Stroopa i N-back.',
+    science: 'Hałas powyżej 65 dB przekracza zalecenia WHO, podnosi pobudzenie stresowe (kortyzol) i zwiększa koszt utrzymania uwagi selektywnej oraz pamięci roboczej, zwłaszcza przy dźwiękach przerywanych lub znaczeniowych.',
     lifehack: 'Zastosuj wyciszenie akustyczne i zminimalizuj liczbę zmiennych bodźców w polu widzenia, aby zredukować niepotrzebne zużycie zasobów kory przedczołowej.'
   },
   {
@@ -1309,7 +1309,7 @@ export const MAKRO_NODES: DomainNode[] = [
     description: "Zestaw wypartych treści afektywnych, nieuświadomionych schematów oraz mechanizmów obronnych chroniących spójność ego.",
     psychology: "Psychologia analityczna C.G. Junga (archetyp Cienia, projekcja) oraz taksonomia mechanizmów obronnych (Anna Freud, George Vaillant).",
     philosophy: "Krytyka iluzji czystej racjonalności kartezjańskiej: ludzki podmiot nie jest w pełni przejrzysty dla samego siebie (Nietzsche, Freud, Ricoeur).",
-    science: "Nieuświadomione przetwarzanie informacji w strukturach podkorowych; potencjał gotowości (readiness potential) wyprzedzający subiektywne poczucie intencji.",
+    science: "Nieuświadomione przetwarzanie w strukturach podkorowych; współczesna neuronauka wyjaśnia potencjał gotowości Libeta jako stochastyczną akumulację fluktuacji szumu neuronalnego (Schurger i in., 2012; 2021), nie deterministyczną „nieświadomą decyzję”.",
     lifehack: "Analiza projekcji: gdy czyjeś zachowanie wywołuje u Ciebie gwałtowną irytację, zapytaj: „Jaki wyparty aspekt mnie samego ten człowiek nieświadomie mi przypomina?”.",
     group: 'cognitive'
   },
@@ -1317,10 +1317,10 @@ export const MAKRO_NODES: DomainNode[] = [
     id: "ma4",
     title: "Pamięć Somatyczna (Trauma)",
     description: "Utrwalone w ciele wzorce napięciowe i neurobiologiczne ślady nierozwiązanych przeciążeń stresowych z przeszłości.",
-    psychology: "Traumatologia współczesna (Bessel van der Kolk, Peter Levine): trauma jako zaburzenie regulacji układu nerwowego przejawiające się przewlekłą nadreaktywnością lub dysocjacją.",
+    psychology: "Współczesna traumatologia bada przewlekłą nadreaktywność układu autonomicznego i warunkowanie lękowe (metody pierwszego rzutu w PTSD to TF-CBT, PE i CPT; podejścia somatyczne jak SE pełnią funkcję pomocniczą, a pojęcie dosłownego zapisu wspomnień w tkankach jest krytykowane m.in. przez R. McNally'ego).",
     philosophy: "Henri Bergson i koncepcja trwania (durée): przeszłość nie przemija, lecz wnika w teraźniejszość i aktywnie koloryzuje aktualne doświadczenie.",
     science: "Wpływ przewlekłego stresu na rozregulowanie osi HPA, nadreaktywność ciała migdałowatego oraz upośledzenie integracji pamięciowej w hipokampie.",
-    lifehack: "Praca z ciałem bottom-up: w redukcji utrwalonego stresu wykorzystuj metody somatyczne (TRE, masaż powięziowy, regulację oddechu), bezpośrednio obniżające napięcie tkankowe.",
+    lifehack: "Praca regulacyjna bottom-up i terapia oparta na dowodach: łącz redukcję napięcia autonomicznego (regulacja oddechu, ruch) z ustrukturyzowaną pracą terapeutyczną (TF-CBT, ekspozycja) przy przewlekłym stresie pourazowym.",
     group: 'physiological'
   },
   {
@@ -1368,7 +1368,7 @@ export const MAKRO_NODES: DomainNode[] = [
     title: "Wektor Egzystencjalny (Atraktor)",
     description: "Nadrzędne poczucie sensu, hierarchia wartości i długofalowa misja integrująca codzienne wybory jednostki.",
     psychology: "Logoterapia Viktora Frankla: wola sensu jako podstawowa siła motywacyjna człowieka; poczucie celu jako kluczowy bufor rezyliencji psychicznej.",
-    philosophy: "Egzystencjalizm (Sartre, Camus, Frankl): konfrontacja z wolnością i konieczność samodzielnego ufundowania sensu własnego istnienia.",
+    philosophy: "Egzystencjalizm i logoterapia: Jean-Paul Sartre akcentował samodzielne projektowanie sensu w obliczu wolności, Albert Camus opisywał konfrontację z absurdem, a Viktor Frankl wskazywał na odkrywanie sensu i odpowiedzialności wobec konkretnych zadań życia.",
     science: "Obecność celu wiąże się ze zwiększoną plastycznością kory przedczołowej, niższą ekspresją genów prozapalnych i niższym ryzykiem otępienia w podeszłym wieku.",
     lifehack: "Ćwiczenie perspektywy ostatecznej: sformułuj 3 fundamentalne zasady, według których chciałbyś, aby oceniono Twoje życie z perspektywy jego końca.",
     group: 'executive'
@@ -1402,11 +1402,11 @@ export const MAKRO_LINKS: DomainLink[] = [
     to: 'ma4',
     type: 'flow',
     direction: 'to',
-    label: 'Pamięć Komórkowa',
-    description: 'Podłoże biologiczne koduje ślady po głębokim stresie w tkankach i ekspresji genów.',
-    psychology: 'Epigenetyczne zakodowanie urazu w podatności komórkowej.',
-    philosophy: 'Ciało jako żywy archiwista historii gatunkowej.',
-    science: 'Modyfikacja metylacji DNA pod wpływem kortyzolu.',
+    label: 'Obciążenie Allostatyczne i Stres',
+    description: 'Przewlekły stres i czynniki biologiczne modyfikują wrażliwość osi stresu oraz regulację neuroendokrynną organizmu.',
+    psychology: 'Interakcja podatności biologicznej i przewlekłego przeciążenia stresowego w kształtowaniu reaktywności traumatycznej.',
+    philosophy: 'Ciało jako biologiczna historia adaptacji i obciążeń jednostki.',
+    science: 'Przewlekły stres nasila obciążenie allostatyczne i wiąże się ze zmianami ekspresji genów układu stresu (natomiast dziedziczenie epigenetyczne traumy w linii zarodkowej u ludzi pozostaje nieudowodnione; Horsthemke, 2018).',
     lifehack: 'Dbaj o bazowy stan biologiczny, by wspomóc leczenie urazów.'
   },
   {
@@ -1469,7 +1469,7 @@ export const MAKRO_LINKS: DomainLink[] = [
     direction: 'to',
     label: 'Ewolucja Ról Społecznych',
     description: 'Normy socjologiczne danych czasów dyktują podział ról w rodzinie i grupie.',
-    psychology: 'Wpływ dyskursu kulturowego na tożsamość rolizowaną.',
+    psychology: 'Wpływ dyskursu kulturowego na tożsamość i przypisane role społeczne.',
     philosophy: 'Foucault: władza dyskursu nad zachowaniem jednostek.',
     science: 'Presja społeczna modulująca poziom hormonów przywiązania.',
     lifehack: 'Sprawdź, które ze swoich ról przyjąłeś bezrefleksyjnie ze społeczeństwa.'

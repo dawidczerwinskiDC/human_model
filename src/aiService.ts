@@ -502,11 +502,12 @@ Dozwolone przejścia:
 ${compactLinks}
 ${formattedAnswersContext}
 Wymagania:
-1. Zawsze uwzględnij węzeł 'm1' (Jaźń / Obserwator) na właściwym etapie sekwencji.
-2. Sekwencja powinna liczyć od 5 do 8 węzłów.
-3. Odpowiedz wyłącznie poprawnym obiektem JSON w formacie:
+1. Węzeł 'm1' (Jaźń / Obserwator) uwzględnij WYŁĄCZNIE wtedy, gdy w opisie pojawia się realny dystans poznawczy, autorefleksja lub zauważenie własnego stanu. Jeśli opis przedstawia reakcję automatyczną lub impulsywną bez refleksji, NIE włączaj 'm1' do ścieżki.
+2. Używaj wyłącznie dozwolonych przejść skierowanych zgodnie z kierunkiem strzałki (from -> to).
+3. Sekwencja powinna liczyć od 4 do 8 węzłów (może zawierać pętlę zwrotną, jeśli sytuacja ma charakter samopodtrzymujący).
+4. Odpowiedz wyłącznie poprawnym obiektem JSON w formacie:
 {
-  "storyNodes": ["m13", "m8", "m1", "m7", "m11", "m3", "m4", "m2"]
+  "storyNodes": ["m11", "m7", "m4", "m3", "m5", "m6"]
 }`;
 
   let storyNodes: string[] = [];
@@ -527,14 +528,14 @@ Wymagania:
     const parsedStage1 = cleanJsonResponse(stage1Result.rawContent, null);
     const validNodeIds = new Set(MIKRO_NODES.map((n) => n.id));
     const rawNodes = (parsedStage1?.storyNodes || []).filter((id: string) => validNodeIds.has(id));
-    const pathExp = expandPathToValidGraphEdges(rawNodes.length > 0 ? rawNodes : (analysisMode === 'literary' ? ['m13', 'm8', 'm1', 'm7', 'm11', 'm3', 'm4', 'm2'] : ['m11', 'm7', 'm4', 'm3', 'm1', 'm5', 'm2', 'm6']));
+    const pathExp = expandPathToValidGraphEdges(rawNodes.length > 0 ? rawNodes : (analysisMode === 'literary' ? ['m13', 'm8', 'm1', 'm7', 'm4', 'm3'] : ['m11', 'm7', 'm4', 'm3', 'm5', 'm6']));
     storyNodes = pathExp.expandedNodes;
     matchedLinks = pathExp.matchedLinks;
   } catch (err: any) {
     callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 1. Zastosowano wbudowaną heurystykę modelu...`, 'warn', 1);
     const fallbackDefaultNodes = analysisMode === 'literary'
-      ? ['m13', 'm8', 'm1', 'm7', 'm11', 'm3', 'm4', 'm2']
-      : ['m11', 'm7', 'm4', 'm3', 'm1', 'm5', 'm2', 'm6'];
+      ? ['m13', 'm8', 'm1', 'm7', 'm4', 'm3']
+      : ['m11', 'm7', 'm4', 'm3', 'm5', 'm6'];
     const pathExp = expandPathToValidGraphEdges(fallbackDefaultNodes);
     storyNodes = pathExp.expandedNodes;
     matchedLinks = pathExp.matchedLinks;
@@ -692,7 +693,7 @@ ${activeLifehacks}
 
 Sformułuj wnioski analityczne w języku polskim:
 1. "summary": Zwięzła synteza dynamiki sytuacji (2-3 zdania).
-2. "observerRoleSummary": Rola i status Jaźni / Obserwatora (m1) w przebiegu zdarzenia (czy zachowano dystans poznawczy, czy nastąpiła fuzja z afektem).
+2. "observerRoleSummary": Status Jaźni / Obserwatora (m1) w przebiegu zdarzenia: jeśli m1 wystąpiło w ścieżce, opisz jak działało; jeśli zostało pominięte, wskaż wprost, że reakcja przebiegła automatycznie bez aktywacji metauważności.
 3. "rootCause": Przyczyna źródłowa oraz punkt zwrotny w dynamice kaskady.
 4. "operationalLifehack": Protokół operacyjny: konkretna interwencja behawioralna lub poznawcza hamująca kaskadę.
 
@@ -830,7 +831,7 @@ async function analyzeWithGoogleDirect(
     formattedAnswers = JSON.stringify(userAnswers);
   }
 
-  callbacks?.onLog?.(`Wysyłanie zapytania do Google AI Studio REST API (Gemini 1.5 Flash)...`, 'info');
+  callbacks?.onLog?.(`Wysyłanie zapytania do Google AI Studio REST API (Gemini 2.5 Flash)...`, 'info');
 
   const prompt = `Działasz jako precyzyjny analityk kognitywistyki w systemie Human Model.
 Wszystkie opisy i analizy w wygenerowanym obiekcie JSON muszą być sformułowane w języku polskim, w ścisłym rejestrze naukowo-filozoficznym.
@@ -863,7 +864,7 @@ Zwróć wyłącznie poprawny obiekt JSON:
       "title": "Biochemia / Stan Metaboliczny",
       "trigger": "Wielogodzinny wysiłek poznawczy bez regeneracji",
       "whatHappened": "Wyczerpanie rezerw metabolicznych kory przedczołowej",
-      "whyItHappened": "Perspektywa naukowa: Spadek dostępności ATP obniża efektywność hamowania w obwodach czołowo-podkorowych. Perspektywa psychologiczna: Zjawisko ego depletion osłabia zdolność do świadomej samokontroli. Perspektywa filozoficzna: Wola i racjonalny namysł są bezpośrednio uwarunkowane stanem nośnika somatycznego.",
+      "whyItHappened": "Perspektywa naukowa: Przewlekły wysiłek poznawczy wiąże się z akumulacją glutaminianu w bocznej korze przedczołowej i adenozyny, co obniża gotowość do dalszej kontroli. Perspektywa psychologiczna: Model kosztu alternatywnego (Inzlicht, Kurzban) opisuje przełączenie z kontroli celowej na tańsze reakcje nawykowe. Perspektywa filozoficzna: Racjonalny namysł pozostaje uwarunkowany stanem nośnika somatycznego.",
       "isSelfObserver": false
     }
   ],
@@ -874,7 +875,7 @@ Zwróć wyłącznie poprawny obiekt JSON:
 
 Sytuacja: "${userStory}"`;
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
   const response = await fetch(url, {
     method: 'POST',
@@ -902,11 +903,11 @@ Sytuacja: "${userStory}"`;
   const validNodeIds = new Set(MIKRO_NODES.map((n) => n.id));
   const rawNodes = (result.storyNodes || []).filter((id) => validNodeIds.has(id));
 
-  const pathExp = expandPathToValidGraphEdges(rawNodes.length > 0 ? rawNodes : ['m11', 'm7', 'm4', 'm3', 'm1', 'm5', 'm2', 'm6']);
+  const pathExp = expandPathToValidGraphEdges(rawNodes.length > 0 ? rawNodes : ['m11', 'm7', 'm4', 'm3', 'm5', 'm6']);
   result.storyNodes = pathExp.expandedNodes;
   result.matchedLinks = pathExp.matchedLinks;
   result.steps = patchStepsToCoverExpandedNodes(result.steps || [], result.storyNodes);
-  result.usedModel = 'Google AI Studio (Gemini 1.5 Flash)';
+  result.usedModel = 'Google AI Studio (Gemini 2.5 Flash)';
 
   return sanitizeAnalysisResult(result);
 }
