@@ -6,6 +6,8 @@ import { MIKRO_NODES, MAKRO_NODES, MIKRO_LINKS, MAKRO_LINKS, type DomainNode, ty
 import { TracerAnimationController } from './tracerAnimation';
 import { AiTracerPanel } from './ui/aiTracerPanel';
 import { checkForOpenRouterAuthCallback } from './openrouterAuth';
+import { ConstellationController } from './constellationController';
+import { NODE_CONSTELLATIONS, type NodeSatellite } from './satelliteData';
 
 createIcons({ icons });
 
@@ -19,14 +21,18 @@ let chaosInterval: number | null = null;
 let clearSelection: (() => void) | null = null;
 let tracerController: TracerAnimationController | null = null;
 let aiPanel: AiTracerPanel | null = null;
+const constellationController = new ConstellationController(isMobile);
+let jumpToNodeFn: ((targetMode: 'MIKRO' | 'MAKRO', nodeId: string) => void) | null = null;
+let selectCurrentNodeFn: ((nodeId: string, openPanel?: boolean) => void) | null = null;
 
+// Opaque dark-blended fills prevent edges/arrowheads from bleeding inside node circles
 const colors = {
-  cognitive: { border: '#00e5ff', background: 'rgba(0, 229, 255, 0.1)', glow: '#00e5ff' },
-  physiological: { border: '#00ffaa', background: 'rgba(0, 255, 170, 0.1)', glow: '#00ffaa' },
-  emotional: { border: '#ff007f', background: 'rgba(255, 0, 127, 0.1)', glow: '#ff007f' },
-  executive: { border: '#ffaa00', background: 'rgba(255, 170, 0, 0.1)', glow: '#ffaa00' },
-  environmental: { border: '#8888ff', background: 'rgba(136, 136, 255, 0.1)', glow: '#8888ff' },
-  awareness: { border: '#ffffff', background: 'rgba(255, 255, 255, 0.1)', glow: '#ffffff' }
+  cognitive: { border: '#00e5ff', background: '#0c232d', glow: '#00e5ff' },
+  physiological: { border: '#00ffaa', background: '#0b2520', glow: '#00ffaa' },
+  emotional: { border: '#ff007f', background: '#290d1f', glow: '#ff007f' },
+  executive: { border: '#ffaa00', background: '#281d0c', glow: '#ffaa00' },
+  environmental: { border: '#8888ff', background: '#171930', glow: '#8888ff' },
+  awareness: { border: '#ffffff', background: '#202530', glow: '#ffffff' }
 };
 
 export function mapNode(dn: DomainNode): Node {
@@ -62,19 +68,13 @@ export function mapNode(dn: DomainNode): Node {
   }
 
   if (dn.id === 'ma9') {
-    node.fixed = { x: true, y: false };
-    node.x = 800;
-    node.mass = 5;
-    node.size = 35;
+    node.size = 33;
   }
   if (dn.id === 'ma10') {
-    node.physics = false;
-    node.x = -800;
-    node.y = -800;
+    node.size = 28;
   }
   if (dn.id === 'ma1') {
-    node.size = 40;
-    node.mass = 3;
+    node.size = 35;
   }
 
   return node;
@@ -189,6 +189,19 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
       node.y = Math.sin(angle) * radius;
       node.physics = false;
     });
+  } else {
+    // Deterministic, balanced harmonic ring layout for MAKRO so all 11 nodes (including ma9 & ma10) frame cleanly
+    const makroOrder = ['ma1', 'ma2', 'ma5', 'ma3', 'ma4', 'ma6', 'ma7', 'ma9', 'ma8', 'ma11', 'ma10'];
+    const radiusX = isMobile ? 250 : 370;
+    const radiusY = isMobile ? 280 : 280;
+    initialNodes.forEach((node) => {
+      const idx = makroOrder.indexOf(String(node.id));
+      const orderIdx = idx >= 0 ? idx : 0;
+      const angle = -Math.PI / 2 + (orderIdx * 2 * Math.PI) / makroOrder.length;
+      node.x = Math.cos(angle) * radiusX;
+      node.y = Math.sin(angle) * radiusY;
+      node.physics = false;
+    });
   }
 
   nodesDataSet.add(initialNodes);
@@ -212,6 +225,26 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
   };
 
   network = new Network(container, { nodes: nodesDataSet, edges: edgesDataSet }, options);
+  constellationController.attach(network, nodesDataSet, edgesDataSet);
+  document.getElementById('node-context-bar')?.classList.add('hidden');
+  document.body.classList.remove('has-node-ctx');
+
+  // Auto-fit full graph cleanly inside viewport with generous safe margins for top bar & AI dock
+  const fitGraphSafely = () => {
+    if (!network || constellationController.getState()) return;
+    try {
+      network.fit({ animation: false });
+      const currentScale = network.getScale();
+      const targetScale = currentScale * (isMobile ? 0.84 : 0.86);
+      const viewPos = network.getViewPosition();
+      network.moveTo({
+        position: { x: viewPos.x, y: viewPos.y - 10 },
+        scale: targetScale,
+        animation: { duration: 280, easingFunction: 'easeOutQuad' }
+      });
+    } catch {}
+  };
+  window.setTimeout(fitGraphSafely, 60);
 
   if (!tracerController) {
     tracerController = new TracerAnimationController(
@@ -238,8 +271,85 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
 
   let selectedNodeId: string | null = null;
   let selectedEdgeId: string | null = null;
+  let nodeViewMode: 'constellation' | 'relations' = 'constellation';
+
+  const setContextBar = (nodeData: DomainNode | null) => {
+    const bar = document.getElementById('node-context-bar');
+    if (!bar) return;
+
+    if (!nodeData) {
+      bar.classList.add('hidden');
+      document.body.classList.remove('has-node-ctx');
+      return;
+    }
+
+    document.body.classList.add('has-node-ctx');
+
+    const labelEl = document.getElementById('ctx-node-label');
+    const constBtn = document.getElementById('btn-mode-constellation');
+    const constLabelEl = document.getElementById('ctx-constellation-label');
+    const relBtn = document.getElementById('btn-mode-relations');
+
+    const constellation = mode === 'MIKRO' ? NODE_CONSTELLATIONS[nodeData.id] : undefined;
+    if (labelEl) labelEl.textContent = nodeData.title;
+
+    if (constBtn && constLabelEl) {
+      if (constellation) {
+        constBtn.classList.remove('hidden');
+        constLabelEl.textContent = `${constellation.title} (${constellation.satellites.length})`;
+        constBtn.classList.toggle('active', nodeViewMode === 'constellation');
+      } else {
+        constBtn.classList.add('hidden');
+      }
+    }
+
+    if (relBtn) {
+      relBtn.classList.toggle('active', !constellation || nodeViewMode === 'relations');
+    }
+
+    bar.classList.remove('hidden');
+    createIcons({ icons });
+  };
+
+  const renderCrossScaleChips = (nodeData: DomainNode) => {
+    const navEl = document.getElementById('cross-scale-nav');
+    const labelEl = document.getElementById('cross-scale-label');
+    const chipsEl = document.getElementById('cross-scale-chips');
+    if (!navEl || !chipsEl || !labelEl) return;
+
+    const related = nodeData.relatedCrossScale || [];
+    if (related.length === 0) {
+      navEl.classList.add('hidden');
+      return;
+    }
+
+    const targetMode: 'MIKRO' | 'MAKRO' = mode === 'MIKRO' ? 'MAKRO' : 'MIKRO';
+    const targetPool = targetMode === 'MIKRO' ? MIKRO_NODES : MAKRO_NODES;
+    labelEl.textContent = `Powiązania w skali ${targetMode}:`;
+    chipsEl.innerHTML = '';
+
+    related.forEach((relId) => {
+      const targetNode = targetPool.find((n) => n.id === relId);
+      if (!targetNode) return;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cross-scale-chip';
+      chip.innerHTML = `<span class="cs-id">${targetNode.id}</span><span>${targetNode.title}</span><i data-lucide="arrow-up-right"></i>`;
+      chip.addEventListener('click', () => {
+        jumpToNodeFn?.(targetMode, targetNode.id);
+      });
+      chipsEl.appendChild(chip);
+    });
+
+    navEl.classList.remove('hidden');
+    createIcons({ icons });
+  };
 
   const showNodeInPanel = (nodeData: DomainNode) => {
+    document.getElementById('satellite-card-view')?.classList.add('hidden');
+    document.getElementById('standard-card-view')?.classList.remove('hidden');
+    document.getElementById('btn-sat-back')?.classList.add('hidden');
+    document.getElementById('sat-tag-badge')?.classList.add('hidden');
     document.getElementById('relation-nodes-nav')?.classList.add('hidden');
     document.getElementById('node-title')!.textContent = nodeData.title;
     document.getElementById('node-desc')!.textContent = nodeData.description;
@@ -247,17 +357,161 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
     document.getElementById('node-phil')!.textContent = nodeData.philosophy;
     document.getElementById('node-sci')!.textContent = nodeData.science;
     document.getElementById('node-lifehack')!.textContent = nodeData.lifehack;
+    renderCrossScaleChips(nodeData);
   };
 
-  const highlightNode = (nodeId: string, clickDOMPos: {x: number, y: number}) => {
-    if (nodeId.toString().startsWith('anchor_')) return;
+  const showSatelliteInPanel = (sat: NodeSatellite, parentNode: DomainNode) => {
+    const constellation = NODE_CONSTELLATIONS[parentNode.id];
+    document.getElementById('standard-card-view')?.classList.add('hidden');
+    document.getElementById('satellite-card-view')?.classList.remove('hidden');
 
-    const connectedEdges = network!.getConnectedEdges(nodeId).filter((id: any) => !id.toString().startsWith('tether_'));
-    const connectedNodes = network!.getConnectedNodes(nodeId).filter((id: any) => !id.toString().startsWith('anchor_')) as string[];
+    const backBtn = document.getElementById('btn-sat-back');
+    const backLabel = document.getElementById('sat-back-label');
+    if (backBtn && backLabel) {
+      backLabel.textContent = `Wróć do: ${parentNode.title}`;
+      backBtn.classList.remove('hidden');
+      backBtn.onclick = () => {
+        constellationController.selectSatellite(null);
+        showNodeInPanel(parentNode);
+      };
+    }
+
+    const tagBadge = document.getElementById('sat-tag-badge');
+    if (tagBadge) {
+      tagBadge.textContent = sat.tag;
+      tagBadge.style.borderColor = sat.color;
+      tagBadge.style.color = sat.color;
+      tagBadge.classList.remove('hidden');
+    }
+
+    document.getElementById('node-title')!.textContent = sat.label;
+    document.getElementById('node-desc')!.textContent = sat.summary;
+    document.getElementById('sat-signal')!.textContent = sat.signal;
+    document.getElementById('sat-mechanism')!.textContent = sat.mechanism;
+    document.getElementById('sat-protocol')!.textContent = sat.protocol;
+
+    const sibTitle = document.getElementById('sat-siblings-title');
+    const sibWrap = document.getElementById('sat-siblings-chips');
+    if (constellation && sibTitle && sibWrap) {
+      sibTitle.textContent = `${constellation.title} (${constellation.satellites.length})`;
+      sibWrap.innerHTML = '';
+      constellation.satellites.forEach((sib) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `sat-sibling-chip ${sib.id === sat.id ? 'active' : ''}`;
+        chip.style.setProperty('--sat-c', sib.color);
+        chip.textContent = sib.label;
+        chip.addEventListener('click', () => {
+          constellationController.selectSatellite(sib.id);
+          showSatelliteInPanel(sib, parentNode);
+        });
+        sibWrap.appendChild(chip);
+      });
+    }
+
+    document.getElementById('side-panel')?.classList.remove('hidden');
+    document.getElementById('details-bar')?.classList.add('hidden');
+    createIcons({ icons });
+  };
+
+  const dimAllExceptParentForConstellation = (parentId: string) => {
+    nodesDataSet.update(
+      sourceNodes.map((dn) => {
+        const mapped = mapNode(dn);
+        if (dn.id === parentId) {
+          return {
+            id: dn.id,
+            hidden: false,
+            label: '',
+            color: mapped.color,
+            shadow: mapped.shadow,
+            font: { size: 0, color: 'rgba(0,0,0,0)' }
+          };
+        }
+        return {
+          id: dn.id,
+          hidden: true
+        };
+      })
+    );
+
+    edgesDataSet.update(
+      sourceLinks.map((dl) => {
+        const edgeId = dl.id || `${dl.from}-${dl.to}-${dl.type}`;
+        return {
+          id: edgeId,
+          hidden: true
+        };
+      })
+    );
+  };
+
+  const activateNodeConstellation = (nodeData: DomainNode) => {
+    nodeViewMode = 'constellation';
+    dimAllExceptParentForConstellation(nodeData.id);
+    constellationController.expand(nodeData.id);
+    showNodeInPanel(nodeData);
+    setContextBar(nodeData);
+    // Keep floating edge Details tab hidden whenever Node Context Bar is visible (no overlap!)
+    document.getElementById('details-bar')?.classList.add('hidden');
+    document.getElementById('side-panel')?.classList.add('hidden');
+  };
+
+  const activateNodeRelations = (nodeData: DomainNode, domPos?: { x: number; y: number }) => {
+    nodeViewMode = 'relations';
+    constellationController.collapseImmediate();
+    resetHighlight();
+    highlightNode(nodeData.id, domPos || { x: window.innerWidth / 2, y: window.innerHeight / 2 });
+    showNodeInPanel(nodeData);
+    setContextBar(nodeData);
+    document.getElementById('details-bar')?.classList.add('hidden');
+    document.getElementById('side-panel')?.classList.add('hidden');
+  };
+
+  const btnModeConst = document.getElementById('btn-mode-constellation');
+  const btnModeRel = document.getElementById('btn-mode-relations');
+  const btnModeDetails = document.getElementById('btn-mode-details');
+  const btnCtxClose = document.getElementById('btn-ctx-close');
+
+  if (btnModeConst) {
+    btnModeConst.onclick = () => {
+      if (!selectedNodeId) return;
+      const nd = sourceNodes.find((n) => n.id === selectedNodeId);
+      if (nd && constellationController.hasConstellation(nd.id)) {
+        activateNodeConstellation(nd);
+      }
+    };
+  }
+  if (btnModeRel) {
+    btnModeRel.onclick = () => {
+      if (!selectedNodeId) return;
+      const nd = sourceNodes.find((n) => n.id === selectedNodeId);
+      if (nd) activateNodeRelations(nd);
+    };
+  }
+  if (btnModeDetails) {
+    btnModeDetails.onclick = () => {
+      document.getElementById('side-panel')?.classList.remove('hidden');
+      document.getElementById('details-bar')?.classList.add('hidden');
+      createIcons({ icons });
+    };
+  }
+  if (btnCtxClose) {
+    btnCtxClose.onclick = () => {
+      clearSelection?.();
+    };
+  }
+
+  const highlightNode = (nodeId: string, clickDOMPos: {x: number, y: number}) => {
+    if (nodeId.toString().startsWith('anchor_') || nodeId.toString().startsWith('sat_')) return;
+
+    const connectedEdges = network!.getConnectedEdges(nodeId).filter((id: any) => !id.toString().startsWith('tether_') && !id.toString().startsWith('satedge_'));
+    const connectedNodes = network!.getConnectedNodes(nodeId).filter((id: any) => !id.toString().startsWith('anchor_') && !id.toString().startsWith('sat_')) as string[];
 
     nodesDataSet.update(nodesDataSet.get().filter(n => n.id === nodeId || connectedNodes.includes(n.id as string)).map(n => {
         const dn = sourceNodes.find(src => src.id === n.id);
-        const mapped = mapNode(dn!);
+        if (!dn) return { id: n.id };
+        const mapped = mapNode(dn);
         return { id: n.id, color: mapped.color, font: mapped.font };
     }));
 
@@ -401,23 +655,31 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
   const resetHighlight = () => {
     nodesDataSet.update(sourceNodes.map(dn => {
       const mapped = mapNode(dn);
-      return { id: mapped.id, color: mapped.color, font: mapped.font };
+      return { id: mapped.id, hidden: false, label: mapped.label, color: mapped.color, font: mapped.font, shadow: mapped.shadow };
     }));
     edgesDataSet.update(sourceLinks.map(dl => {
       const mapped = mapEdge(dl);
-      return { id: mapped.id, color: mapped.color, font: mapped.font, width: mapped.width };
+      return { id: mapped.id, hidden: false, color: mapped.color, font: mapped.font, width: mapped.width, shadow: mapped.shadow };
     }));
   };
 
   clearSelection = () => {
     selectedNodeId = null;
     selectedEdgeId = null;
+    constellationController.collapseImmediate();
     resetHighlight();
+    setContextBar(null);
     document.getElementById('details-bar')?.classList.add('hidden');
     document.getElementById('side-panel')?.classList.add('hidden');
   };
 
   const renderRelationInPanel = (dl: DomainLink, fromNode: DomainNode, toNode: DomainNode) => {
+    document.getElementById('satellite-card-view')?.classList.add('hidden');
+    document.getElementById('standard-card-view')?.classList.remove('hidden');
+    document.getElementById('btn-sat-back')?.classList.add('hidden');
+    document.getElementById('sat-tag-badge')?.classList.add('hidden');
+    document.getElementById('cross-scale-nav')?.classList.add('hidden');
+    setContextBar(null);
     const navCont = document.getElementById('relation-nodes-nav');
     if (navCont) {
       navCont.classList.remove('hidden');
@@ -459,6 +721,20 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
   let currentRenderedBoxes: any[] = [];
 
   network.on("click", (params: any) => {
+    // Check custom outward satellite label hitboxes first
+    if (params.pointer && params.pointer.canvas && constellationController.getState()) {
+      const hitSatId = constellationController.hitTestSatelliteLabel(params.pointer.canvas.x, params.pointer.canvas.y);
+      if (hitSatId) {
+        const sat = constellationController.getSatelliteById(hitSatId);
+        const parentNode = sat ? sourceNodes.find((n) => n.id === sat.parentId) : undefined;
+        if (sat && parentNode) {
+          constellationController.selectSatellite(sat.id);
+          showSatelliteInPanel(sat, parentNode);
+        }
+        return;
+      }
+    }
+
     if (params.pointer && params.pointer.canvas && currentRenderedBoxes.length > 0) {
       const cPos = params.pointer.canvas;
       const clickedBox = currentRenderedBoxes.find((box: any) => {
@@ -476,16 +752,27 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
     }
 
     if (params.nodes.length > 0) {
-      const nodeId = params.nodes[0];
+      const nodeId = params.nodes[0].toString();
 
-      if (selectedNodeId === nodeId.toString()) {
+      // Handle clicking on a blooming radial satellite node
+      if (constellationController.isSatelliteNode(nodeId)) {
+        const sat = constellationController.getSatelliteById(nodeId);
+        const parentNode = sat ? sourceNodes.find((n) => n.id === sat.parentId) : undefined;
+        if (sat && parentNode) {
+          constellationController.selectSatellite(sat.id);
+          showSatelliteInPanel(sat, parentNode);
+        }
+        return;
+      }
+
+      if (selectedNodeId === nodeId) {
         clearSelection?.();
         return;
       }
 
       const nodeData = sourceNodes.find(n => n.id === nodeId);
       if (nodeData) {
-        selectedNodeId = nodeId.toString();
+        selectedNodeId = nodeId;
         selectedEdgeId = null;
 
         const ripple = document.createElement('div');
@@ -495,14 +782,24 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
         document.querySelector('.network-wrapper')!.appendChild(ripple);
         setTimeout(() => ripple.remove(), 1200);
 
-        highlightNode(nodeId, params.pointer.DOM);
-        showNodeInPanel(nodeData);
-        
-        document.getElementById('details-bar')!.classList.remove('hidden');
-        document.getElementById('side-panel')!.classList.add('hidden');
+        if (mode === 'MIKRO' && constellationController.hasConstellation(nodeId)) {
+          activateNodeConstellation(nodeData);
+        } else {
+          activateNodeRelations(nodeData, params.pointer.DOM);
+        }
       }
     } else if (params.edges.length > 0) {
-      const edgeId = params.edges[0];
+      const edgeId = params.edges[0].toString();
+      if (edgeId.startsWith('satedge_')) {
+        const satId = edgeId.replace('satedge_', '');
+        const sat = constellationController.getSatelliteById(satId);
+        const parentNode = sat ? sourceNodes.find((n) => n.id === sat.parentId) : undefined;
+        if (sat && parentNode) {
+          constellationController.selectSatellite(sat.id);
+          showSatelliteInPanel(sat, parentNode);
+        }
+        return;
+      }
 
       if (selectedEdgeId === edgeId) {
         clearSelection?.();
@@ -515,6 +812,8 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
         const toNode = sourceNodes.find(n => n.id === dl.to);
 
         if (fromNode && toNode) {
+          constellationController.collapseImmediate();
+          resetHighlight();
           selectedEdgeId = edgeId;
           selectedNodeId = null;
 
@@ -570,41 +869,18 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
   });
 
   network.on("beforeDrawing", (ctx: any) => {
-    if (mode === 'MAKRO') {
-      const coreNodes = ['ma1', 'ma3', 'ma4', 'ma6'];
-      const positions = network!.getPositions(coreNodes);
-      
-      let xs = [], ys = [];
-      for (const id in positions) {
-        xs.push(positions[id].x);
-        ys.push(positions[id].y);
-      }
-      
-      if (xs.length > 0) {
-        const minX = Math.min(...xs);
-        const maxX = Math.max(...xs);
-        const minY = Math.min(...ys);
-        const maxY = Math.max(...ys);
-        
-        const centerX = (minX + maxX) / 2;
-        const centerY = (minY + maxY) / 2;
-        const radius = Math.max((maxX - minX), (maxY - minY)) / 2 + 100;
+    constellationController.drawOverlay(ctx);
 
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI, false);
-        ctx.fillStyle = 'rgba(0, 229, 255, 0.03)';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.setLineDash([10, 15]);
-        ctx.strokeStyle = 'rgba(0, 229, 255, 0.3)';
-        ctx.stroke();
-        ctx.setLineDash([]);
-        
-        ctx.font = "14px Inter";
-        ctx.fillStyle = 'rgba(0, 229, 255, 0.5)';
-        ctx.textAlign = 'center';
-        ctx.fillText("MATRYCA JĘZYKOWA (MEMBRANA KULTUROWA)", centerX, centerY - radius - 10);
-      }
+    if (mode === 'MAKRO') {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, isMobile ? 250 : 370, 280, 0, 0, Math.PI * 2);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([6, 10]);
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.14)';
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
     }
   });
 
@@ -619,6 +895,7 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
 
     if (activeEdges.length === 0) {
       currentRenderedBoxes = [];
+      constellationController.drawSatelliteLabels(ctx);
       return;
     }
 
@@ -880,20 +1157,48 @@ function renderNetwork(mode: 'MIKRO' | 'MAKRO') {
     });
 
     currentRenderedBoxes = boxes;
+    constellationController.drawSatelliteLabels(ctx);
   });
 
-  if (mode === 'MAKRO' && !isMobile) {
-    let orbitAngle = Math.PI;
-    chaosInterval = window.setInterval(() => {
-      orbitAngle += 0.003;
-      const radius = 800;
-      
-      const newX = Math.cos(orbitAngle) * radius;
-      const newY = Math.sin(orbitAngle) * radius;
+  selectCurrentNodeFn = (nodeId: string, openPanel: boolean = false) => {
+    const nodeData = sourceNodes.find((n) => n.id === nodeId);
+    if (!nodeData) return;
+    selectedNodeId = nodeId;
+    selectedEdgeId = null;
 
-      nodesDataSet.update({ id: 'ma10', x: newX, y: newY });
-    }, 50) as unknown as number;
-  }
+    if (mode === 'MIKRO' && constellationController.hasConstellation(nodeId)) {
+      activateNodeConstellation(nodeData);
+    } else {
+      activateNodeRelations(nodeData, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
+    }
+
+    if (openPanel) {
+      document.getElementById('side-panel')?.classList.remove('hidden');
+      document.getElementById('details-bar')?.classList.add('hidden');
+      createIcons({ icons });
+    }
+  };
+
+  jumpToNodeFn = (targetMode: 'MIKRO' | 'MAKRO', nodeId: string) => {
+    if (currentMode !== targetMode) {
+      const targetTab = document.querySelector(`[data-tab="${targetMode.toLowerCase()}"]`) as HTMLElement | null;
+      document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.remove('active'));
+      targetTab?.classList.add('active');
+      currentMode = targetMode;
+      renderNetwork(currentMode);
+    }
+
+    window.setTimeout(() => {
+      if (!network) return;
+      const willBloomConstellation = targetMode === 'MIKRO' && constellationController.hasConstellation(nodeId);
+      if (!willBloomConstellation) {
+        try {
+          network.focus(nodeId, { scale: 1.0, animation: { duration: 420, easingFunction: 'easeOutQuad' } });
+        } catch {}
+      }
+      selectCurrentNodeFn?.(nodeId, true);
+    }, 260);
+  };
 }
 
 document.getElementById('details-bar')!.addEventListener('click', () => {
@@ -904,7 +1209,8 @@ document.getElementById('details-bar')!.addEventListener('click', () => {
 
 const hideSidePanel = () => {
   document.getElementById('side-panel')!.classList.add('hidden');
-  if (document.getElementById('node-title')!.textContent !== "") {
+  const ctxVisible = !document.getElementById('node-context-bar')?.classList.contains('hidden');
+  if (!ctxVisible && document.getElementById('node-title')!.textContent !== "") {
     document.getElementById('details-bar')!.classList.remove('hidden');
   }
 };
@@ -1005,11 +1311,33 @@ if (sysLog && logToggle) {
 const btnAiTracer = document.getElementById('btn-ai-tracer');
 if (btnAiTracer) {
   btnAiTracer.addEventListener('click', () => {
+    clearSelection?.();
     aiPanel?.toggle();
   });
 }
 
+document.addEventListener('keydown', (e: KeyboardEvent) => {
+  if (e.key === 'Escape') {
+    clearSelection?.();
+  }
+});
+
 renderNetwork(currentMode);
+
+const handleHashNavigation = () => {
+  const raw = window.location.hash.replace(/^#/, '').trim();
+  if (!raw) return;
+  if (MIKRO_NODES.some((n) => n.id === raw)) {
+    jumpToNodeFn?.('MIKRO', raw);
+  } else if (MAKRO_NODES.some((n) => n.id === raw)) {
+    jumpToNodeFn?.('MAKRO', raw);
+  }
+};
+
+window.addEventListener('hashchange', handleHashNavigation);
+if (window.location.hash) {
+  window.setTimeout(handleHashNavigation, 200);
+}
 
 checkForOpenRouterAuthCallback().then((authenticated) => {
   if (authenticated && aiPanel) {

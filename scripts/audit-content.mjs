@@ -7,6 +7,9 @@ const dataSrc = fs.readFileSync(path.join(ROOT, 'src/data.ts'), 'utf8');
 const aiServiceSrc = fs.readFileSync(path.join(ROOT, 'src/aiService.ts'), 'utf8');
 const panelSrc = fs.readFileSync(path.join(ROOT, 'src/ui/aiTracerPanel.ts'), 'utf8');
 const pathfinderSrc = fs.readFileSync(path.join(ROOT, 'src/graphPathfinder.ts'), 'utf8');
+const satSrc = fs.existsSync(path.join(ROOT, 'src/satelliteData.ts'))
+  ? fs.readFileSync(path.join(ROOT, 'src/satelliteData.ts'), 'utf8')
+  : '';
 
 const errors = [];
 const warnings = [];
@@ -108,7 +111,8 @@ const bannedPatterns = [
 for (const [fname, content] of [
   ['src/data.ts', dataSrc],
   ['src/aiService.ts', aiServiceSrc],
-  ['src/ui/aiTracerPanel.ts', panelSrc]
+  ['src/ui/aiTracerPanel.ts', panelSrc],
+  ['src/satelliteData.ts', satSrc]
 ]) {
   for (const { re, msg } of bannedPatterns) {
     if (re.test(content)) {
@@ -132,6 +136,16 @@ for (const [groupName, items] of [
       if (hit) {
         errors.push(`[src/data.ts:${groupName}] ${item.id}.${field} uses 2nd-person "${hit[0]}" in theoretical register`);
       }
+    }
+  }
+}
+
+// 4b. Satellite constellations coverage (every MIKRO node m1..m13 must have a constellation)
+if (satSrc) {
+  for (let i = 1; i <= 13; i++) {
+    const keyRe = new RegExp(`\\bm${i}\\s*:\\s*\\{`);
+    if (!keyRe.test(satSrc)) {
+      errors.push(`[src/satelliteData.ts] Missing radial constellation definition for node "m${i}"`);
     }
   }
 }

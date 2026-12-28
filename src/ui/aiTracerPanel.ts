@@ -177,7 +177,7 @@ export class AiTracerPanel {
         <div id="ai-login-wall" class="ai-login-wall hidden">
           <div class="login-wall-card">
             <div class="login-icon-badge">
-              <i data-lucide="shield-lock"></i>
+              <i data-lucide="lock"></i>
             </div>
             <h3>Dostęp do modelu analitycznego</h3>
             <p>

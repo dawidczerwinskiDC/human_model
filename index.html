@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Human Model: Interaktywna Mapa Umysłu i Zachowania</title>
     <meta name="description" content="Model poznawczo-biologiczny integrujący psychologię, neurobiologię i filozofię. Dekompozycja stanów afektywnych, procesów wolitywnych i uwarunkowań życiowych." />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -81,6 +81,28 @@
             <button id="top-btn-close-player" class="top-close-btn" title="Zamknij odtwarzacz"><i data-lucide="x"></i></button>
           </div>
         </div>
+
+        <!-- Floating Node Mode Bar (Konstelacja / Relacje / Szczegóły) -->
+        <div id="node-context-bar" class="node-context-bar hidden" role="toolbar" aria-label="Tryb podglądu węzła">
+          <span id="ctx-node-label" class="ctx-node-label">Węzeł</span>
+          <div class="ctx-mode-group">
+            <button id="btn-mode-constellation" class="ctx-mode-btn active" type="button">
+              <i data-lucide="orbit"></i>
+              <span id="ctx-constellation-label">Konstelacja</span>
+            </button>
+            <button id="btn-mode-relations" class="ctx-mode-btn" type="button">
+              <i data-lucide="git-branch"></i>
+              <span>Relacje</span>
+            </button>
+            <button id="btn-mode-details" class="ctx-mode-btn" type="button">
+              <i data-lucide="file-text"></i>
+              <span>Karta</span>
+            </button>
+          </div>
+          <button id="btn-ctx-close" class="ctx-close-btn" type="button" title="Zamknij widok węzła (Esc)" aria-label="Zamknij widok węzła">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
       </main>
 
       <!-- Details Bar (Legenda style) -->
@@ -99,49 +121,80 @@
           <i data-lucide="x"></i>
         </button>
         <div class="panel-header">
+          <button id="btn-sat-back" class="sat-back-btn hidden" type="button">
+            <i data-lucide="arrow-left"></i>
+            <span id="sat-back-label">Wróć do węzła</span>
+          </button>
+          <div id="sat-tag-badge" class="sat-tag-badge hidden"></div>
           <h2 id="node-title"></h2>
           <p id="node-desc" class="desc-text"></p>
         </div>
         
         <div class="panel-content">
-          <div id="relation-nodes-nav" class="relation-nav hidden">
-            <button id="btn-from-node" class="nav-node-btn">
-              <span class="nav-label">Węzeł początkowy:</span>
-              <span id="from-node-title" class="nav-title"></span>
-            </button>
-            <div class="nav-arrow"><i data-lucide="arrow-right"></i></div>
-            <button id="btn-to-node" class="nav-node-btn">
-              <span class="nav-label">Węzeł docelowy:</span>
-              <span id="to-node-title" class="nav-title"></span>
-            </button>
+          <div id="satellite-card-view" class="satellite-card-view hidden">
+            <section class="data-block">
+              <h3><i data-lucide="activity"></i> Rozpoznanie (sygnał)</h3>
+              <p id="sat-signal"></p>
+            </section>
+            <section class="data-block">
+              <h3><i data-lucide="microscope"></i> Mechanizm</h3>
+              <p id="sat-mechanism"></p>
+            </section>
+            <section class="data-block lifehack-block">
+              <h3><i data-lucide="zap"></i> Mikro-protokół</h3>
+              <p id="sat-protocol"></p>
+            </section>
+            <div class="sat-siblings-wrap">
+              <span id="sat-siblings-title" class="sat-siblings-title">Elementy konstelacji</span>
+              <div id="sat-siblings-chips" class="sat-siblings-chips"></div>
+            </div>
           </div>
 
-          <section class="data-block">
-            <h3><i data-lucide="brain"></i> Psychologia</h3>
-            <p id="node-psych"></p>
-          </section>
-          
-          <section class="data-block">
-            <h3><i data-lucide="library"></i> Filozofia</h3>
-            <p id="node-phil"></p>
-          </section>
-          
-          <section class="data-block">
-            <h3><i data-lucide="microscope"></i> Neurobiologia i fizjologia</h3>
-            <p id="node-sci"></p>
-          </section>
-          
-          <section class="data-block lifehack-block">
-            <h3><i data-lucide="zap"></i> Protokół operacyjny</h3>
-            <p id="node-lifehack"></p>
-          </section>
+          <div id="standard-card-view">
+            <div id="relation-nodes-nav" class="relation-nav hidden">
+              <button id="btn-from-node" class="nav-node-btn">
+                <span class="nav-label">Węzeł początkowy:</span>
+                <span id="from-node-title" class="nav-title"></span>
+              </button>
+              <div class="nav-arrow"><i data-lucide="arrow-right"></i></div>
+              <button id="btn-to-node" class="nav-node-btn">
+                <span class="nav-label">Węzeł docelowy:</span>
+                <span id="to-node-title" class="nav-title"></span>
+              </button>
+            </div>
+
+            <div id="cross-scale-nav" class="cross-scale-nav hidden">
+              <span id="cross-scale-label" class="cross-scale-label">Powiązania w skali MAKRO:</span>
+              <div id="cross-scale-chips" class="cross-scale-chips"></div>
+            </div>
+
+            <section class="data-block">
+              <h3><i data-lucide="brain"></i> Psychologia</h3>
+              <p id="node-psych"></p>
+            </section>
+            
+            <section class="data-block">
+              <h3><i data-lucide="library"></i> Filozofia</h3>
+              <p id="node-phil"></p>
+            </section>
+            
+            <section class="data-block">
+              <h3><i data-lucide="microscope"></i> Neurobiologia i fizjologia</h3>
+              <p id="node-sci"></p>
+            </section>
+            
+            <section class="data-block lifehack-block">
+              <h3><i data-lucide="zap"></i> Protokół operacyjny</h3>
+              <p id="node-lifehack"></p>
+            </section>
+          </div>
         </div>
       </aside>
 
       <!-- Floating Bottom Action Dock for AI Analysis -->
       <div id="ai-bottom-dock" class="ai-bottom-dock">
         <button id="btn-ai-tracer" class="btn-ai-dock-main">
-          <i data-lucide="sparkles"></i>
+          <i data-lucide="scan-search"></i>
           <span>Analiza sytuacji</span>
         </button>
       </div>
