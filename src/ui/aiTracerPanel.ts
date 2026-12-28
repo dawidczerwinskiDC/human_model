@@ -308,9 +308,10 @@ export class AiTracerPanel {
           <!-- IDENTIFIED PATH LIVE CARD (STAGE 1 DONE) -->
           <div id="identified-path-card" class="identified-path-card hidden">
             <div class="path-card-header">
-              <h3><i data-lucide="git-commit"></i> Rozpoznany ciąg przyczynowo-skutkowy</h3>
+              <h3><i data-lucide="git-commit"></i> Rzeczywisty przebieg (ścieżka opisowa)</h3>
               <span class="path-ready-badge">Zidentyfikowano w modelu ✓</span>
             </div>
+            <div id="identified-path-flags" class="identified-path-flags hidden"></div>
             <div id="identified-path-chips" class="identified-path-chips"></div>
           </div>
 
@@ -334,6 +335,15 @@ export class AiTracerPanel {
           <div class="timeline-section">
             <h3><i data-lucide="list-ordered"></i> Przebieg krok po kroku</h3>
             <div id="timeline-steps-list" class="timeline-steps-list"></div>
+          </div>
+
+          <div id="leverage-point-card" class="leverage-result-card hidden">
+            <div class="card-header-flex">
+              <h3><i data-lucide="crosshair"></i> Punkt dźwigni (interwencja kontrfaktyczna)</h3>
+              <span id="leverage-edge-badge" class="leverage-edge-badge"></span>
+            </div>
+            <p class="leverage-node-line"><strong>Węzeł interwencji:</strong> <span id="leverage-node-text"></span></p>
+            <p id="leverage-rationale-text"></p>
           </div>
 
           <div id="lifehack-card" class="lifehack-result-card hidden">
@@ -1087,6 +1097,40 @@ export class AiTracerPanel {
       observerCard.classList.remove('hidden');
     }
 
+    // Surface diagnostic path flags (automatic loop without m1, detected hysteresis cycles)
+    const flagsEl = this.container.querySelector('#identified-path-flags');
+    if (flagsEl) {
+      const badges: string[] = [];
+      if (result.observerBypassed) {
+        badges.push('<span class="path-flag-badge flag-auto">Pętla automatyczna (brak aktywacji m1)</span>');
+      }
+      if (result.detectedCycles && result.detectedCycles.length > 0) {
+        const cycleStr = result.detectedCycles[0].join(' ➔ ');
+        badges.push(`<span class="path-flag-badge flag-cycle">Pętla zwrotna: ${cycleStr}</span>`);
+      }
+      if (badges.length > 0) {
+        flagsEl.innerHTML = badges.join('');
+        flagsEl.classList.remove('hidden');
+      } else {
+        flagsEl.innerHTML = '';
+        flagsEl.classList.add('hidden');
+      }
+    }
+
+    // Render Counterfactual Leverage Point Card separately from Descriptive Trace
+    const leverageCard = this.container.querySelector('#leverage-point-card');
+    if (leverageCard && result.leveragePoint) {
+      const edgeBadge = this.container.querySelector('#leverage-edge-badge');
+      const nodeText = this.container.querySelector('#leverage-node-text');
+      const rationaleText = this.container.querySelector('#leverage-rationale-text');
+      if (edgeBadge) edgeBadge.textContent = `Przerwij: ${result.leveragePoint.targetEdge}`;
+      if (nodeText) nodeText.textContent = result.leveragePoint.interventionNode;
+      if (rationaleText) rationaleText.textContent = result.leveragePoint.rationale;
+      leverageCard.classList.remove('hidden');
+    } else if (leverageCard) {
+      leverageCard.classList.add('hidden');
+    }
+
     // Render Full Timeline Steps with Progressive Card Unfolding
     const timelineContainer = this.container.querySelector('#timeline-steps-list');
     if (timelineContainer) {
@@ -1106,6 +1150,7 @@ export class AiTracerPanel {
               <span class="step-node-badge ${isObserver ? 'observer-node-badge' : ''}">${step.nodeId}</span>
               <strong class="step-title">${step.title}</strong>
               ${isObserver ? '<span class="observer-tag">KLUCZOWY OBSERWATOR</span>' : ''}
+              ${step.satelliteLabel ? `<button type="button" class="step-sat-chip" data-sat-node="${step.nodeId}" data-sat-id="${step.satelliteId || ''}">Konstelacja: ${step.satelliteLabel} ↗</button>` : ''}
             </div>
             ${step.quote ? `<div class="step-quote-box" style="margin: 6px 0; padding: 6px 10px; background: rgba(79, 172, 254, 0.12); border-left: 3px solid #4facfe; border-radius: 4px; font-style: italic; font-size: 0.88rem; color: #e0f2fe;"><strong>Cytat:</strong> "${step.quote}"</div>` : ''}
             <p class="step-trigger"><strong>Wyzwalacz:</strong> ${step.trigger}</p>
@@ -1117,6 +1162,18 @@ export class AiTracerPanel {
         stepEl.addEventListener('click', () => {
           this.animationController.stepTo(idx);
         });
+
+        const satChip = stepEl.querySelector('.step-sat-chip') as HTMLElement | null;
+        if (satChip) {
+          satChip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const targetNode = satChip.getAttribute('data-sat-node');
+            if (targetNode) {
+              this.close();
+              window.location.hash = `#${targetNode}`;
+            }
+          });
+        }
 
         timelineContainer.appendChild(stepEl);
 
@@ -1161,9 +1218,21 @@ export class AiTracerPanel {
       md += `\n`;
     }
 
-    md += `## Synteza mechaniki\n${r.summary}\n\n`;
+    md += `## Synteza mechaniki (rzeczywisty przebieg)\n${r.summary}\n\n`;
+    if (r.observerBypassed) {
+      md += `**Status metauważności:** Pętla automatyczna (brak aktywacji m1)\n\n`;
+    }
+    if (r.detectedCycles && r.detectedCycles.length > 0) {
+      md += `**Wykryte pętle zwrotne:** ${r.detectedCycles.map((c) => c.join(' -> ')).join('; ')}\n\n`;
+    }
     md += `**Przyczyna źródłowa:** ${r.rootCause}\n\n`;
     md += `## Rola Obserwatora (m1)\n${r.observerRoleSummary}\n\n`;
+    if (r.leveragePoint) {
+      md += `## Punkt dźwigni (interwencja kontrfaktyczna)\n`;
+      md += `- **Krawędź do przerwania:** ${r.leveragePoint.targetEdge}\n`;
+      md += `- **Węzeł interwencji:** ${r.leveragePoint.interventionNode}\n`;
+      md += `- **Uzasadnienie:** ${r.leveragePoint.rationale}\n\n`;
+    }
     md += `## Przebieg sytuacji krok po kroku\n`;
 
     r.steps.forEach((s) => {

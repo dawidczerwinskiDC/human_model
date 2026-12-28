@@ -2633,8 +2633,8 @@ div.vis-tooltip {
   }
 
   .ctx-close-btn {
-    min-width: 38px;
-    min-height: 38px;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   #side-panel {
@@ -2659,6 +2659,89 @@ div.vis-tooltip {
     pointer-events: none;
   }
 }
+
+/* SPRINT 4: AI TRACER 2.0 FLAGS, LEVERAGE POINT & SATELLITE CHIPS */
+.identified-path-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.identified-path-flags.hidden {
+  display: none;
+}
+
+.path-flag-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+}
+
+.path-flag-badge.flag-auto {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+}
+
+.path-flag-badge.flag-cycle {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: #fda4af;
+}
+
+.leverage-result-card {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.leverage-result-card.hidden {
+  display: none;
+}
+
+.leverage-result-card h3 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.leverage-edge-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+
+.leverage-node-line {
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  margin: 0.55rem 0 0.35rem;
+}
+
+.step-sat-chip {
+  margin-left: auto;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
 
 
 

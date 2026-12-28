@@ -1,5 +1,6 @@
 import { MIKRO_NODES, MIKRO_LINKS, type DomainNode, type DomainLink } from './data';
 import { expandPathToValidGraphEdges } from './graphPathfinder';
+import { NODE_CONSTELLATIONS } from './satelliteData';
 
 export type AnalysisMode = 'behavioral' | 'literary' | 'philosophical';
 export type DimensionFocus = 'balanced' | 'science' | 'psychology' | 'philosophy';
@@ -13,6 +14,14 @@ export interface TraceStep {
   whyItHappened: string;
   quote?: string;
   isSelfObserver?: boolean;
+  satelliteId?: string;
+  satelliteLabel?: string;
+}
+
+export interface LeveragePoint {
+  targetEdge: string;
+  interventionNode: string;
+  rationale: string;
 }
 
 export interface EdgeExplanation {
@@ -33,6 +42,10 @@ export interface SituationAnalysisResult {
   edgeExplanations: EdgeExplanation[];
   steps: TraceStep[];
   observerRoleSummary: string;
+  observerBypassed?: boolean;
+  detectedCycles?: string[][];
+  disconnectedGaps?: Array<{ from: string; to: string }>;
+  leveragePoint?: LeveragePoint;
   rootCause: string;
   operationalLifehack: string;
   usedModel?: string;
@@ -95,6 +108,46 @@ function formatActiveLinks3D(activeLinks: DomainLink[]): string {
       return text;
     })
     .join('\n');
+}
+
+function formatActiveSatellitesCompact(nodeIds: string[]): string {
+  const uniqueIds = [...new Set(nodeIds)];
+  return uniqueIds
+    .map((id) => {
+      const c = NODE_CONSTELLATIONS[id];
+      if (!c) return '';
+      const sats = c.satellites.map((s) => `${s.id} ("${s.label}")`).join(', ');
+      return `- Węzeł ${id} (${c.title}): ${sats}`;
+    })
+    .filter(Boolean)
+    .join('\n');
+}
+
+function resolveSatelliteMeta(nodeId: string, satId?: string): { satelliteId?: string; satelliteLabel?: string } {
+  if (!satId) return {};
+  const c = NODE_CONSTELLATIONS[nodeId];
+  if (!c) return {};
+  const match = c.satellites.find((s) => s.id === satId);
+  return match ? { satelliteId: match.id, satelliteLabel: match.label } : {};
+}
+
+function buildDefaultLeveragePoint(storyNodes: string[], observerBypassed: boolean): LeveragePoint {
+  const targetEdge =
+    storyNodes.length >= 2
+      ? `${storyNodes[Math.min(1, storyNodes.length - 2)]} -> ${storyNodes[Math.min(2, storyNodes.length - 1)]}`
+      : 'm4 -> m5';
+  if (observerBypassed) {
+    return {
+      targetEdge,
+      interventionNode: 'm1 (Jaźń / Obserwator) lub m10 (Affect Labeling)',
+      rationale: 'Reakcja przebiegła automatycznie z pominięciem metauważności; nazwanie stanu emocjonalnego (m10) lub wprowadzenie pauzy oddechowej (m2 -> m7) w tym punkcie przerywa przejście afektu w odruch.'
+    };
+  }
+  return {
+    targetEdge,
+    interventionNode: 'm12 (Uwaga i Istotność) / m2 (Wola)',
+    rationale: 'Przekierowanie uwagi na konkretne bodźce zewnętrzne i weryfikacja interpretacji poznawczej w tym ogniwie ogranicza eskalację kaskady.'
+  };
 }
 
 function cleanJsonResponse(raw: string, fallbackJson?: any): any {
@@ -512,6 +565,8 @@ Wymagania:
 
   let storyNodes: string[] = [];
   let matchedLinks: DomainLink[] = [];
+  let detectedCycles: string[][] = [];
+  let disconnectedGaps: Array<{ from: string; to: string }> = [];
   let usedModelName = requestedModel;
 
   try {
@@ -531,6 +586,8 @@ Wymagania:
     const pathExp = expandPathToValidGraphEdges(rawNodes.length > 0 ? rawNodes : (analysisMode === 'literary' ? ['m13', 'm8', 'm1', 'm7', 'm4', 'm3'] : ['m11', 'm7', 'm4', 'm3', 'm5', 'm6']));
     storyNodes = pathExp.expandedNodes;
     matchedLinks = pathExp.matchedLinks;
+    detectedCycles = pathExp.detectedCycles;
+    disconnectedGaps = pathExp.disconnectedGaps;
   } catch (err: any) {
     callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 1. Zastosowano wbudowaną heurystykę modelu...`, 'warn', 1);
     const fallbackDefaultNodes = analysisMode === 'literary'
@@ -539,6 +596,8 @@ Wymagania:
     const pathExp = expandPathToValidGraphEdges(fallbackDefaultNodes);
     storyNodes = pathExp.expandedNodes;
     matchedLinks = pathExp.matchedLinks;
+    detectedCycles = pathExp.detectedCycles;
+    disconnectedGaps = pathExp.disconnectedGaps;
     usedModelName = 'Human Model Fallback Engine';
   }
 
@@ -556,6 +615,7 @@ Wymagania:
   const activeNodesDefs = MIKRO_NODES.filter((n) => storyNodes.includes(n.id));
   const activeNodes3D = formatActiveNodes3D(activeNodesDefs);
   const activeLinks3D = formatActiveLinks3D(matchedLinks);
+  const activeSatellitesCompact = formatActiveSatellitesCompact(storyNodes);
 
   let modeInstruction2 = '';
   if (analysisMode === 'literary') {
@@ -586,10 +646,14 @@ ${formattedAnswersContext}
 ${modeInstruction2}
 ${focusInstruction}
 
+Dostępne pod-procesy (satelity konstelacji) dla aktywnych węzłów (opcjonalnie dopasuj "satelliteId", jeśli treść wyraźnie wskazuje konkretny pod-proces):
+${activeSatellitesCompact}
+
 Zasady analizy:
 1. Wszelkie sformułowania w języku polskim, w precyzyjnym rejestrze naukowym i fenomenologicznym, bez kolokwializmów i anglicyzmów.
 2. Dla każdego węzła w sekwencji (${storyNodes.join(', ')}) przygotuj element tablicy "steps":
    - "quote": bezpośredni cytat lub odniesienie do fragmentu wypowiedzi użytkownika.
+   - "satelliteId": opcjonalne ID pod-procesu z listy powyżej (np. "sat_m4_anger" lub "sat_m3_catastrophizing"), wyłącznie gdy wynika z tekstu.
    - "trigger": bezpośredni bodziec wyzwalający.
    - "whatHappened": obserwowalna reakcja behawioralna lub poznawcza.
    - "whyItHappened": wielowymiarowy mechanizm (nauka, psychologia, filozofia) łączący kontekst z dynamiką węzła.
@@ -687,28 +751,43 @@ Zwróć wyłącznie poprawny obiekt JSON:
 
   const stage3Prompt = `Działasz jako analityk syntezy systemowej Human Model.
 Kroki analizowanej sekwencji (tryb: ${analysisMode}): ${JSON.stringify(steps || [])}.
+Wykryte pętle zwrotne: ${detectedCycles.length > 0 ? detectedCycles.map((c) => c.join(' -> ')).join('; ') : 'brak'}.
+Status węzła m1 (Obserwator): ${storyNodes.includes('m1') ? 'obecny w ścieżce' : 'pominięty (reakcja automatyczna)'}.
 
 Dostępne protokoły operacyjne dla aktywnych węzłów:
 ${activeLifehacks}
 
-Sformułuj wnioski analityczne w języku polskim:
-1. "summary": Zwięzła synteza dynamiki sytuacji (2-3 zdania).
+Sformułuj wnioski analityczne w języku polskim, wyraźnie rozdzielając opis rzeczywistego przebiegu od kontrfaktycznego punktu dźwigni:
+1. "summary": Zwięzła synteza rzeczywistego przebiegu sytuacji (2-3 zdania).
 2. "observerRoleSummary": Status Jaźni / Obserwatora (m1) w przebiegu zdarzenia: jeśli m1 wystąpiło w ścieżce, opisz jak działało; jeśli zostało pominięte, wskaż wprost, że reakcja przebiegła automatycznie bez aktywacji metauważności.
 3. "rootCause": Przyczyna źródłowa oraz punkt zwrotny w dynamice kaskady.
-4. "operationalLifehack": Protokół operacyjny: konkretna interwencja behawioralna lub poznawcza hamująca kaskadę.
+4. "leveragePoint": Obiekt kontrfaktycznej interwencji wskazujący, gdzie przerwać pętlę:
+   - "targetEdge": konkretna krawędź do przerwania (np. "m4 -> m5"),
+   - "interventionNode": węzeł do aktywacji (np. "m1", "m10", "m12" lub "m2"),
+   - "rationale": 1-2 zdania dlaczego interwencja w tym punkcie przerywa kaskadę.
+5. "operationalLifehack": Konkretna, wykonalna procedura poznawcza, behawioralna lub somatyczna.
 
 Zwróć wyłącznie poprawny obiekt JSON:
 {
   "summary": "...",
   "observerRoleSummary": "...",
   "rootCause": "...",
+  "leveragePoint": {
+    "targetEdge": "m4 -> m5",
+    "interventionNode": "m10 (Affect Labeling)",
+    "rationale": "..."
+  },
   "operationalLifehack": "..."
 }`;
 
+  const observerBypassed = !storyNodes.includes('m1');
   let summary = 'Sekwencja ukazuje przeniesienie napięcia z poziomu somatycznego na decyzyjny przy ograniczonej samoregulacji.';
-  let observerRoleSummary = 'Jaźń (m1) utraciła dystans poznawczy w punkcie kulminacyjnym, wchodząc w fuzję z dominującym afektem.';
-  let rootCause = 'Wyczerpanie zasobów metabolicznych osłabiło hamowanie korowe, umożliwiając automatyczne wyładowanie impulsu.';
-  let operationalLifehack = 'Wprowadź 10-sekundową pauzę somatyczną (wydech dłuższy od wdechu) przed podjęciem działania, aby przywrócić kontrolę przedczołową.';
+  let observerRoleSummary = observerBypassed
+    ? 'Reakcja przebiegła automatycznie bez aktywacji Jaźni / Obserwatora (m1): pobudzenie przeszło w działanie zanim pojawił się dystans poznawczy.'
+    : 'Jaźń (m1) pojawiła się w sekwencji jako punkt możliwego zdystansowania się wobec dominującego pobudzenia.';
+  let rootCause = 'Przeciążenie fizjologiczne i poznawcze osłabiło kontrolę wykonawczą, faworyzując szybką reakcję nawykową.';
+  let leveragePoint: LeveragePoint = buildDefaultLeveragePoint(storyNodes, observerBypassed);
+  let operationalLifehack = 'Wprowadź 10-sekundową pauzę somatyczną (wydłużony wydech) i nazwij emocję jednym precyzyjnym słowem przed podjęciem działania.';
 
   try {
     const stage3Result = await callOpenRouterApiStream(
@@ -726,6 +805,13 @@ Zwróć wyłącznie poprawny obiekt JSON:
       if (parsedStage3.observerRoleSummary) observerRoleSummary = parsedStage3.observerRoleSummary;
       if (parsedStage3.rootCause) rootCause = parsedStage3.rootCause;
       if (parsedStage3.operationalLifehack) operationalLifehack = parsedStage3.operationalLifehack;
+      if (parsedStage3.leveragePoint?.targetEdge && parsedStage3.leveragePoint?.rationale) {
+        leveragePoint = {
+          targetEdge: String(parsedStage3.leveragePoint.targetEdge),
+          interventionNode: String(parsedStage3.leveragePoint.interventionNode || 'm1 / m12'),
+          rationale: String(parsedStage3.leveragePoint.rationale)
+        };
+      }
     }
   } catch (err: any) {
     callbacks?.onLog?.(`[WARN] API OpenRouter niedostępne dla Etapu 3. Zastosowano domyślną syntezę modelu...`, 'warn', 3);
@@ -747,6 +833,10 @@ Zwróć wyłącznie poprawny obiekt JSON:
     edgeExplanations,
     steps: patchedSteps,
     observerRoleSummary,
+    observerBypassed,
+    detectedCycles,
+    disconnectedGaps,
+    leveragePoint,
     rootCause,
     operationalLifehack,
     usedModel: usedModelName
@@ -798,8 +888,10 @@ function patchStepsToCoverExpandedNodes(rawSteps: TraceStep[], expandedNodes: st
     const existing = stepsMap.get(nodeId);
 
     if (existing) {
+      const satMeta = resolveSatelliteMeta(nodeId, existing.satelliteId);
       return {
         ...existing,
+        ...satMeta,
         step: idx + 1,
         isSelfObserver: nodeId === 'm1'
       };
@@ -906,6 +998,12 @@ Sytuacja: "${userStory}"`;
   const pathExp = expandPathToValidGraphEdges(rawNodes.length > 0 ? rawNodes : ['m11', 'm7', 'm4', 'm3', 'm5', 'm6']);
   result.storyNodes = pathExp.expandedNodes;
   result.matchedLinks = pathExp.matchedLinks;
+  result.detectedCycles = pathExp.detectedCycles;
+  result.disconnectedGaps = pathExp.disconnectedGaps;
+  result.observerBypassed = !result.storyNodes.includes('m1');
+  if (!result.leveragePoint) {
+    result.leveragePoint = buildDefaultLeveragePoint(result.storyNodes, result.observerBypassed);
+  }
   result.steps = patchStepsToCoverExpandedNodes(result.steps || [], result.storyNodes);
   result.usedModel = 'Google AI Studio (Gemini 2.5 Flash)';
 

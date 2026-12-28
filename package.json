@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "audit:content": "node scripts/audit-content.mjs"
+    "audit:content": "node scripts/audit-content.mjs",
+    "test:pathfinder": "node scripts/test-pathfinder.mjs",
+    "check": "npm run audit:content && npm run test:pathfinder && npx tsc --noEmit"
   },
   "devDependencies": {
     "typescript": "~6.0.2",
