@@ -30,10 +30,11 @@ const mikroLinks = parseArray(dataSrc, 'MIKRO_LINKS');
 const makroNodes = parseArray(dataSrc, 'MAKRO_NODES');
 const makroLinks = parseArray(dataSrc, 'MAKRO_LINKS');
 
-// 1. Referential integrity
-function checkGraph(name, nodes, links) {
+// 1. Referential integrity & zero orphan nodes (hard error in Sprint 2+)
+function checkGraph(name, nodes, links, maxDensity) {
   const ids = new Set(nodes.map((n) => n.id));
   const seenLinkIds = new Set();
+  const seenPairs = new Set();
   const degree = new Map([...ids].map((id) => [id, 0]));
 
   for (const l of links) {
@@ -41,21 +42,38 @@ function checkGraph(name, nodes, links) {
     if (!ids.has(l.to)) errors.push(`[${name}] Link ${l.id} references unknown to="${l.to}"`);
     if (seenLinkIds.has(l.id)) errors.push(`[${name}] Duplicate link id "${l.id}"`);
     seenLinkIds.add(l.id);
+    const pairKey = `${l.from}->${l.to}`;
+    if (seenPairs.has(pairKey)) errors.push(`[${name}] Duplicate directed pair "${pairKey}" (${l.id})`);
+    seenPairs.add(pairKey);
     degree.set(l.from, (degree.get(l.from) || 0) + 1);
     degree.set(l.to, (degree.get(l.to) || 0) + 1);
   }
 
   for (const [id, deg] of degree.entries()) {
     if (deg === 0) {
-      warnings.push(`[${name}] Orphan node with degree 0: ${id}`);
+      errors.push(`[${name}] Orphan node with degree 0: ${id}`);
     }
+  }
+
+  const maxPossible = nodes.length * (nodes.length - 1);
+  const density = maxPossible > 0 ? links.length / maxPossible : 0;
+  if (maxDensity && density > maxDensity) {
+    errors.push(`[${name}] Graph density ${(density * 100).toFixed(1)}% exceeds cap ${(maxDensity * 100).toFixed(0)}%`);
+  }
+  return density;
+}
+
+const mikroDensity = checkGraph('MIKRO', mikroNodes, mikroLinks, 0.35);
+const makroDensity = checkGraph('MAKRO', makroNodes, makroLinks, 0.35);
+
+// Contiguous MIKRO IDs (m1..m13)
+for (let i = 1; i <= 13; i++) {
+  if (!mikroNodes.some((n) => n.id === `m${i}`)) {
+    errors.push(`[MIKRO] Missing expected node id "m${i}"`);
   }
 }
 
-checkGraph('MIKRO', mikroNodes, mikroLinks);
-checkGraph('MAKRO', makroNodes, makroLinks);
-
-// 2. Banned P0 scientific myths, humanities blunders & medical advice
+// 2. Banned P0 scientific myths, humanities blunders, coaching clichés & medical advice
 const bannedPatterns = [
   { re: /ego depletion/i, msg: 'Debunked Ego Depletion model found' },
   { re: /power posing/i, msg: 'Debunked Power Posing found' },
@@ -82,7 +100,9 @@ const bannedPatterns = [
   { re: /Sęgasz/i, msg: 'Corrupted NFD typo "Sęgasz" found' },
   { re: /Cztery Jeźdźcy/i, msg: 'Grammar error "Cztery Jeźdźcy" -> "Czterej Jeźdźcy"' },
   { re: /tożsamość rolizowaną/i, msg: 'Neologism "rolizowaną" found' },
-  { re: /\b(?:Peirce a|Merleau-Ponty ego|Bowlby ego|Sartre owskie)\b/, msg: 'Missing apostrophe in foreign name inflection' }
+  { re: /\b(?:Peirce a|Merleau-Ponty ego|Bowlby ego|Sartre owskie)\b/, msg: 'Missing apostrophe in foreign name inflection' },
+  { re: /\b(?:ciastko|chipsy|cios w szczękę|za kołnierz|wyczyszczonej baterii|średnią pięciu osób|5-4-3-2-1)\b/i, msg: 'Pop-coaching cliché / colloquial slang found' },
+  { re: /To nie [^.]+\.\s*To /i, msg: 'AI-ism split antithesis ("To nie X. To Y.") found' }
 ];
 
 for (const [fname, content] of [
@@ -97,7 +117,26 @@ for (const [fname, content] of [
   }
 }
 
-// 3. Technical invariants
+// 3. Register uniformity: zero 2nd-person "Ty" in theoretical fields of data.ts
+const secondPersonRe = /(?<![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])(?:Twój|Twoje|Twoją|Twoich|Twojej|Cię|Ci|Tobie|jesteś|czujesz|widzisz|myślisz|sięgasz|masz|możesz)(?![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])/;
+for (const [groupName, items] of [
+  ['MIKRO_NODES', mikroNodes],
+  ['MIKRO_LINKS', mikroLinks],
+  ['MAKRO_NODES', makroNodes],
+  ['MAKRO_LINKS', makroLinks]
+]) {
+  for (const item of items) {
+    for (const field of ['description', 'psychology', 'philosophy', 'science']) {
+      const txt = item[field] || '';
+      const hit = txt.match(secondPersonRe);
+      if (hit) {
+        errors.push(`[src/data.ts:${groupName}] ${item.id}.${field} uses 2nd-person "${hit[0]}" in theoretical register`);
+      }
+    }
+  }
+}
+
+// 4. Technical invariants
 if (/gemini-1\.5-flash/.test(aiServiceSrc)) {
   errors.push('[src/aiService.ts] Deprecated gemini-1.5-flash still referenced');
 }
@@ -111,7 +150,10 @@ if (!/116 123/.test(panelSrc) || !/RODO/.test(panelSrc)) {
   errors.push('[src/ui/aiTracerPanel.ts] Non-clinical / RODO art. 9 / crisis support notice missing');
 }
 
-console.log(`Audit summary: MIKRO=${mikroNodes.length} nodes/${mikroLinks.length} links, MAKRO=${makroNodes.length} nodes/${makroLinks.length} links`);
+console.log(
+  `Audit summary: MIKRO=${mikroNodes.length} nodes/${mikroLinks.length} links (${(mikroDensity * 100).toFixed(1)}% density), ` +
+  `MAKRO=${makroNodes.length} nodes/${makroLinks.length} links (${(makroDensity * 100).toFixed(1)}% density)`
+);
 if (warnings.length > 0) {
   console.log(`\nWARNINGS (${warnings.length}):`);
   warnings.forEach((w) => console.log('  - ' + w));
